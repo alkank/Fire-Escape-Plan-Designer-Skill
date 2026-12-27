@@ -7,6 +7,12 @@
 <g id="mcp-gaps" inkscape:groupmode="layer" inkscape:label="Uncovered segments"/>
 <g id="mcp-existing" inkscape:groupmode="layer" inkscape:label="Existing call points"/>
 <g id="mcp-proposed" inkscape:groupmode="layer" inkscape:label="Proposed call points"/>
+<g id="ext-gaps" inkscape:groupmode="layer" inkscape:label="Extinguisher gaps"/>
+<g id="ext-existing" inkscape:groupmode="layer" inkscape:label="Existing extinguishers"/>
+<g id="ext-proposed" inkscape:groupmode="layer" inkscape:label="Proposed extinguishers"/>
+<g id="cab-gaps" inkscape:groupmode="layer" inkscape:label="Hose reach gaps"/>
+<g id="cab-existing" inkscape:groupmode="layer" inkscape:label="Existing cabinets"/>
+<g id="cab-proposed" inkscape:groupmode="layer" inkscape:label="Proposed cabinets"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">SITE   /   BUILDING   /   FLOOR</text>

@@ -58,6 +58,15 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Yangın söndürme tüpleri ve dolapları
+
+[Ekipman kılavuzu](fep-designer/references/ekipman.md) otomatik tarama, öneri ve kapsama adımlarını açıklar. Tüp adedi ve yürüyüş mesafesi, dolap aralığı ve kullanılabilir hortum erişimi ayrı incelenir.
+
+| Cihaz | Mevcut | Öneri | Erişim açığı |
+|---|---|---|---|
+| <img src="fep-designer/assets/F001.svg" width="36" alt="F001"> Söndürücü | `ext-existing` | `ext-proposed` | `ext-gaps` |
+| <img src="fep-designer/assets/F002.svg" width="36" alt="F002"> Dolap (F002 yalnız hortum makarası) | `cab-existing` | `cab-proposed` | `cab-gaps` |
+
 ## Yangın ihbar butonları
 
 [Buton kılavuzu](fep-designer/references/butonlar.md) PDF, görsel ve DXF taramasını, aynı katta erişim hesabını ve aday yerleşimlerin karşılaştırmasını açıklar. Teknik SVG'de mevcut ve önerilen F005 işaretleri ayrı katmanlardadır. Mevcut durum taslağına yalnızca doğrulanmış cihazlar girer. DWG için ölçülü DXF veya PDF aktarımı gerekir.

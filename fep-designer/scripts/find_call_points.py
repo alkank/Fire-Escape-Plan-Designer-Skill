@@ -1,4 +1,4 @@
-"""Find possible manual fire alarm call points. All hits require human review."""
+"""Locate possible fire equipment symbols and labels. All hits require human review."""
 import argparse
 import json
 from pathlib import Path
@@ -8,14 +8,22 @@ ICON = Path(__file__).resolve().parents[1] / "assets" / "F005.svg"
 LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE[ _-]+ALARM[ _-]+(?:BUTTON|CALL[ _-]+POINT)|YANGIN[ _-]+(?:(?:İHBAR|IHBAR|ALARM|UYARI)[ _-]+)?BUTON[U]?)(?:$|[^A-Z0-9])", re.I)
 
 
-def scan_dxf(path, allowed):
+PATTERNS = {
+    "mcp": LABEL,
+    "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
+    "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
+}
+ICONS = {"mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+
+
+def scan_dxf(path, allowed, kind):
     import ezdxf
     doc = ezdxf.readfile(path)
     hits = []
     for e in doc.modelspace().query("INSERT TEXT MTEXT"):
         insert = e.dxftype() == "INSERT"
         value = e.dxf.name if insert else e.plain_text()
-        if not (LABEL.search(value) or (insert and value.casefold() in allowed)):
+        if not (PATTERNS[kind].search(value) or (insert and value.casefold() in allowed)):
             continue
         pt = e.ocs().to_wcs(e.dxf.insert)
         hits.append(dict(kind=e.dxftype(), label=value, layer=e.dxf.layer,
@@ -45,7 +53,7 @@ def scan_page(args):
             scale = args.dpi / 72
             img = raster(page, pdf.Matrix(scale, scale))
             for block in page.get_text("blocks"):
-                if LABEL.search(block[4]):
+                if PATTERNS[args.kind].search(block[4]):
                     r = pdf.Rect(block[:4]) * page.rotation_matrix
                     labels.append(dict(kind="text", label=block[4][:140],
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
@@ -54,7 +62,7 @@ def scan_page(args):
     if args.template:
         ref = read(args.template)
     else:
-        with pdf.open(ICON) as doc:
+        with pdf.open(ICON.with_name(ICONS[args.kind])) as doc:
             ref = raster(doc[0], pdf.Matrix(1, 1))
     if ref.std() < 2:
         raise ValueError("Template needs contrast")
@@ -84,6 +92,7 @@ def scan_page(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
+    p.add_argument("--kind", choices=PATTERNS, default="mcp")
     p.add_argument("--page", type=int, default=1)
     p.add_argument("--dpi", type=int, default=150)
     p.add_argument("--template", type=Path, help="Tightly cropped reference image")
@@ -98,8 +107,8 @@ def main():
     if args.page < 1 or (ext != ".pdf" and args.page != 1) or not (36 <= args.dpi <= 600 and
             6 <= args.low <= args.high <= 2000 and 0 < args.score <= 1):
         p.error("Invalid page, DPI, width range or threshold")
-    result = scan_dxf(args.source, {x.casefold() for x in args.block}) if ext==".dxf" else scan_page(args)
-    print(json.dumps(dict(source=args.source.name, status="unverified", **result), indent=2))
+    result = scan_dxf(args.source, {x.casefold() for x in args.block}, args.kind) if ext==".dxf" else scan_page(args)
+    print(json.dumps(dict(equipment=args.kind, source=args.source.name, status="unverified", **result), indent=2))
 
 
 if __name__ == "__main__":

@@ -63,6 +63,15 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire extinguishers and cabinets
+
+The [equipment guide](fep-designer/references/equipment.md) covers detection, proposals and coverage. Check extinguisher count and walking distance separately from cabinet spacing and usable hose reach.
+
+| Device | Existing | Proposed | Gaps |
+|---|---|---|---|
+| <img src="fep-designer/assets/F001.svg" width="36" alt="F001"> Extinguisher | `ext-existing` | `ext-proposed` | `ext-gaps` |
+| <img src="fep-designer/assets/F002.svg" width="36" alt="F002"> Cabinet (F002 for reels only) | `cab-existing` | `cab-proposed` | `cab-gaps` |
+
 ## Manual fire alarm call points
 
 The [call point guide](fep-designer/references/call-points.md) covers PDF, image and DXF scanning, same-floor walking distances and candidate placements. The review SVG separates existing and proposed F005 signs. Only verified devices appear in the existing-condition draft. Export DWG to a dimensioned DXF or PDF first.
