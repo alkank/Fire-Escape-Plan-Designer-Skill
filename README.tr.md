@@ -1,6 +1,6 @@
 # Fire Escape Plan Designer AI Skill
 
-[English](README.md) · **Türkçe**
+[English](README.md) · **Türkçe** [![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/alkank-fep-designer/badge)](https://www.skillsdirectory.com/skills/alkank-fep-designer)
 
 ![İki çıkışlı kurgusal zemin kat kaçış planı](docs/plan-tr.svg)
 
