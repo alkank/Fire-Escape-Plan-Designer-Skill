@@ -114,7 +114,7 @@ def analyse(m, policy=None):
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +132,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -164,6 +164,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="sprinkler":
         names = (["Mevcut sprinkler başlıkları","Önerilen sprinkler başlıkları","Sprinkler yerleşim kontrolü"] if tr else
                  ["Existing sprinkler heads","Proposed sprinkler heads","Sprinkler grid review"])
+    if kind=="panel":
+        names = (["Mevcut yangın alarm panelleri","Önerilen yangın alarm panelleri","Panel izleme ve yerleşim kontrolleri"] if tr else
+                 ["Existing fire alarm panels","Proposed fire alarm panels","Panel monitoring and site checks"])
     if kind=="tank":
         names = (["Mevcut yangın su depoları","Önerilen yangın su depoları","Yangın suyu rezervi ve yerleşim kontrolleri"] if tr else
                  ["Existing fire water tanks","Proposed fire water tanks","Fire water reserve and site checks"])
@@ -247,6 +250,11 @@ def render(base,m,r,review,kind="mcp",warning=True):
             require(6<=x<=vb[2]-6 and 6<=y<=vb[3]-6,"Marker clipped")
             g=element(layers[layer_ids[i]],"g",id=prefix+str(i)+"-"+k,
                       transform=f"translate({x} {y})")
+            if kind=="panel" and m.get("panels",{}).get(k,{}).get("role") in ("main","secondary","repeater"):
+                role=m["panels"][k]["role"]
+                g.setAttribute("data-role",role)
+                label={"main":"Ana panel","repeater":"Tekrarlayıcı panel","secondary":"Tali panel"} if tr else {"main":"Main panel","repeater":"Repeater","secondary":"Secondary panel"}
+                element(g,"title").appendChild(doc.createTextNode(k+" / "+label[role]))
             side=0
             if kind=="exit" and m["devices"][k]["direction"]!="none":
                 side=-1 if "left" in m["devices"][k]["direction"] else 1

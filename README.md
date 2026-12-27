@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire alarm panels
+
+Use the [panel guide](fep-designer/references/panels.md) to identify main, secondary and repeater panels and propose sites on dimensioned plans. Check monitoring across shifts and main panel capacity. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/FACP.svg" width="32" alt="FACP"> Fire alarm panel | `panel-existing` | `panel-proposed` | `panel-gaps` |
+
 ## Fire water tanks
 
 Use the [tank guide](fep-designer/references/tanks.md) to identify tanks, propose sites and check storage on dimensioned plans. Credit only protected, usable firefighting reserves. Use the hydraulic result when available. Keep proposals on technical review sheets.

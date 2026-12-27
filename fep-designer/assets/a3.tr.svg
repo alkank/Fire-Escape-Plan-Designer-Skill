@@ -30,6 +30,7 @@
 <g id="outlet-gaps" inkscape:groupmode="layer" inkscape:label="Su alma ağzı erişimi ve kontrolleri"/>
 <g id="pump-gaps" inkscape:groupmode="layer" inkscape:label="Pompa kapasitesi ve yerleşim kontrolleri"/>
 <g id="tank-gaps" inkscape:groupmode="layer" inkscape:label="Yangın suyu rezervi ve yerleşim kontrolleri"/>
+<g id="panel-gaps" inkscape:groupmode="layer" inkscape:label="Panel izleme ve yerleşim kontrolleri"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın sirenleri"/>
 <g id="strobe-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın flaşörleri"/>
@@ -39,6 +40,7 @@
 <g id="outlet-existing" inkscape:groupmode="layer" inkscape:label="Mevcut itfaiye su alma ağızları"/>
 <g id="pump-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın pompaları"/>
 <g id="tank-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın su depoları"/>
+<g id="panel-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın alarm panelleri"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın sirenleri"/>
 <g id="strobe-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın flaşörleri"/>
@@ -48,6 +50,7 @@
 <g id="outlet-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen itfaiye su alma ağızları"/>
 <g id="pump-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın pompaları"/>
 <g id="tank-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın su depoları"/>
+<g id="panel-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın alarm panelleri"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">

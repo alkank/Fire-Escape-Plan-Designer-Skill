@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FACP • Fire alarm panel / Yangın alarm paneli</title>
+<rect x="2" y="2" width="76" height="76" rx="12" fill="#862144"/>
+<rect x="13" y="16" width="54" height="48" rx="4" stroke="white" stroke-width="5" fill="none"/>
+<rect x="22" y="25" width="36" height="13" fill="white"/>
+<path d="M24 48H26M39 48H41M54 48H56M24 55H26M39 55H41M54 55H56" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -9,6 +9,7 @@ LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE
 
 
 PATTERNS = {
+    "panel": re.compile(r"(?:^|[^A-Z0-9])(?:FACP|FAP|YAP|YKP|FIRE[ _-]+(?:ALARM[ _-]+)?(?:CONTROL[ _-]+|REPEATER[ _-]+)?PANEL|YANGIN[ _-]+(?:(?:ALARM|ALGILAMA|KONTROL|[İI]HBAR|TEKRARLAYICI)[ _-]+)+(?:PANEL[İI]?|SANTRAL[İI]?)|TEKRARLAYICI[ _-]+PANEL[İI]?)(?=$|[^A-Z])",re.I),
     "tank": re.compile(r"(?:^|[^A-Z0-9])(?:FWT|YSD|FIRE[ _-]*(?:FIGHTING[ _-]+|PROTECTION[ _-]+)?WATER[ _-]+(?:STORAGE[ _-]+)?(?:TANK|RESERVOIR)|YANGIN[ _-]+SU(?:YU)?[ _-]+(?:DEPO(?:SU|LARI)?|TANK(?:I|LARI)?))(?=$|[^A-Z])",re.I),
     "pump": re.compile(r"(?:^|[^A-Z0-9])(?:FP|YP|(?:FIRE|JOCKEY)[ _-]+PUMP|(?:YANGIN|JOKEY)[ _-]+POMPA(?:SI|LARI)?)(?![ _-]+(?:ROOM|ODASI|PANEL|DA[İI]RES[İI]))(?=$|[^A-Z])",re.I),
     "outlet": re.compile(r"(?:^|[^A-Z0-9])(?:FHO|[İI]SAA|LANDING[ _-]+VALVE|(?:STANDPIPE|FIRE[ _-]+(?:DEPARTMENT|BRIGADE|SERVICE))[ _-]+(?:HOSE[ _-]+)?OUTLET|(?:[İI]TFA[İI]YE[ _-]+)?SU[ _-]+ALMA[ _-]+(?:A[ĞG]ZI|A[ĞG]IZLARI|BA[ĞG]LANTI(?:SI|LARI)?))(?=$|[^A-Z])",re.I),
@@ -25,7 +26,7 @@ PATTERNS = {
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = {"panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
 
 
 def scan_dxf(path, allowed, kind):
@@ -71,10 +72,10 @@ def scan_page(args):
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
-    compare = not args.template and args.kind in ("tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
+    compare = not args.template and args.kind in ("panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
     refs = [args.template] if args.template else [
         ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
-                                          else [ICONS[k] for k in ("tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
+                                          else [ICONS[k] for k in ("panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
     hits = []
     for path in refs:
         if args.template:

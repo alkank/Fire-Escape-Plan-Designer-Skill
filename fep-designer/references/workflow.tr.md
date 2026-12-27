@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Yangın alarm panelleri
+
+[Panel kılavuzu](panels.tr.md) ölçülü planlarda ana, tali ve tekrarlayıcı panellerin tespitini ve yerleşim önerilerini açıklar. Her vardiyada izlemeyi ve ana panel kapasitesini kontrol et. Önerileri teknik inceleme paftasında tut.
+
 ## Yangın su depoları
 
 [Depo kılavuzu](tanks.tr.md) ölçülü planlarda tespit, yerleşim önerisi ve rezerv kontrolünü açıklar. Yalnızca yangına ayrılan ve çekilebilen suyu hesaba kat. Hidrolik hesap sonucuna öncelik ver. Önerileri teknik inceleme paftasında tut.
