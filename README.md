@@ -6,6 +6,12 @@
 
 FEP Designer turns floor drawings into editable escape plan drafts. Review a sign, check print scale or compare blocked exits in an offline drill. One [Agent Skills](https://agentskills.io/specification) package supports English by default and Turkish on request.
 
+## Required input
+
+**Supply a floor plan with readable length dimensions on the drawing itself.** DXF, DWG, PDF, PNG, JPG/JPEG and similar formats are welcome if the agent can read them. Keep dimension lines, values and units visible for each floor. A scale label, floor area or measurements typed in chat alone are insufficient.
+
+If the plan is missing or its dimensions cannot be verified, the agent requests a dimensioned drawing before proceeding. For unsupported CAD files, export a PDF or DXF with dimension layers visible. The screenshots and standalone demo below illustrate the interface only.
+
 ## Install
 
 With the [Skills CLI](https://github.com/vercel-labs/skills), run the command below and select your agents.
@@ -27,7 +33,7 @@ For other agents, use their skill importer or attach the folder and ask the agen
 
 ## Try it
 
-> Use fep-designer to draft an A3 escape plan from the attached floor drawing. List unverified exits and missing site information. Provide editable SVG and print PDF if available.
+> Use fep-designer to draft an A3 escape plan from the attached dimensioned floor drawing. List unverified exits and missing site information. Provide editable SVG and print PDF if available.
 
 | Resource | English | Türkçe |
 |---|---|---|

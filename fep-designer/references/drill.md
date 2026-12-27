@@ -1,12 +1,12 @@
 # Offline connectivity drills
 
-Use [drill.html](../assets/drill.html) for planning only. Never use the model for live directions or automatically promote a computed path to a posted sign. Keep verified routes separate.
+Apply the [mandatory dimension check](../SKILL.md#mandatory-input-check) first. Scenario JSON alone cannot replace the dimensioned source plan. Use [drill.html](../assets/drill.html) for planning only. Never use the model for live directions or automatically promote a computed path to a posted sign. Keep verified routes separate.
 
 ## Prepare the model
 
 - Collect documented rooms, exits, assembly points, floor and stair IDs, clear widths, assistance needs and aggregate occupant counts. Avoid personal data. For a home, ask which rooms and exits connect to the meeting point.
 - Calibrate a drawing using a known length divided by the pixel distance between its endpoints. Cross-check a second direction. If distorted, do not estimate distances. Sum walking segments and use actual stair distances.
-- Model a shared doorway as one point. Label both ends of a stair with distinct floor IDs. Check exterior access separately. A refuge is not a final exit. Only use this model for bidirectional links with unrestricted transit. Run separate access profiles. If data are missing, review qualitatively or make an explicitly fictional example.
+- Model a shared doorway as one point. Label both ends of a stair with distinct floor IDs. Check exterior access separately. A refuge is not a final exit. Only use this model for bidirectional links with unrestricted transit. Run separate access profiles. If data are missing, identify the missing inputs and pause the affected analysis.
 
 ## Create or exchange scenarios
 

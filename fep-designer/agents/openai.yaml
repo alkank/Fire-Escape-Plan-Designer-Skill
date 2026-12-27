@@ -1,4 +1,4 @@
 interface:
   display_name: "FEP Designer — Fire Escape Plan Designer"
   short_description: "Design and review escape plans in English or Turkish"
-  default_prompt: "Use $fep-designer to draft an escape plan from my floor drawing and list what needs verification."
+  default_prompt: "Use $fep-designer to draft an escape plan from my dimensioned floor drawing and list what needs verification."

@@ -6,6 +6,12 @@
 
 FEP Designer ile kat çiziminden kaçış planı taslağı hazırlayabilir, baskı ölçeğini denetleyebilir ve kapanan geçişlerin etkisini çevrimdışı inceleyebilirsiniz. Tek [Agent Skills](https://agentskills.io/specification) paketi kullanılır. Varsayılan dil İngilizcedir. Türkçe isteklerde Türkçe çalışır.
 
+## Zorunlu girdi
+
+**Kat planının üzerinde okunabilir uzunluk ölçüleri bulunmalıdır.** Ajanın açabildiği DXF, DWG, PDF, PNG, JPG/JPEG ve benzeri biçimler kullanılabilir. Her katta ölçü çizgileri, değerler ve birimler görünür olmalıdır. Yalnızca ölçek, alan bilgisi veya sohbete yazılan ölçüler yeterli değildir.
+
+Plan yoksa veya ölçüleri doğrulanamıyorsa ajan çalışmaya başlamadan ölçülü plan ister. CAD dosyası açılamıyorsa ölçü katmanları görünür bir PDF veya DXF aktarımı gönderin. Görseller ve bağımsız tatbikat örneği yalnızca arayüzü tanıtır.
+
 ## Kurulum
 
 [Skills CLI](https://github.com/vercel-labs/skills) ile aşağıdaki komutu çalıştırıp ajanlarınızı seçin.
@@ -27,7 +33,7 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 ## Örnek istek
 
-> fep-designer ile ekli kat planından Türkçe A3 kaçış panosu taslağı hazırla. Doğrulanmamış çıkışları ve eksik saha bilgilerini listele.
+> fep-designer ile ekli ölçülü kat planından Türkçe A3 kaçış panosu taslağı hazırla. Doğrulanmamış çıkışları ve eksik saha bilgilerini listele.
 
 - [Türkçe iş akışı](fep-designer/references/workflow.tr.md)
 - [A3 SVG şablonu](fep-designer/assets/a3.tr.svg)

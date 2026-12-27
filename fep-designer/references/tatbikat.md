@@ -1,13 +1,13 @@
 # Bağlantı testi ve tatbikat
 
-Yalnız planlama çalışmasında kullan. Etkin bir acil durumda bu modeli çalıştırarak yön verme. Baskı panosuna hesaplanan önerileri otomatik aktarma. Taslak ağı ve onaylanmış yolları ayır. Güzergâh uzunluğu tek başına güvenlik ölçütü değildir.
+Önce [zorunlu ölçü kontrolünü](workflow.tr.md#zorunlu-ölçü-kontrolü) uygula. Senaryo JSON dosyası tek başına ölçülü kaynak plan yerine geçmez. Yalnız planlama çalışmasında kullan. Etkin bir acil durumda bu modeli çalıştırarak yön verme. Baskı panosuna hesaplanan önerileri otomatik aktarma. Taslak ağı ve onaylanmış yolları ayır. Güzergâh uzunluğu tek başına güvenlik ölçütü değildir.
 
 ## Hazırlık
 
 - Konut için oda, mevcut ve belgelenen çıkışlar, dış buluşma yeri ve özel yardım gereksinimini sor. Kurumda kat, bölüm, başlangıçtaki kişi sayısı, merdiven eşleşmeleri, net geçiş genişlikleri, hareket kısıtları ve erişilebilirlik kaynaklarını incele. Kişileri isim yerine toplu sayı ile modelle.
 - Altlıkta bilinen bir uzunluğun iki ucunu ölç. Metre/piksel = gerçek metre / iki noktanın piksel uzaklığı. Farklı doğrultuda ikinci ölçüyle kontrol et. Çarpıklık varsa ölçü üretme. Yol boyunu gerçek yürüyüş hattının parçalarını toplayarak bul. Merdiven boyunu plandaki izdüşümden alma.
 - Açık geçişleri fiziksel bağlantılar olarak kur. Ortak kapı veya dar boğaz için tek düğüm kullan. Katlar arası bağlantının iki ucunu ayrı kimlikle, kat adıyla belirt. Buluşma konumunu çıkıştan sonra ayrıca incele. Bekleme alanını son çıkış gibi kodlama.
-- Mesafe veya kişi sayısı bilinmiyorsa uydurma. Nitel inceleme yap veya baştan sona kurgusal ve etiketli ayrı bir deneme hazırla. İki yönlü olmayan, yalnız transit kullanıma kapalı veya gruba göre değişen geçişlerde modeli basitleştirerek yanıltıcı sonuç verme. Bu araç çift yönlü, geçilebilir bağlantılar varsayar. Erişim profillerini ayrı çalıştır.
+- Mesafe veya kişi sayısı bilinmiyorsa uydurma. Eksik veriyi belirt ve ilgili analizi beklet. İki yönlü olmayan, yalnız transit kullanıma kapalı veya gruba göre değişen geçişlerde modeli basitleştirerek yanıltıcı sonuç verme. Bu araç çift yönlü, geçilebilir bağlantılar varsayar. Erişim profillerini ayrı çalıştır.
 
 ## Çevrimdışı araç
 
