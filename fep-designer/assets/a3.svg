@@ -32,6 +32,7 @@
 <g id="tank-gaps" inkscape:groupmode="layer" inkscape:label="Fire water reserve and site checks"/>
 <g id="panel-gaps" inkscape:groupmode="layer" inkscape:label="Panel monitoring and site checks"/>
 <g id="speaker-gaps" inkscape:groupmode="layer" inkscape:label="Audibility and speech intelligibility"/>
+<g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Voice alarm routing and capacity"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Heat coverage review"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Existing fire sounders"/>
 <g id="strobe-existing" inkscape:groupmode="layer" inkscape:label="Existing alarm strobes"/>
@@ -43,6 +44,7 @@
 <g id="tank-existing" inkscape:groupmode="layer" inkscape:label="Existing fire water tanks"/>
 <g id="panel-existing" inkscape:groupmode="layer" inkscape:label="Existing fire alarm panels"/>
 <g id="speaker-existing" inkscape:groupmode="layer" inkscape:label="Existing voice alarm speakers"/>
+<g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Existing voice alarm controllers"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Existing heat detectors"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire sounders"/>
 <g id="strobe-proposed" inkscape:groupmode="layer" inkscape:label="Proposed alarm strobes"/>
@@ -54,6 +56,7 @@
 <g id="tank-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire water tanks"/>
 <g id="panel-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire alarm panels"/>
 <g id="speaker-proposed" inkscape:groupmode="layer" inkscape:label="Proposed voice alarm speakers"/>
+<g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Proposed voice alarm controllers"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Proposed heat detectors"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">

@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Voice alarm controllers
+
+Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/VACIE.svg" width="32" alt="VACIE"> Voice alarm controller | `vacie-existing` | `vacie-proposed` | `vacie-gaps` |
+
 ## Voice alarm loudspeakers
 
 Use the [speaker guide](fep-designer/references/speakers.md) to identify and propose emergency announcement speakers on dimensioned floor plans. Check listener levels, speech intelligibility and line loads for each emergency zone. Keep proposals on technical review sheets.
