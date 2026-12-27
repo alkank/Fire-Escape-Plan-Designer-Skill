@@ -163,6 +163,10 @@ Analizlerden sonra [metraj kılavuzuyla](fep-designer/references/takeoff.tr.md) 
 
 Analizlerden sonra [rapor kılavuzuyla](fep-designer/references/report.tr.md) bütün katları yazdırılabilir tek HTML raporunda topla: açık eksikler, öneriyle kapanan eksikler, tavsiyeler, elle kontroller, doğrulanmamış veri ve yapılmayan analizler. Her bulguda ölçülen değer, sınır ve madde yazar. Rapor ön kontroldür, uygunluk belgesi değildir. İnceleme kutusunu mühendise bırak.
 
+## Tahliye simülasyonu
+
+Kaçış mesafesi, genişlik ve merdiven analizlerinden sonra [simülasyon kılavuzuyla](fep-designer/references/simulation.tr.md) her katın ve binanın ne zaman boşalacağını tahmin et. Her çıkışın kaybını dene, kuyrukları göster, aday çıkışları karşılaştır ve tahliyeyi plan üzerinde canlandır. Harekete geçme sürelerini ve kullanılabilir süreyi mühendisten al. Sonuç tahmindir, uygunluk belgesi değildir.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.
