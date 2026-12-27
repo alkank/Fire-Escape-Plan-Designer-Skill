@@ -53,6 +53,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Toplanma alanı kılavuzu](assembly.tr.md) vaziyet planında, çıkışlardan ayrılan herkesin yeterli büyüklükte ve güvenli bir alana ulaşıp ulaşmadığını denetler. Binalara ve tehlikelere uzaklığı, dış güzergâhları, levhaları ve sayımı kontrol et. Eksikleri kırmızıyla işaretle, kişileri yeniden dağıt ve incelenmiş konumlardan alan öner. Türkiye mevzuatı uzaklık veya kişi başına alan vermez, kullanılan değerlerin dayanağını kaydet.
 
+## Engelli erişimi ve bekleme noktaları
+
+[Engelli erişimi kılavuzu](access.tr.md) merdiven kullanamayan kişiler içindir. Her katta engelsiz güzergâhları, kapı genişliklerini, rampaları, tahliye bekleme noktalarını, işaretleri, yardım çağrısını ve tahliye yöntemini kontrol et. Engelleri kırmızıyla işaretle ve incelenmiş konumlardan bekleme noktası öner. Yalnızca kişi sayısı kaydet, ad veya sağlık bilgisi yazma.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.

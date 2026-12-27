@@ -80,7 +80,7 @@ Set regulation to 2026 for new projects under the [new text](https://www.resmiga
 - discharge also accepts type protected, a corridor or hall with the same protection as the stair. It needs only door_width_cm.
 - Education buildings with a spiral stair need young_pupils.
 - single_exit_basis is refused above the height and head count in the table. Check the other conditions by hand. In dwellings from 21.50 to 30.50 m structure height one of the two stairs may be unprotected. Give enclosure_basis for it.
-- Check by hand the lobby size of 3 to 6 m² and 1.8 m depth, re-entry doors at least every 4 floors (art. 47/4), scissor stairs (art. 41/12), the distance between two stairs on one corridor (art. 39/5) and refuge points for wheelchairs (art. 35).
+- Check by hand the lobby size of 3 to 6 m² and 1.8 m depth, re-entry doors at least every 4 floors (art. 47/4), scissor stairs (art. 41/12) and the distance between two stairs on one corridor (art. 39/5). Check refuge points with the [access guide](access.md).
 
 ## Drawing layers
 

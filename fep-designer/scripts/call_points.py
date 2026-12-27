@@ -579,10 +579,112 @@ def draw_assembly(element,doc,layers,m,r,stage,tr,vb):
           wrong if areas+exits or result["issues"] else fine,text_anchor="start")
 
 
+ACCESS_CHECKS = {
+    "place":("yeri uygun değil","unsuitable place"),"unprotected":("yangından korunmuyor","not fire protected"),
+    "blocks_route":("kaçış yolunu daraltıyor","narrows the escape route"),"space":("yer ölçüsü küçük","space too small"),
+    "lobby_size":("hol alanı sınır dışında","lobby size outside limits"),"sign":("işaret yok veya yüksekliği yanlış","sign missing or at wrong height"),
+    "floor_mark":("zemin işareti yok","no floor marking"),"call":("yardım çağrısı yok veya yüksekliği yanlış","help call missing or at wrong height"),
+    "call_text":("çağrı talimatı yok veya yüksekliği yanlış","call instructions missing or at wrong height"),"plan":("tahliye ekibi veya yöntemi yok","no evacuation method or team"),
+    "unreachable":("engelsiz yol yok","no step-free route"),"full":("yer yetmiyor","not enough spaces"),"walk":("yol çok uzun","route too long"),
+    "no_refuge":("kullanılabilir bekleme noktası yok","no usable refuge"),"spaces":("yer sayısı az","too few spaces"),
+    "emergency_lift":("acil durum asansörü yok","no emergency lift")}
+
+
+def draw_access(element,doc,layers,m,r,stage,tr,vb):
+    """Draw step-free routes, obstacles and refuge spaces. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "refuges" not in result or after and not r["proposed"] and not r["repairs"]:
+        return
+    fine,new,wrong,old = "#006b47","#1f5fa8","#c00000",r["before"]
+    layer = layers["access-proposed" if after else "access-existing"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Access label clipped")
+        side = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.2f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [ACCESS_CHECKS[v][0 if tr else 1] for v in found]
+    def spot(k,x,y):
+        return m.get("label_mm",{}).get(k,[x,y])
+    people = "kişi" if tr else "people"
+    for o,v in result["origins"].items():
+        if after and v==old["origins"][o]:
+            continue
+        color = wrong if v["issues"] else new if after else fine
+        for t in v["to"]:
+            element(layer,"polyline",points=" ".join(f"{m['nodes'][k][0]},{m['nodes'][k][1]}" for k in t["nodes"]),fill="none",
+                    stroke=new if after else fine,stroke_width=1,stroke_dasharray="3 1.5" if after else "none",data_case=stage,data_origin=o)
+    if not after:
+        kinds = dict(door=("kapı","door"),ramp=("rampa","ramp"),passage=("geçiş","passage"),steps=("basamak","steps"))
+        for k,e in result["elements"].items():
+            (x,y),(xx,yy) = (m["nodes"][v] for v in e["link"])
+            color = wrong if e["issues"] else fine
+            element(layer,"circle",cx=(x+xx)/2,cy=(y+yy)/2,r=1.4,fill="white",stroke=color,stroke_width=.7,data_case=stage,data_element=k)
+            if e["failed"]:
+                element(layer,"line",x1=x,y1=y,x2=xx,y2=yy,stroke=wrong,stroke_width=.8,stroke_dasharray="1.5 1",data_case=stage)
+                facts = []
+                for f in e["failed"]:
+                    if f["check"]=="slope":
+                        facts.append(f"%{show(f['value'])} > %{show(f['limit'])}" if tr else f"{show(f['value'])}% > {show(f['limit'])}%")
+                    elif f["check"]=="width":
+                        facts.append(f"{show(f['value'])} < {show(f['limit'])} cm")
+                    elif f["check"]=="threshold":
+                        facts.append(("eşik " if tr else "threshold ")+f"{show(f['value'])} mm")
+                x,y = spot(k,(x+xx)/2,(y+yy)/2-3)
+                write(layer,x,y,f"{k} {kinds[e['type']][0 if tr else 1]} "+", ".join(facts),wrong)
+        for k in m["exits"]:
+            x,y = m["nodes"][k]
+            element(layer,"rect",x=x-2,y=y-2,width=4,height=4,fill=fine,data_case=stage,data_exit=k)
+            x,y = spot(k,x,y+7)
+            write(layer,x,y,k+(" engelsiz çıkış" if tr else " step-free exit"),fine)
+    for o,v in result["origins"].items():
+        if after and v==old["origins"][o]:
+            continue
+        color = wrong if v["issues"] else new if after else fine
+        x,y = m["nodes"][o]
+        if not after:
+            element(layer,"circle",cx=x,cy=y,r=1.5,fill=color,data_case=stage,data_origin=o)
+        rows = [] if after else [f"{o} {v['persons']} {people}"]
+        rows += [f"{o} → {t['target']} {show(t['distance_m'])} m" for t in v["to"]]
+        if not after or v["issues"]:
+            rows += words(v["issues"])
+        x,y = spot(o,x,y-8.5)
+        for i,t in enumerate(rows):
+            write(layer,x,y+19.5+4.5*i if after else y-4.5*(len(rows)-1-i),t,color,data_origin=o)
+    taken = {}
+    for v in result["origins"].values():
+        for t in v["to"]:
+            taken[t["target"]] = taken.get(t["target"],0)+t["persons"]
+    for k,d in result["refuges"].items():
+        planned = k in r["proposed"]
+        if after and not planned:
+            continue
+        text = f"{k} {taken.get(k,0)}/{d['spaces']} "+("yer" if tr else "spaces")
+        x,y = m["nodes"][k]
+        x,y = spot(k,x,y-8-4.5*len(d["issues"]))
+        for i,t in enumerate([text]+words(d["issues"])):
+            write(layer,x,y+4.5*i,t,wrong if d["issues"] else new if after else fine,data_refuge=k)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    text = (f"{title}: yardım gereken {result['people']} kişi • bekleme yeri {result['spaces']} • yersiz kalan {result['unplaced']}" if tr else
+            f"{title}: {result['people']} people need help • refuge spaces {result['spaces']} • without a place {result['unplaced']}")
+    x,y = m["review_label"]
+    write(layers["access-gaps"],x,y+(12 if after else 6),", ".join([text]+words(result["issues"])),
+          wrong if result["flags"] or result["issues"] else fine,text_anchor="start")
+    if after:
+        for i,v in enumerate(r["repairs"]):
+            names = ", ".join(v["elements"])
+            write(layers["access-gaps"],x,y+18+6*i,(f"{names} düzeltilirse {v['origin']} → {v['target']} {show(v['distance_m'])} m" if tr else
+                  f"Correct {names} to open {v['origin']} → {v['target']} {show(v['distance_m'])} m"),"#b34400",text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -600,7 +702,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -653,6 +755,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="assembly":
         names = (["Mevcut toplanma alanları ve yolları","Önerilen toplanma alanları ve yolları","Toplanma alanı eksikleri"] if tr else
                  ["Existing assembly areas and routes","Proposed assembly areas and routes","Assembly area shortfalls"])
+    if kind=="access":
+        names = (["Mevcut engelsiz güzergâhlar ve bekleme noktaları","Önerilen bekleme noktaları ve güzergâhlar","Engelli erişimi eksikleri"] if tr else
+                 ["Existing step-free routes and refuges","Proposed refuges and routes","Access shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -711,6 +816,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="assembly":
                 color="#c00000"
                 draw_assembly(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="access":
+                color="#c00000"
+                draw_access(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

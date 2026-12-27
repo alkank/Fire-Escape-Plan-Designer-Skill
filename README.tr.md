@@ -106,6 +106,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Toplanma alanları | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
 
+## Engelli erişimi ve bekleme noktaları
+
+[Engelli erişimi kılavuzu](fep-designer/references/access.tr.md) merdiven kullanamayan kişiler içindir. Her katta engelsiz güzergâhları, kapı genişliklerini, rampaları, tahliye bekleme noktalarını, işaretleri, yardım çağrısını ve tahliye yöntemini kontrol et. Engelleri kırmızıyla işaretle ve incelenmiş konumlardan bekleme noktası öner. Yalnızca kişi sayısı kaydet, ad veya sağlık bilgisi yazma.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Güzergâh ve bekleme noktası | `access-existing` | `access-proposed` | `access-gaps` |
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.

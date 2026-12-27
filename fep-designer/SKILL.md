@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans. Use for travel distance, dead-end corridors, occupant load, exit widths, escape stairs, fire compartments, fire doors, smoke exhaust, stair pressurisation, assembly areas, evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, alarm panels, water tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke and heat detectors, sounders, strobes, exit signage, emergency lighting, accessibility and drills. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, alarm panelleri, su depoları, pompalar, itfaiye su alma ağızları, su verme bağlantıları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, acil çıkış levhaları, acil aydınlatma ve tatbikat.
+description: Design or review ISO 23601 escape plans. Use for travel distance, dead-end corridors, occupant load, exit widths, escape stairs, fire compartments, fire doors, smoke exhaust, stair pressurisation, assembly areas, extinguishers (F001), hose cabinets, reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, alarm panels, water tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke and heat detectors, sounders, strobes, exit signage, emergency lighting, refuges, accessibility and drills. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, alarm panelleri, su depoları, pompalar, itfaiye su alma ağızları, su verme bağlantıları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, acil çıkış levhaları, acil aydınlatma ve tatbikat.
 ---
 
 # Fire Escape Plan Designer
@@ -59,6 +59,10 @@ Use the [smoke control guide](references/smoke-control.md) to check smoke exhaus
 ## Assembly areas
 
 Use the [assembly area guide](references/assembly.md) on a site plan to check whether everyone leaving the exits reaches a safe area with enough room. Check the distance from buildings and hazards, outdoor routes, signs and the headcount. Mark shortfalls red, redistribute people and propose areas from screened positions. Turkish rules set no distance or area per person, so record the basis of the values used.
+
+## Accessible routes and refuges
+
+Use the [access guide](references/access.md) for people who cannot use stairs. Check step-free routes, door widths, ramps, refuge spaces, signs, help calls and the evacuation method on each floor. Mark obstacles red and propose refuges from screened positions. Record numbers only, never names or medical details.
 
 ## Fire regulation in Türkiye
 

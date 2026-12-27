@@ -111,6 +111,14 @@ Use the [assembly area guide](fep-designer/references/assembly.md) on a site pla
 |---|---|---|---|
 | <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Assembly areas | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
 
+## Accessible routes and refuges
+
+Use the [access guide](fep-designer/references/access.md) for people who cannot use stairs. Check step-free routes, door widths, ramps, refuge spaces, signs, help calls and the evacuation method on each floor. Mark obstacles red and propose refuges from screened positions. Record numbers only, never names or medical details.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Routes and refuges | `access-existing` | `access-proposed` | `access-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

@@ -80,7 +80,7 @@
 - discharge için protected türü de kullanılabilir. Merdivenle aynı korunuma sahip koridor veya hol demektir, yalnızca door_width_cm ister.
 - Dairesel merdivenli eğitim yapısında young_pupils gerekir.
 - Tablodaki yükseklik ve kişi sınırının üzerinde single_exit_basis reddedilir. Diğer koşulları elle kontrol et. Yapı yüksekliği 21,50–30,50 m arasındaki konutta iki merdivenden biri korunumsuz olabilir. Onun için enclosure_basis yaz.
-- Holün 3–6 m² alanını ve 1,8 m derinliğini, en çok 4 katta bir geri giriş kapısını (m.47/4), makas merdiveni (m.41/12), aynı koridordaki iki merdivenin aralığını (m.39/5) ve tekerlekli sandalye bekleme noktalarını (m.35) elle kontrol et.
+- Holün 3–6 m² alanını ve 1,8 m derinliğini, en çok 4 katta bir geri giriş kapısını (m.47/4), makas merdiveni (m.41/12), aynı koridordaki iki merdivenin aralığını (m.39/5) elle kontrol et. Bekleme noktalarını [engelli erişimi kılavuzuyla](access.tr.md) denetle.
 
 ## Çizim katmanları
 
