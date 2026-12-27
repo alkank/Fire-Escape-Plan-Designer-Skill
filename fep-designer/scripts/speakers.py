@@ -1,6 +1,7 @@
 """Screen whole voice alarm configurations using documented receiver results."""
 import re
 from call_points import num, require
+from alarms import listener_target
 
 
 def screen_speakers(m):
@@ -46,16 +47,8 @@ def screen_speakers(m):
             issues[k]=failures
     targets={}
     for k,p in points.items():
-        margin=num(p["margin_db"])
-        threshold=num(p["min_sti"])
-        require(margin>=0 and 0<threshold<=1 and p["zone"].strip(),"Check receiver criteria")
-        level=max(num(p["min_dba"]),num(p["ambient_dba"])+max(margin,15 if tr else 0))
-        if tr:
-            require(num(p["height_m"])==num(1.5) and p["space"] in ("sleep","bath","shower","other"),
-                    "Verify Article 81 receiver height and room use")
-            if p["space"]!="other":
-                level=max(level,75)
-        targets[k]=float(level)
+        require(0<num(p["min_sti"])<=1 and p["zone"].strip(),"Check receiver criteria")
+        targets[k]=listener_target(p,tr)
 
     def stage(active,case):
         require(isinstance(case.get("basis"),str) and case["basis"].strip(),

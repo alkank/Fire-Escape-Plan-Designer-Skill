@@ -287,13 +287,17 @@ def run(m,links,exits,scenario):
     require(all("done" in p for p in people),"The flow is stuck, change the assigned exits: "+scenario["id"])
 
     out = [p for p in people if p["end"] in exits]
+    waiting = [p for p in people if p["end"] in refuges]
     lost = {nodes[m["spaces"][k]["node"]]["floor"] for k in trapped}
+    lost.update(nodes[p["end"]]["floor"] for p in waiting)
     clear = {f:None if f in lost else round(max(p["left"] for p in people if p["floor"]==f),1)
              for f in m["floors"] if any(nodes[s["node"]]["floor"]==f for s in m["spaces"].values())}
-    total = None if trapped or not people else round(max(p["done"] for p in people),1)
+    total = None if trapped or waiting or not people else round(max(p["done"] for p in people),1)
     issues,over,limit = [],0,m.get("available_s")
     if trapped:
         issues.append("no_route")
+    if waiting:
+        issues.append("rescue_pending")
     if limit:
         margin = float(limit["margin_s"])
         for name,key,got in [("building_time","building",total)]+[("floor_time:"+f,f,v) for f,v in clear.items()]:
@@ -301,6 +305,7 @@ def run(m,links,exits,scenario):
                 issues.append(name)
                 over += got+margin-float(limit[key])
     return dict(id=scenario["id"],blocked=sorted(blocked),total_s=total,floors=clear,evacuated=len(out),trapped=trapped,
+                exit_times_s=sorted(round(p["done"],1) for p in out),
                 waiting_at_refuges={k:sum(p["end"]==k for p in people) for k in refuges if any(p["end"]==k for p in people)},
                 exits={k:dict(persons=sum(p["end"]==k for p in out),last_s=round(max((p["done"] for p in out if p["end"]==k),default=0),1)) for k in exits},
                 links={k:dict(persons=s["persons"],flow_per_s=round(links[k]["flow"],2),most_waiting=s["most_waiting"],longest_wait_s=round(s["longest"],1),most_inside=s["most_inside"],
@@ -317,18 +322,18 @@ def simulate(m):
         links,exits = network(m,chosen)
         found = [run(m,links,exits,s) for s in m["scenarios"]]
         count = sum(len(s["issues"]) for s in found)
-        value = (count,sum(sum(s["trapped"].values()) for s in found),round(sum(s["over_s"] for s in found),1))
+        value = (sum(sum(s["trapped"].values()) for s in found),count,round(sum(s["over_s"] for s in found),1))
         return value,dict(issues=count,worst_s=None if any(s["total_s"] is None for s in found) else max(s["total_s"] for s in found),scenarios=found)
 
     best,before = assess(())
     after,proposed,options,rejected = before,[],{},{}
     sites = sorted(m.get("candidates",{}))
     for size in range(1,min(3,len(sites))+1):
-        if size>1 and not best[0]:
+        if size>1 and not any(best[:2]):
             break
         trials = []
         for chosen in combinations([k for k in sites if k not in rejected],size):
-            require(len(options)<=200,"Reduce candidates")
+            require(len(options)<200,"Reduce candidates")
             try:
                 value,trial = assess(chosen)
             except BothWays as e:
@@ -336,7 +341,11 @@ def simulate(m):
                     rejected[chosen[0]] = str(e)
                 continue
             options["+".join(chosen)] = dict(issues=trial["issues"],worst_s=trial["worst_s"])
-            trials.append((value,trial["worst_s"] or inf,chosen,trial))
+            # A faster result elsewhere must not hide a newly stranded group.
+            if not any(n>old["trapped"].get(room,0)
+                       for old,new in zip(before["scenarios"],trial["scenarios"])
+                       for room,n in new["trapped"].items()):
+                trials.append((value,trial["worst_s"] or inf,chosen,trial))
         if trials:
             value,_,chosen,trial = min(trials,key=lambda t:t[:3])
             if value<best:
@@ -363,7 +372,7 @@ if(p[0]!==q[0])return u<.5?p:q;return[p[0],p[1]+(q[1]-p[1])*u,p[2]+(q[2]-p[2])*u
 function draw(){const r=S(),c={};let left=r.lost.reduce((n,x)=>n+x[1],0),wait=0;document.querySelectorAll('canvas').forEach(e=>{const w=e.clientWidth*devicePixelRatio,h=e.clientHeight*devicePixelRatio;
 if(e.width!==Math.round(w)||e.height!==Math.round(h)){e.width=Math.round(w);e.height=Math.round(h)}const g=e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.width,e.height);g.scale(e.width/e.dataset.w,e.height/e.dataset.h);c[e.dataset.floor]=g});
 const dot=(p,i,col)=>{const g=c[p[0]],n=i%90,a=n*2.4,d=.45*Math.sqrt(n);g.fillStyle=col;g.beginPath();g.arc(p[1]+d*Math.cos(a),p[2]+d*Math.sin(a),.9,0,7);g.fill()};const rows={};
-r.people.forEach((p,i)=>{const w=r.ways[p[0]],t=now*10;if(t>=p[p.length-1]){return}left++;let at=w[0];
+r.people.forEach((p,i)=>{const w=r.ways[p[0]],t=now*10;if(t>=p[p.length-1]){const end=w[w.length-1];if(D.refuges.includes(end)){left++;dot(D.nodes[end],i,'#713d9a')}return}left++;let at=w[0];
 for(let j=0;j<(p.length-2)/2;j++){const a=p[2+2*j],b=p[3+2*j];if(t<a){const q=t>=(j?p[1+2*j]:p[1]);if(q){wait++;rows[at]=(rows[at]||0)+1}dot(D.nodes[at],q?rows[at]:i,q?'#b34400':'#4a4a4a');return}
 if(t<b){dot(place(0,w[j],w[j+1],(t-a)/(b-a)),i,'#1f5fa8');return}at=w[j+1]}});
 r.lost.forEach(x=>{for(let i=0;i<x[1];i++)dot(D.nodes[x[0]],i,'#c00000')});
@@ -398,7 +407,9 @@ def page(m,r,bases):
     def verdict(s):
         words = []
         for i in s["issues"]:
-            if i=="no_route":
+            if i=="rescue_pending":
+                words.append(say("Bekleme noktasında kurtarma bekleniyor","Rescue pending at refuge"))
+            elif i=="no_route":
                 words.append(say("Çıkış yolu olmayan: ","No way out: ")+", ".join(f"{k} ({n})" for k,n in s["trapped"].items()))
             else:
                 words.append(say("Bina süresi yetmiyor","Building time too long") if i=="building_time" else say("Kat süresi yetmiyor: ","Floor time too long: ")+i.split(":")[1])
@@ -420,7 +431,7 @@ def page(m,r,bases):
 
     def chart(i):
         found = [(r[s]["scenarios"][i],t,c,dash) for (s,t),c,dash in zip(stages,("#4a4a4a","#1f5fa8"),("none","6 3"))]
-        lines = [([sorted(p[2][-1] for p in s["people"]),sum(s["trapped"].values())],t,c,d) for s,t,c,d in found]
+        lines = [([s["exit_times_s"],r["persons"]-s["evacuated"]],t,c,d) for s,t,c,d in found]
         mark = float(limit["building"])-float(limit["margin_s"]) if limit and "building" in limit else None
         far = max([v[0][-1] for v,*_ in lines if v[0]]+[mark or 1])*1.05
         x,y = lambda t:50+t/far*400,lambda n:170-n/r["persons"]*140
@@ -468,7 +479,7 @@ def page(m,r,bases):
                 out.append(f'<rect x="{d["at"][0]-2}" y="{d["at"][1]-2}" width="4" height="4" fill="{color}"{extra}/><text x="{d["at"][0]}" y="{d["at"][1]-4}" text-anchor="middle" fill="{color}" {halo}{extra}>{escape(k)}</text>')
         return "".join(out)+f'</svg><canvas data-floor="{escape(f)}" data-w="{w}" data-h="{h}"></canvas></div></figure>'
 
-    data = dict(nodes={k:[d["floor"],*d["at"]] for k,d in nodes.items()},words=[say("içeride","inside"),say("kuyrukta","queueing"),say("Oynat","Play"),say("Durdur","Pause")],runs={})
+    data = dict(refuges=m.get("refuges",[]),nodes={k:[d["floor"],*d["at"]] for k,d in nodes.items()},words=[say("içeride","inside"),say("kuyrukta","queueing"),say("Oynat","Play"),say("Durdur","Pause")],runs={})
     for stage,_ in stages:
         data["runs"][stage] = []
         for s in r[stage]["scenarios"]:
@@ -496,13 +507,13 @@ def page(m,r,bases):
     if new:
         enough = not r["after"]["issues"]
         html.append(f'<p class="new">{escape((say("Önerilen: ","Proposed: ") if enough else say("Öneri yetmiyor, en iyi seçenek: ","Not enough, best option: "))+", ".join(new))}</p>')
-    if any(s["waiting_at_refuges"] for s in r["before"]["scenarios"]):
+    if any(s["waiting_at_refuges"] for stage,_ in stages for s in r[stage]["scenarios"]):
         html.append(f'<p class="bad">{escape(say("Bekleme noktasındaki kişiler tahliye edilmiş sayılmaz. Onlar için ayrı kurtarma planı gerekir.","People at refuges are not evacuated. They need a separate rescue plan."))}</p>')
     if r["untested_exits"]:
         html.append(f'<p class="bad">{escape(say("Kaybı denenmeyen çıkışlar: ","Exits never lost in a scenario: ")+", ".join(r["untested_exits"]))}</p>')
     html.append(f'<h2>{escape(say("Canlandırma","Playback"))}</h2><div class="bar"><select id="stage" aria-label="{say("Durum","Stage")}">{options(stages)}</select><select id="case" aria-label="{say("Senaryo","Scenario")}">{options(enumerate(s["id"] for s in m["scenarios"]))}</select>'
                 f'<button id="play" type="button">{data["words"][2]}</button><select id="speed" aria-label="{say("Hız","Speed")}">{options([(5,"5×"),(1,"1×"),(20,"20×")])}</select><input id="t" type="range" min="0" step="0.1" value="0" aria-label="{say("Zaman","Time")}"><span id="clock"></span></div>'
-                f'<p>{escape(say("Gri: henüz hareket etmedi. Mavi: yürüyor. Turuncu: kuyrukta. Kırmızı: çıkış yolu yok. Kırmızı çarpı: kapalı. Noktalar yaklaşık konumdur.","Grey: not moving yet. Blue: walking. Orange: queueing. Red: no way out. Red cross: blocked. Dots show approximate positions."))}</p>')
+                f'<p>{escape(say("Gri: henüz hareket etmedi. Mavi: yürüyor. Turuncu: kuyrukta. Mor: kurtarma bekliyor. Kırmızı: çıkış yolu yok. Kırmızı çarpı: kapalı. Noktalar yaklaşık konumdur.","Grey: not moving yet. Blue: walking. Orange: queueing. Purple: awaiting rescue. Red: no way out. Red cross: blocked. Dots show approximate positions."))}</p>')
     html.append('<div class="floors">'+"".join(map(sheet,m["floors"]))+"</div>")
     html.append(f'<h2>{escape(say("İçeride kalan kişi","People still inside"))}</h2><div class="charts">'+"".join(chart(i) for i in range(len(m["scenarios"])))+"</div>")
     if waits:

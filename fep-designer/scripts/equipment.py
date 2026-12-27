@@ -29,7 +29,7 @@ from hydrants import screen_hydrants
 from sprinklers import screen_sprinklers
 from alarms import screen_alarms
 from detectors import screen_detectors
-from call_points import analyse, is_2026, num, render, require
+from call_points import EQUIPMENT_ICONS, analyse, is_2026, num, render, require
 
 
 def quantity(m):
@@ -157,7 +157,7 @@ def screen_sheet(models):
     reports,found = {},[]
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vehicle","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
+        require(kind in EQUIPMENT_ICONS and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
         require(is_2026(m)==is_2026(models[0]),"Use one fire regulation per sheet")
@@ -247,10 +247,16 @@ def run(models,base):
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement
+        # Anchor once so that no gap layer covers earlier device markers.
+        existing = {k+"-existing" for k in EQUIPMENT_ICONS}
+        gaps = {k+"-gaps" for k in EQUIPMENT_ICONS}
+        anchor = next(n for n in root.childNodes if n.nodeType==1 and n.getAttribute("id") in existing)
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","smokecontrol-gaps","assembly-gaps","access-gaps","aed-gaps","aid-gaps","cutoff-gaps","gas-gaps","blanket-gaps","vehicle-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
-                root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","smokecontrol-existing","assembly-existing","access-existing","aed-existing","aid-existing","cutoff-existing","gas-existing","blanket-existing","vehicle-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
+            if group.getAttribute("id") in gaps:
+                root.insertBefore(group,anchor)
+        warning = next((n for n in root.childNodes if n.nodeType==1 and n.getAttribute("id")=="review-warning"),None)
+        if warning is not None:
+            root.appendChild(warning)
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

@@ -37,6 +37,14 @@
 <g id="stairs-gaps" inkscape:groupmode="layer" inkscape:label="Merdiven kapasitesi ve özellik eksikleri"/>
 <g id="compartment-gaps" inkscape:groupmode="layer" inkscape:label="Kompartıman eksikleri"/>
 <g id="smokecontrol-gaps" inkscape:groupmode="layer" inkscape:label="Duman kontrolü eksikleri"/>
+<g id="assembly-gaps" inkscape:groupmode="layer" inkscape:label="Toplanma alanı eksikleri"/>
+<g id="access-gaps" inkscape:groupmode="layer" inkscape:label="Engelli erişimi eksikleri"/>
+<g id="aed-gaps" inkscape:groupmode="layer" inkscape:label="OED erişim ve sayı eksikleri"/>
+<g id="aid-gaps" inkscape:groupmode="layer" inkscape:label="İlk yardım erişimi eksikleri"/>
+<g id="cutoff-gaps" inkscape:groupmode="layer" inkscape:label="Kesilemeyen kaynaklar"/>
+<g id="gas-gaps" inkscape:groupmode="layer" inkscape:label="Gaz algılama ve kesme eksikleri"/>
+<g id="blanket-gaps" inkscape:groupmode="layer" inkscape:label="Yangın battaniyesi eksikleri"/>
+<g id="vehicle-gaps" inkscape:groupmode="layer" inkscape:label="İtfaiye erişimi eksikleri"/>
 <g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Anons yönlendirmesi ve kapasite kontrolleri"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın sirenleri"/>
@@ -54,6 +62,14 @@
 <g id="stairs-existing" inkscape:groupmode="layer" inkscape:label="Mevcut kaçış merdivenleri"/>
 <g id="compartment-existing" inkscape:groupmode="layer" inkscape:label="Mevcut kompartımanlar ve yangın kapıları"/>
 <g id="smokecontrol-existing" inkscape:groupmode="layer" inkscape:label="Mevcut duman tahliyesi ve basınçlandırma"/>
+<g id="assembly-existing" inkscape:groupmode="layer" inkscape:label="Mevcut toplanma alanları ve yolları"/>
+<g id="access-existing" inkscape:groupmode="layer" inkscape:label="Mevcut engelsiz güzergâhlar ve bekleme noktaları"/>
+<g id="aed-existing" inkscape:groupmode="layer" inkscape:label="Mevcut OED cihazları"/>
+<g id="aid-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ilk yardım noktaları"/>
+<g id="cutoff-existing" inkscape:groupmode="layer" inkscape:label="Mevcut enerji ve gaz kesme noktaları"/>
+<g id="gas-existing" inkscape:groupmode="layer" inkscape:label="Mevcut gaz dedektörleri ve otomatik vanalar"/>
+<g id="blanket-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın battaniyeleri"/>
+<g id="vehicle-existing" inkscape:groupmode="layer" inkscape:label="Mevcut itfaiye yolları ve konumları"/>
 <g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil anons santralleri"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın sirenleri"/>
@@ -71,6 +87,14 @@
 <g id="stairs-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen kaçış merdivenleri"/>
 <g id="compartment-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın duvarları ve kapıları"/>
 <g id="smokecontrol-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen duman tahliyesi ve basınçlandırma"/>
+<g id="assembly-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen toplanma alanları ve yolları"/>
+<g id="access-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen bekleme noktaları ve güzergâhlar"/>
+<g id="aed-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen OED cihazları"/>
+<g id="aid-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ilk yardım noktaları"/>
+<g id="cutoff-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen kesme noktaları"/>
+<g id="gas-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen gaz dedektörleri ve vanalar"/>
+<g id="blanket-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın battaniyeleri"/>
+<g id="vehicle-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen itfaiye yolları ve konumları"/>
 <g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil anons santralleri"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>

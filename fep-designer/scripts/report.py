@@ -56,7 +56,7 @@ SOUND = {"not_heard":("Alarm duyulmuyor","Alarm not heard"),"not_seen":("Flaşö
 AREA = {"not_fully_assigned":("Algılanmayan alan","Area without detection"),"missing":("Korunmayan alan","Area without protection")}
 OWN = {
     "travel":{"travel":("Kaçış mesafesi uzun","Travel distance too long"),"one_way":("Tek yönlü mesafe uzun","One-way distance too long"),"inner":("Oda veya daire içi mesafe uzun","Distance inside the room or unit too long"),
-        "unreachable":("Çıkışa yol yok","No route to an exit"),"dead_end":("Çıkmaz koridor uzun","Dead end too long"),"part":("Koridorun bir bölümü sınır dışında","Part of the corridor beyond the limit")},
+        "unreachable":("Çıkışa yol yok","No route to an exit"),"dead_end_review":("Çıkmaz koridor sınırını doğrulayın","Verify dead-end limit"),"dead_end":("Çıkmaz koridor uzun","Dead end too long"),"part":("Koridorun bir bölümü sınır dışında","Part of the corridor beyond the limit")},
     "width":{"exit_count":("Çıkış sayısı yetersiz","Too few exits"),"capacity":("Çıkış kapasitesi yetersiz","Exit capacity too low"),"separation":("Çıkışlar birbirine yakın","Exits too close together"),
         "half_load":("Yükün yarısını karşılamıyor","Carries less than half the load"),"min_width":("Temiz genişlik yetersiz","Clear width too small"),"leaf_width":("Kanat genişliği uygun değil","Door leaf width not allowed"),
         "height":("Yükseklik yetersiz","Height too low"),"swing":("Kaçış yönüne açılmıyor","Does not open in the escape direction"),"panic":("Panik kolu yok","No panic hardware"),"shape":("Merdiven tipi uygun değil","Stair type not allowed"),
@@ -246,7 +246,9 @@ def points(m,r,stage,side):
         add("spacing",v["path"][0]+"–"+v["path"][-1],v["length_m"],r["spacing_m"],"m")
     if kind=="travel":
         for d in s["dead_ends"]:
-            if d["exceeds"]:
+            if d["exceeds"] is None:
+                add("dead_end_review",d["end"],d["length_m"],None,"m",review=True)
+            elif d["exceeds"]:
                 add("dead_end",d["end"],d["length_m"],d["limit_m"],"m")
         named = {who for _,who in found}
         for g in s["gaps"]:
@@ -329,6 +331,7 @@ def points(m,r,stage,side):
 def collect(sheets):
     """Take one list of models per sheet. Return findings, rejected candidates, scope and sources."""
     require(isinstance(sheets,list) and sheets,"Give at least one sheet")
+    require(all(isinstance(sheet,list) and sheet for sheet in sheets),"Empty sheet")
     first = sheets[0][0]
     side = 0 if first.get("lang")=="tr" else 1
     rows,rejected,scope,sources,done = {},[],{},[],set()

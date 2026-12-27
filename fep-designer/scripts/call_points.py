@@ -98,12 +98,22 @@ def analyse(m, policy=None):
 
     if policy is not None:
         return policy(m, measure)
-    missing,before = measure(existing)
+    requested=m.get("credited",existing)
+    require(isinstance(requested,list) and len(set(requested))==len(requested)
+            and set(requested)<=set(existing),"Check credited call points")
+    def accessible(k):
+        attrs=m.get("site_checks",{}).get(k,{})
+        for key in ("visible","accessible"):
+            require(attrs.get(key) is None or type(attrs[key]) is bool,"Invalid site check")
+        return k in m["escape_route"] and attrs.get("accessible") is not False
+    credited=[k for k in requested if accessible(k)]
+    candidates=[k for k in eligible if accessible(k)]
+    missing,before = measure(credited)
     after, chosen = before, []
     while missing:
         best = None
-        for k in sorted(set(eligible)-set(chosen)):
-            cost,report = measure(existing+chosen+[k])
+        for k in sorted(set(candidates)-set(chosen)):
+            cost,report = measure(credited+chosen+[k])
             if cost < missing and (best is None or cost < best[0]):
                 best = cost,k,report
         if best is None:
@@ -121,7 +131,8 @@ def analyse(m, policy=None):
                          if height is not None and m["country"]=="TR" else None)
     return dict(site_checks=checks, status="DRAFT_NETWORK_ONLY",floor=m["floor"],source=m["drawing"],
                 evidence=m["dimensions"],rule=m["rule"],limit_m=float(limit),
-                confirmed=existing,off_route_check=sorted(set(existing)-set(m["escape_route"])),proposed=chosen,before=before,after_if_installed=after)
+                confirmed=existing,credited=credited,excluded=sorted(set(existing)-set(credited)),
+                off_route_check=sorted(set(existing)-set(m["escape_route"])),proposed=chosen,before=before,after_if_installed=after)
 
 
 def draw_routes(element,doc,layers,m,r,stage,tr,vb):
@@ -1112,10 +1123,13 @@ def draw_vehicles(element,doc,layers,m,r,stage,tr,vb):
     write(gaps,x,y+(12 if after else 6)," • ".join(rows),wrong if bad else fine,text_anchor="start")
 
 
+EQUIPMENT_ICONS = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","blanket":"BL.svg","vehicle":"FV.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","blanket":"BL.svg","vehicle":"FV.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = EQUIPMENT_ICONS[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -1127,13 +1141,14 @@ def render(base,m,r,review,kind="mcp",warning=True):
         return node
     indexed = {e.getAttribute("id"):e for e in doc.getElementsByTagName("*") if e.hasAttribute("id")}
     require(all(k in indexed for k in ("draft","ai-notice")), "Keep the draft and notice groups")
+    require("review-warning" not in indexed or (review and not warning),"Use a clean base without review marks")
     require("guides" not in indexed, "Complete the dimensioned base first")
     vb = list(map(float,root.getAttribute("viewBox").replace(","," ").split()))
     require(len(vb)==4 and vb[:2]==[0,0] and all(root.getAttribute(k).endswith("mm")
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vehicle","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in EQUIPMENT_ICONS
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -1317,7 +1332,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
         # Label the review sheet in its reserved space.
         x,y=m["review_label"]
         require(0<num(x)<vb[2] and 0<num(y)<vb[3],"Invalid review label position")
-        text=element(gaps,"text",x=x,y=y,font_size=4,font_weight="bold",fill="#792400")
+        text=element(root,"text",id="review-warning",x=x,y=y,font_size=4,font_weight="bold",fill="#792400")
         text.appendChild(doc.createTextNode("TEKNİK ÖNERİ • ASILMAZ" if tr else "DESIGN REVIEW • DO NOT POST"))
     icon = minidom.parse(str(ICON.with_name(icon_file))).documentElement
     for i,keys in enumerate([r["confirmed"],r["proposed"]] if review else [r["confirmed"]]):
@@ -1397,7 +1412,7 @@ def main():
     report=analyse(m)
     base=args.base.read_bytes()
     review=render(base,m,report,True)
-    draft=render(base,m,report,False)
+    draft=render(base,m,dict(report,confirmed=report["credited"]),False)
     args.out.mkdir(parents=True,exist_ok=False)
     (args.out/"review.svg").write_bytes(review)
     (args.out/"existing-draft.svg").write_bytes(draft)

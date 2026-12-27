@@ -1,5 +1,7 @@
 # Manuel yangın ihbar butonları
 
+Tüm kurulu butonları confirmed, kullanılabilirliği doğrulananları credited listesine yaz. credited verilmezse yazılım kurulu cihazları kullanılabilir varsayar. Erişilemediği belirtilen veya kaçış yolu dışında kalan butonlar yalnızca inceleme envanterinde tutulur.
+
 ## 1. Uygulanacak kurallar
 
 Önce [ölçülü plan kontrolünü](workflow.tr.md) tamamla. Ülkeyi, kullanım türünü, yüksek bina sınıfını, mevcut bina durumunu, kat sayı ve alanlarını belirle. Yürürlükteki resmî metni, özel hükümleri ve proje şartlarını doğrula. ISO 23601 pano tasarımını, F005 manuel yangın ihbar butonunun gösterimini ilgilendirir. Yerleşim mesafesini bunlardan türetme.

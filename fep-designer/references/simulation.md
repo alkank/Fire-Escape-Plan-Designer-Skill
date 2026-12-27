@@ -1,5 +1,7 @@
 # Evacuation simulation
 
+People at refuges remain inside. A scenario with rescue_pending has no complete evacuation time. Purple dots identify people awaiting rescue.
+
 This step moves every person through a network of rooms, corridors, doors and stairs and estimates when each floor and the building are empty. It shows queues, compares existing and proposed exits and plays the evacuation on the plan. The result is an estimate for the engineer. It is not a certificate.
 
 1. Finish the [travel, width and stair analyses](equipment.md) first. Use the same people, exits and clear widths.

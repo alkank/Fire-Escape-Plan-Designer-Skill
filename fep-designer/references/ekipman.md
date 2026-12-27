@@ -4,6 +4,8 @@
 
 Önce [ölçülü plan kontrolünü](workflow.tr.md) ve [tarama ile geometri kurallarını](butonlar.md) uygula. Beceri dizininden yerel çalış. [Tarayıcıyı](../scripts/find_call_points.py) her katta --kind ext, cab ve gerekirse mcp için ayrı çalıştır. Lejanttaki özel simgeyi sıkı kırpıp --template ile verebilirsin. DXF'te özel blok adları için --block kullan. DWG için ölçülü PDF veya DXF iste. İsteğe bağlı bağımlılıklar yoksa elle incele ve kısıtı bildir.
 
+Tarayıcı her çalıştırmada `--kind` için şu değerlerden birini de kabul eder — `travel`, `width`, `stairs`, `compartment`, `smokecontrol`, `assembly`, `access`, `aed`, `aid`, `cutoff`, `gas`, `blanket`, `vehicle`. GD ve GV simgelerini lejanttan doğrula. Ortak TX işareti yalnızca olası çıkışı gösterir. Kaçış mesafesini ve net genişliği ayrıca doğrula.
+
 ```sh
 uv run --with pymupdf --with opencv-python-headless python scripts/find_call_points.py floor.pdf --page 1 --kind ext
 uv run --with pymupdf --with opencv-python-headless python scripts/find_call_points.py floor.png --kind cab

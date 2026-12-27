@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from test_equipment import root, model
+from test_equipment import root
 from test_egress import sample
 from test_takeoff import guide, ext
 from equipment import screen_sheet

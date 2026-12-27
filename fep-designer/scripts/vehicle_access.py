@@ -5,7 +5,7 @@ from math import atan2, ceil, degrees, hypot
 import re
 from assembly import outline
 from call_points import is_2026, require
-from compartments import TOL, edges, gap, inside, xy
+from compartments import TOL, edges, gap, xy
 from smoke_control import flag, value
 
 # Article 22 of the Turkish fire regulations. Metres, tonnes and percent.
@@ -32,6 +32,34 @@ def within(p,poly):
         if (a[1]>p[1])!=(b[1]>p[1]) and p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]:
             odd = not odd
     return odd
+
+
+def crosses_interior(a,b,poly):
+    """Split at boundary intersections, including vertices on collinear edges."""
+    x,y = a
+    u,v = b[0]-x,b[1]-y
+    cuts = {0.,1.}
+    for c,d in edges(poly):
+        if not meets(a,b,c,d):
+            continue
+        w,h = d[0]-c[0],d[1]-c[1]
+        det = u*h-v*w
+        if det:
+            t = ((c[0]-x)*h-(c[1]-y)*w)/det
+            if 0<t<1:
+                cuts.add(t)
+        else:
+            for px,py in (c,d):
+                t = (px-x)/u if abs(u)>abs(v) else (py-y)/v
+                if 0<t<1:
+                    cuts.add(t)
+    ts = sorted(cuts)
+    for lo,hi in zip(ts,ts[1:]):
+        t = (lo+hi)/2
+        point = (x+t*u,y+t*v)
+        if within(point,poly) and all(gap(point,*edge)>1e-9 for edge in edges(poly)):
+            return True
+    return False
 
 
 def around(p):
@@ -98,7 +126,8 @@ def screen_vehicle_access(m):
     reach,reviews = {},[]
     for k in study:
         b = m["buildings"][k]
-        wet,hydrants = flag(b,"sprinklered"),flag(b,"hydrants")
+        wet = flag(b,"sprinklered")
+        flag(b,"hydrants")
         reach[k] = rule["reach_m"]*(2 if turkey and late and wet else 1)
         if reach[k]>rule["reach_m"]:
             reviews.append("sprinklers:"+k)
@@ -109,7 +138,7 @@ def screen_vehicle_access(m):
     barriers,walls = {},[]
     for k,d in m.get("barriers",{}).items():
         line = [xy(p) for p in d["line_mm"]]
-        require(len(line)>1,"Check barrier: "+k)
+        require(len(line)>1 and all(a!=b for a,b in zip(line,line[1:])),"Check barrier: "+k)
         bad = []
         if flag(d,"weak"):
             if sum(hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(line,line[1:]))*scale<WEAK_WALL_M:
@@ -132,9 +161,9 @@ def screen_vehicle_access(m):
         a,b = d["nodes"]
         require(a in at and b in at and a!=b and frozenset((a,b)) not in pairs,"Check road nodes: "+k)
         pairs.add(frozenset((a,b)))
-        if not d.get("passage"):
-            spots = [tuple(at[a][i]+(at[b][i]-at[a][i])*t/40 for i in (0,1)) for t in range(41)]
-            require(not any(inside(p,s) for p in spots for s in shape.values()),"Road crosses a building: "+k)
+        if "passage" not in d or not flag(d,"passage"):
+            require(not any(crosses_interior(at[a],at[b],poly) for poly in shape.values()),
+                    "Road crosses a building: "+k)
         faults[k] = [name for name,bad in (("clear",not flag(d,"clear")),("gate","gate_opens" in d and not flag(d,"gate_opens")),
             ("width",value(d,"width_m")<rule["width_m"]),("height",value(d,"height_m")<rule["height_m"]),
             ("load",value(d,"load_t")<rule["load_t"] or value(d,"axle_t")<rule["axle_t"]),("grade",value(d,"grade_pct")>rule["grade_pct"]),

@@ -1,5 +1,7 @@
 # Manual fire alarm call points
 
+List all installed IDs in confirmed and the verified usable subset in credited. If credited is omitted the tool assumes confirmed devices are usable. Explicitly inaccessible or off-route call points stay in the review inventory only.
+
 ## 1. Confirm the design basis
 
 Apply the [mandatory input check](../SKILL.md) first. Identify jurisdiction, building status, height classification, occupancy, floor count and areas. Verify current official rules, local exceptions, project requirements and applicable standards. ISO 23601 concerns plan design. F005 identifies a manual fire alarm call point. Neither supplies a universal installation distance.

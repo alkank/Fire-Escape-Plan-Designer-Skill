@@ -10,7 +10,8 @@ def fixture(kind):
     for k in ("zones","device_zone","ceiling_verified"):
         del m[k]
     audible=kind=="siren"
-    m.update(kind=kind,points={k:dict(ambient_dba=60,margin_db=10,min_dba=65)
+    m["level_3m_dba"]={"A":86,"C":90}
+    m.update(kind=kind,points={k:dict(ambient_dba=55,margin_db=15,min_dba=65,height_m=1.5,space="other")
              if audible else dict(height_m=1.5) for k in ("P","Q","R")})
     m["nodes"].update(P=[60,110],Q=[100,110],R=[145,110])
     def check(ok):

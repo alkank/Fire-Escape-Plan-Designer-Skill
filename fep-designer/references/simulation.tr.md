@@ -1,5 +1,7 @@
 # Tahliye simülasyonu
 
+Bekleme noktasına varan kişi kurtarılana kadar içeride sayılır. rescue_pending durumunda tam tahliye süresi verilmez. Mor noktalar kurtarma bekleyen kişileri gösterir.
+
 Bu adım herkesi mekân, koridor, kapı ve merdivenlerden oluşan bir ağda yürütür. Her katın ve binanın ne zaman boşalacağını tahmin eder. Kuyrukları gösterir, mevcut ve önerilen çıkışları karşılaştırır ve tahliyeyi plan üzerinde canlandırır. Sonuç mühendis için bir tahmindir, uygunluk belgesi değildir.
 
 1. Önce [kaçış mesafesi, genişlik ve merdiven analizlerini](ekipman.md) bitir. Aynı kişi sayısını, çıkışları ve temiz genişlikleri kullan.

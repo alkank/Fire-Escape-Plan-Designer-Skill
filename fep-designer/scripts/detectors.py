@@ -1,5 +1,4 @@
 """Conservative geometric screening for verified point detector design inputs."""
-from decimal import Decimal as D
 import re
 
 from call_points import num, require

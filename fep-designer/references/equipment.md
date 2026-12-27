@@ -4,6 +4,8 @@
 
 Apply the [dimension gate](../SKILL.md) and the [scan and geometry rules](call-points.md) before analysis. Work locally from the skill directory. Run [the scanner](../scripts/find_call_points.py) separately with --kind ext, cab or mcp on each floor. Use --template with a tightly cropped legend symbol if needed. DXF supports custom --block names. Request dimensioned PDF or DXF for DWG. Without optional dependencies, inspect the drawing manually and disclose the limitation.
 
+The scanner also accepts one of the following values per run for `--kind` — `travel`, `width`, `stairs`, `compartment`, `smokecontrol`, `assembly`, `access`, `aed`, `aid`, `cutoff`, `gas`, `blanket`, `vehicle`. Check GD and GV against the legend. The shared TX marker identifies a possible exit only. Verify travel distance and clear width separately.
+
 ```sh
 uv run --with pymupdf --with opencv-python-headless python scripts/find_call_points.py floor.pdf --page 1 --kind ext
 uv run --with pymupdf --with opencv-python-headless python scripts/find_call_points.py floor.png --kind cab

@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from call_points import EQUIPMENT_ICONS
 import re
 
 ICON = Path(__file__).resolve().parents[1] / "assets" / "F005.svg"
@@ -28,7 +29,27 @@ PATTERNS = {
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = EQUIPMENT_ICONS
+
+
+# Review symbols share the exact asset names used by the layer renderer.
+REVIEW_LABELS = {
+    "travel": r"TX|ESCAPE[ _-]+EXIT|KA[ÇC]I[ŞS][ _-]+[ÇC]IKI[ŞS]I",
+    "width": r"TX|EXIT[ _-]+DOOR|[ÇC]IKI[ŞS][ _-]+KAPISI",
+    "stairs": r"ST|(?:ESCAPE|FIRE)[ _-]+STAIRS?|(?:YANGIN|KA[ÇC]I[ŞS])[ _-]+MERD[İI]VEN[İI]?",
+    "compartment": r"FD|FIRE[ _-]+DOOR|YANGIN[ _-]+KAPISI",
+    "smokecontrol": r"SC|SMOKE[ _-]+(?:EXTRACT|EXHAUST)|PRESSURI[ZS]ATION[ _-]+FAN|DUMAN[ _-]+TAHL[İI]YE|BASIN[ÇC]LANDIRMA[ _-]+FANI",
+    "assembly": r"E007|ASSEMBLY[ _-]+(?:AREA|POINT)|TOPLANMA[ _-]+(?:ALANI|NOKTASI)",
+    "access": r"REF|REFUGE(?:[ _-]+POINT)?|TAHL[İI]YE[ _-]+BEKLEME[ _-]+NOKTASI",
+    "aed": r"AED|OED|DEFIBRILLATOR|DEF[İI]BR[İI]LAT[ÖO]R",
+    "aid": r"AID|FIRST[ _-]+AID|[İI]LK[ _-]*YARDIM",
+    "cutoff": r"CUT|EMERGENCY[ _-]+SHUT[ _-]*OFF|(?:GAZ|ELEKTR[İI]K|ENERJ[İI])[ _-]+KESME",
+    "gas": r"GD|GV|GAS[ _-]+(?:DETECTOR|VALVE)|GAZ[ _-]+(?:DE[DT]EKT[ÖO]R[ÜU]?|VANASI)",
+    "blanket": r"BL|FIRE[ _-]+BLANKET|YANGIN[ _-]+BATTAN[İI]YES[İI]",
+    "vehicle": r"FV|FIRE[ _-]+VEHICLE[ _-]+POSITION|[İI]TFA[İI]YE[ _-]+ARA[ÇC][ _-]+KONUMU",
+}
+for key,pattern in REVIEW_LABELS.items():
+    PATTERNS[key]=re.compile(r"(?:^|[^A-Z0-9])(?:"+pattern+r")(?=$|[^A-Z])",re.I)
 
 
 def scan_dxf(path, allowed, kind):
@@ -64,22 +85,33 @@ def scan_page(args):
     labels = []
     if args.source.suffix.lower() == ".pdf":
         with pdf.open(args.source) as doc:
+            if args.page>len(doc):
+                raise ValueError("PDF page outside document")
             page = doc[args.page - 1]
             scale = args.dpi / 72
             img = raster(page, pdf.Matrix(scale, scale))
-            for block in page.get_text("blocks"):
-                if PATTERNS[args.kind].search(block[4]):
-                    r = pdf.Rect(block[:4]) * page.rotation_matrix
-                    labels.append(dict(kind="text", label=block[4][:140],
-                                       xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
+            # A PDF block can contain several different equipment labels.
+            for block in page.get_text("dict",flags=pdf.TEXTFLAGS_DICT & ~pdf.TEXT_PRESERVE_IMAGES)["blocks"]:
+                for line in block.get("lines",[]):
+                    text="".join(span["text"] for span in line["spans"])
+                    if PATTERNS[args.kind].search(text):
+                        r = pdf.Rect(line["bbox"]) * page.rotation_matrix
+                        labels.append(dict(kind="text", label=text[:140],
+                                           xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
-    compare = not args.template and args.kind in ("vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
-    refs = [args.template] if args.template else [
-        ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
-                                          else [ICONS[k] for k in ("vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
+    choices={"exit":["E001.svg","E002.svg"],"gas":["GD.svg","GV.svg"]}
+    targets=choices.get(args.kind,[ICONS[args.kind]])
+    compare=not args.template and args.kind not in ("exit","cab","ext","mcp")
+    names=list(targets)
+    if compare:
+        others={v for k,v in ICONS.items() if k not in ("exit","cab","ext","mcp")}
+        names.extend(sorted((others|{"GV.svg"})-set(targets)))
+    refs=[args.template] if args.template else [ICON.with_name(name) for name in names]
     hits = []
     for path in refs:
+        if compare and path.name not in targets and not hits:
+            break
         if args.template:
             ref = read(path)
         else:
@@ -97,7 +129,7 @@ def scan_page(args):
                 if abs((x+w/2)-(a+c/2)) < min(w,c)/3 and abs((y+h/2)-(b+d/2)) < min(h,d)/3:
                     return True
             return False
-        hits = [hit for hit in hits if hit["reference"]==ICONS[args.kind] and not stronger(hit)]
+        hits = [hit for hit in hits if hit["reference"] in targets and not stronger(hit)]
     h,w = img.shape
     return dict(space="pixels from top left", width=w, height=h, page=args.page,
                 dpi=args.dpi if args.source.suffix.lower()==".pdf" else None,
@@ -117,6 +149,8 @@ def match(img, ref, args):
         if not (4 <= height <= h and width <= w):
             continue
         tpl = cv2.resize(ref, (width, height), interpolation=cv2.INTER_AREA)
+        if tpl.std()<2:
+            continue
         sim = cv2.matchTemplate(img, tpl, cv2.TM_CCOEFF_NORMED)
         ys, xs = np.where((sim >= args.score) & (sim == cv2.dilate(sim, np.ones((5,5), np.uint8))))
         for x, y in zip(xs, ys):

@@ -61,13 +61,14 @@ SITE = {"stairs","tank","pump","vacie","assembly","vehicle","hydrant","fdc","smo
 PRODUCTS = set(KINDS)-{"door","stairs","wall","element","access","assembly","vehicle","road","turning","weakwall","extra"}
 # These reports flag a drawing anchor for a missing capacity, not a faulty device.
 ANCHORED = {"panel","pump","tank"}
-LEFT = ("gaps","uncovered_m","unresolved_m2","count_shortfall","spacing_violations","spacing_issues","no_credited_cabinet","unmonitored","uncovered","unassigned_locations","missing")
+LEFT = ("pending_dead_ends","gaps","uncovered_m","unresolved_m2","count_shortfall","spacing_violations","spacing_issues","no_credited_cabinet","unmonitored","uncovered","unassigned_locations","missing")
 ORDER = list(KINDS)
 
 
 def takeoff(sheets,extras=()):
     """Take one list of models per sheet and return every item, the totals and what is still open."""
     require(isinstance(sheets,list) and sheets,"Give at least one sheet")
+    require(all(isinstance(sheet,list) and sheet for sheet in sheets),"Empty sheet")
     first = sheets[0][0]
     side = 0 if first.get("lang")=="tr" else 1
     items,opened,done = {},[],set()
@@ -84,7 +85,9 @@ def takeoff(sheets,extras=()):
                    floor=floor,id=ident,state=state,quantity=quantity)
         old = items.get((kind,place,ident))
         if old and kind=="door":
-            row["state"] = "fix" if "fix" in (state,old["state"]) else state
+            states = {state,old["state"]}
+            require("new" not in states or len(states)==1,"Conflicting exit status: "+ident)
+            row["state"] = "fix" if "fix" in states else "unverified" if "unverified" in states else state
             row["spec"] = spec or old["spec"]
         elif old:
             require({k:old[k] for k in row if k!="floor"}=={k:row[k] for k in row if k!="floor"},"Sheets disagree about "+ident)
@@ -113,7 +116,7 @@ def takeoff(sheets,extras=()):
             def describe(k):
                 """Product data from the model, then the text given in specs."""
                 if kind in ("travel","width"):
-                    parts = [p for p in m["exits"].get(k,{}).get("parts",[]) if p.get("type") in ("door","final_door")]
+                    parts = [p for p in m.get("exits",{}).get(k,{}).get("parts",[]) if p.get("type") in ("door","final_door")]
                     text = [words("door")+f" {words(p['width_cm'])} cm" for p in parts]
                 elif kind=="vehicle":
                     text = []
@@ -186,7 +189,7 @@ def takeoff(sheets,extras=()):
     require(isinstance(extras,(list,tuple)),"Use a list of extra items")
     for n,x in enumerate(extras,1):
         require(all(isinstance(x.get(k),str) and x[k].strip() for k in ("floor","item","unit","basis")),"Give floor, item, unit and basis for each extra item")
-        require(type(x.get("quantity")) in (int,float) and x["quantity"]>0,"Check the quantity of "+x["item"])
+        require(type(x.get("quantity")) in (int,float) and num(x["quantity"])>0,"Check the quantity of "+x["item"])
         spec = " • ".join(v for v in (x.get("spec",""),x["basis"]) if v)
         add("extra",x["floor"],"EK"+str(n) if side==0 else "X"+str(n),"new",spec,x["quantity"],x["unit"],x["item"])
 

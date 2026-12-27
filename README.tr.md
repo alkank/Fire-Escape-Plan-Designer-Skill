@@ -1,4 +1,4 @@
-# Yangın Kaçış Planı Tasarım YZ Yeteneği 🔥🏃‍♂️‍➡️➜]
+# Yangın Kaçış Planı Tasarım YZ Yeteneği 🔥🏃‍♂️‍➡️➜
 
 [English](README.md) · **Türkçe** [![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/alkank-fep-designer/badge)](https://www.skillsdirectory.com/skills/alkank-fep-designer)
 

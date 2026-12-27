@@ -37,6 +37,14 @@
 <g id="stairs-gaps" inkscape:groupmode="layer" inkscape:label="Stair capacity and geometry shortfalls"/>
 <g id="compartment-gaps" inkscape:groupmode="layer" inkscape:label="Compartment shortfalls"/>
 <g id="smokecontrol-gaps" inkscape:groupmode="layer" inkscape:label="Smoke control shortfalls"/>
+<g id="assembly-gaps" inkscape:groupmode="layer" inkscape:label="Assembly area shortfalls"/>
+<g id="access-gaps" inkscape:groupmode="layer" inkscape:label="Access shortfalls"/>
+<g id="aed-gaps" inkscape:groupmode="layer" inkscape:label="AED reach and count shortfalls"/>
+<g id="aid-gaps" inkscape:groupmode="layer" inkscape:label="First aid reach shortfalls"/>
+<g id="cutoff-gaps" inkscape:groupmode="layer" inkscape:label="Supplies that stay live"/>
+<g id="gas-gaps" inkscape:groupmode="layer" inkscape:label="Gas detection and shut-off shortfalls"/>
+<g id="blanket-gaps" inkscape:groupmode="layer" inkscape:label="Fire blanket shortfalls"/>
+<g id="vehicle-gaps" inkscape:groupmode="layer" inkscape:label="Fire vehicle access shortfalls"/>
 <g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Voice alarm routing and capacity"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Heat coverage review"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Existing fire sounders"/>
@@ -54,6 +62,14 @@
 <g id="stairs-existing" inkscape:groupmode="layer" inkscape:label="Existing escape stairs"/>
 <g id="compartment-existing" inkscape:groupmode="layer" inkscape:label="Existing compartments and fire doors"/>
 <g id="smokecontrol-existing" inkscape:groupmode="layer" inkscape:label="Existing smoke exhaust and pressurisation"/>
+<g id="assembly-existing" inkscape:groupmode="layer" inkscape:label="Existing assembly areas and routes"/>
+<g id="access-existing" inkscape:groupmode="layer" inkscape:label="Existing step-free routes and refuges"/>
+<g id="aed-existing" inkscape:groupmode="layer" inkscape:label="Existing AEDs"/>
+<g id="aid-existing" inkscape:groupmode="layer" inkscape:label="Existing first aid points"/>
+<g id="cutoff-existing" inkscape:groupmode="layer" inkscape:label="Existing power and gas cut-offs"/>
+<g id="gas-existing" inkscape:groupmode="layer" inkscape:label="Existing gas detectors and automatic valves"/>
+<g id="blanket-existing" inkscape:groupmode="layer" inkscape:label="Existing fire blankets"/>
+<g id="vehicle-existing" inkscape:groupmode="layer" inkscape:label="Existing fire vehicle roads and positions"/>
 <g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Existing voice alarm controllers"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Existing heat detectors"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire sounders"/>
@@ -71,6 +87,14 @@
 <g id="stairs-proposed" inkscape:groupmode="layer" inkscape:label="Proposed escape stairs"/>
 <g id="compartment-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire walls and doors"/>
 <g id="smokecontrol-proposed" inkscape:groupmode="layer" inkscape:label="Proposed smoke exhaust and pressurisation"/>
+<g id="assembly-proposed" inkscape:groupmode="layer" inkscape:label="Proposed assembly areas and routes"/>
+<g id="access-proposed" inkscape:groupmode="layer" inkscape:label="Proposed refuges and routes"/>
+<g id="aed-proposed" inkscape:groupmode="layer" inkscape:label="Proposed AEDs"/>
+<g id="aid-proposed" inkscape:groupmode="layer" inkscape:label="Proposed first aid points"/>
+<g id="cutoff-proposed" inkscape:groupmode="layer" inkscape:label="Proposed cut-offs"/>
+<g id="gas-proposed" inkscape:groupmode="layer" inkscape:label="Proposed gas detectors and valves"/>
+<g id="blanket-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire blankets"/>
+<g id="vehicle-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire vehicle roads and positions"/>
 <g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Proposed voice alarm controllers"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Proposed heat detectors"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>

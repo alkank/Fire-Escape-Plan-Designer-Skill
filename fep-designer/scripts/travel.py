@@ -211,7 +211,8 @@ def screen_travel(m):
                     score[2] += right-left
         for k,r in routes.items():
             paths.append(dict(origin=k,nodes=r["path"],ok=not r["issues"],distance_m=r["distance_m"]))
-        return tuple(score),dict(origins=routes,dead_ends=dead_ends,gaps=gaps,flags=sorted(flags),
+        pending = [d["end"] for d in dead_ends if d["exceeds"] is None]
+        return tuple(score),dict(origins=routes,dead_ends=dead_ends,pending_dead_ends=pending,gaps=gaps,flags=sorted(flags),
                                  paths=paths)
 
     most = m.get("max_new_exits",3)

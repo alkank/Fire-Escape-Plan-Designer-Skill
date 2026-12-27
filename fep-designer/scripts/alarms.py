@@ -3,6 +3,20 @@ import re
 from call_points import num, require
 
 
+def listener_target(point,turkey):
+    """Use the same listener criteria for warning tones and speech."""
+    margin=num(point["margin_db"])
+    require(margin>=0,"Negative margin")
+    minimum=num(point["min_dba"])
+    if turkey:
+        require(point.get("space") in ("sleep","bath","shower","other") and
+                num(point.get("height_m"))==num(1.5),"Verify receiver height and room use")
+        margin=max(margin,15)
+        if point["space"]!="other":
+            minimum=max(minimum,75)
+    return float(max(minimum,num(point["ambient_dba"])+margin))
+
+
 def screen_alarms(m):
     kind=m["kind"]
     require(kind in ("siren","strobe"),"Check alarm type")
@@ -36,11 +50,14 @@ def screen_alarms(m):
     needed={}
     for p,data in points.items():
         if kind=="siren":
-            margin=num(data["margin_db"])
-            require(margin>=0,"Negative margin")
-            needed[p]=float(max(num(data["min_dba"]),num(data["ambient_dba"])+margin))
+            needed[p]=listener_target(data,m["country"]=="TR")
         else:
             require(num(data["height_m"])>=0,"Check viewing height")
+    if kind=="siren" and m["country"]=="TR":
+        levels=m.get("level_3m_dba",{})
+        require(isinstance(levels,dict) and all(k in levels and 75<=num(levels[k])<=120
+                for k in used+sites),"Verify sounder output at 3 m or use inventory mode")
+        report["level_3m_dba"]=levels
     for k,row in checks.items():
         require(set(row)<=set(points),"Unknown receiver")
         for p,test in row.items():
