@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Sprinkler heads
+
+Use the [sprinkler guide](fep-designer/references/sprinklers.md) to locate heads on dimensioned plans and propose missing heads on verified rectangular layouts. Check spacing, wall distances and area per head against project limits. Require separate hydraulic verification and authorized engineering approval. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Areas to review |
+|---|---|---|---|
+| <img src="fep-designer/assets/SPK.svg" width="32" alt="SPK"> Sprinkler head | `sprinkler-existing` | `sprinkler-proposed` | `sprinkler-gaps` |
+
 ## Fire alarm sounders and strobes
 
 The [notification guide](fep-designer/references/alarms.md) covers recognition, placement proposals and receiver checks. Scan both types separately on a dimensioned plan. Link combination units by physical ID and evaluate each function independently. Flag unknown points and keep proposals on technical review sheets only.

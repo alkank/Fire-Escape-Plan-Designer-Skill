@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, duman ve ısı dedektörleri, yangın alarm sirenleri ve flaşörleri, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
+description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), sprinkler heads, smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın alarm sirenleri ve flaşörleri, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -35,6 +35,10 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 - Match site, building, floor, drawing revision, page, panel ID, mounting position and viewing direction. Compare extracted labels to the rendered drawing. Ask only for consequential gaps and continue independent work.
 - Record the source of each exit, route, stair, alarm, equipment point and assembly area. Hold conflicting or uncertain items for confirmation. Never infer exits from ordinary doors. Use only documented or site-confirmed routes. If unknown, supply a base drawing without directions.
 - Mark every unverified real plan **DRAFT • DO NOT POST UNTIL VERIFIED ON SITE**. For examples based on supplied dimensioned plans mark every page **EXAMPLE • NOT FOR ACTUAL USE**.
+
+## Sprinkler heads
+
+Use the [sprinkler guide](references/sprinklers.md) to locate heads on dimensioned plans and propose missing heads on verified rectangular layouts. Check spacing, wall distances and area per head against project limits. Require separate hydraulic verification and authorized engineering approval. Keep proposals on technical review sheets.
 
 ## Fire alarm sounders and strobes
 

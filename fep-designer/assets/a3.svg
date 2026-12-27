@@ -24,12 +24,15 @@
 <g id="smoke-proposed" inkscape:groupmode="layer" inkscape:label="Proposed smoke detectors"/>
 <g id="siren-gaps" inkscape:groupmode="layer" inkscape:label="Audibility checks"/>
 <g id="strobe-gaps" inkscape:groupmode="layer" inkscape:label="Visual warning checks"/>
+<g id="sprinkler-gaps" inkscape:groupmode="layer" inkscape:label="Sprinkler grid review"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Heat coverage review"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Existing fire sounders"/>
 <g id="strobe-existing" inkscape:groupmode="layer" inkscape:label="Existing alarm strobes"/>
+<g id="sprinkler-existing" inkscape:groupmode="layer" inkscape:label="Existing sprinkler heads"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Existing heat detectors"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire sounders"/>
 <g id="strobe-proposed" inkscape:groupmode="layer" inkscape:label="Proposed alarm strobes"/>
+<g id="sprinkler-proposed" inkscape:groupmode="layer" inkscape:label="Proposed sprinkler heads"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Proposed heat detectors"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">

@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Sprinkler başlıkları
+
+[Sprinkler kılavuzu](fep-designer/references/sprinkler.tr.md) ölçülü planlarda başlık tespitini ve doğrulanmış dikdörtgen yerleşimlerde eksik başlık önerilerini açıklar. Başlık aralığını, duvar mesafesini ve başlık başına alanı proje sınırlarıyla karşılaştır. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir. Önerileri teknik inceleme paftasında tut.
+
+| Cihaz | Mevcut | Önerilen | İncelenecek alanlar |
+|---|---|---|---|
+| <img src="fep-designer/assets/SPK.svg" width="32" alt="SPK"> Sprinkler başlığı | `sprinkler-existing` | `sprinkler-proposed` | `sprinkler-gaps` |
+
 ## Yangın alarm sirenleri ve flaşörleri
 
 [Sesli ve görsel uyarı kılavuzu](fep-designer/references/uyarilar.md) cihaz tespitini, yerleşim önerilerini ve nokta bazlı kapsama kontrolünü açıklar. Ölçülü planda siren ve flaşörleri ayrı tara. Birleşik cihazları tek fiziksel kimlikle kaydet ve iki işlevi ayrı değerlendir. Doğrulanmamış noktaları incelemeye bırak. Önerileri yalnızca teknik inceleme paftasında göster.
