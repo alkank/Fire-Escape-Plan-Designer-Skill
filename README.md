@@ -6,6 +6,16 @@
 
 FEP Designer turns floor drawings into editable escape plan drafts. Review a sign, check print scale or compare blocked exits in an offline drill. One [Agent Skills](https://agentskills.io/specification) package supports English by default and Turkish on request.
 
+## Purpose, final review and liability
+
+FEP Designer helps users prepare fire escape plans more easily and quickly. Every generated plan is a draft.
+
+**Authorized personnel must perform the final review before use.** They must check each new or revised plan against actual site conditions and applicable regulations. Do not post or use a plan until this review is complete and an authorized engineer has approved it.
+
+**Disclaimer**
+
+To the fullest extent permitted by applicable law, the repository owner accepts no liability for any damage, loss, injury, death or third-party claim arising from errors or omissions in plans created or modified with this tool, or from the use of or reliance on those plans.
+
 ## Required input
 
 **Supply a floor plan with readable length dimensions on the drawing itself.** DXF, DWG, PDF, PNG, JPG/JPEG and similar formats are welcome if the agent can read them. Keep dimension lines, values and units visible for each floor. A scale label, floor area or measurements typed in chat alone are insufficient.
@@ -52,7 +62,7 @@ Closing the west exit and central link leaves 32 of 36 people without an exit co
 ![Offline drill with two closures and exit counts by starting room](docs/drill-en.png)
 
 **Safety**  
-Verify drafts on site before posting. The drill checks connectivity only. It does not predict fire spread or evacuation time. Never use it for live emergency navigation.
+The drill checks connectivity only. It does not predict fire spread or evacuation time. Never use it for live emergency navigation.
 
 English plans include the following notice. Turkish plans use the [Turkish wording](README.tr.md). To remove it, delete the separate `ai-notice` object in the editable source.
 

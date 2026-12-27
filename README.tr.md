@@ -6,6 +6,16 @@
 
 FEP Designer ile kat çiziminden kaçış planı taslağı hazırlayabilir, baskı ölçeğini denetleyebilir ve kapanan geçişlerin etkisini çevrimdışı inceleyebilirsiniz. Tek [Agent Skills](https://agentskills.io/specification) paketi kullanılır. Varsayılan dil İngilizcedir. Türkçe isteklerde Türkçe çalışır.
 
+## Amaç, son kontrol ve sorumluluk
+
+FEP Designer, yangın kaçış planlarının hazırlanmasını kolaylaştırmak ve hızlandırmak için geliştirilmiştir. Üretilen her plan bir taslaktır.
+
+**Kullanımdan önce yetkili personelin son kontrolü zorunludur.** Yetkili personel her yeni veya güncellenmiş planı sahadaki koşullar ve geçerli mevzuat açısından kontrol etmelidir. Bu kontrol tamamlanmadan ve yetkili mühendis onayı alınmadan planı asmayın veya kullanmayın.
+
+**Sorumluluk reddi**
+
+Yürürlükteki hukukun izin verdiği azami ölçüde, bu deponun sahibi, bu araçla hazırlanan veya değiştirilen planlardaki hata ve eksikliklerden ya da bu planların kullanılmasından veya bunlara güvenilmesinden doğabilecek hiçbir zarar, kayıp, yaralanma, ölüm veya üçüncü kişi talebi için sorumluluk kabul etmez.
+
 ## Zorunlu girdi
 
 **Kat planının üzerinde okunabilir uzunluk ölçüleri bulunmalıdır.** Ajanın açabildiği DXF, DWG, PDF, PNG, JPG/JPEG ve benzeri biçimler kullanılabilir. Her katta ölçü çizgileri, değerler ve birimler görünür olmalıdır. Yalnızca ölçek, alan bilgisi veya sohbete yazılan ölçüler yeterli değildir.
@@ -47,7 +57,7 @@ Batı çıkışı ve orta geçiş kapandığında kurgusal modelde 36 kişiden 3
 ![İki kapanma sonrası erişilemeyen çıkışlar ve ortak geçişler](docs/drill-tr.png)
 
 **Güvenlik**  
-Taslakları sahada doğrulatmadan asmayın. Tatbikat aracı yalnızca bağlantıları değerlendirir. Yangın yayılımını veya tahliye süresini hesaplamaz. Acil durumda yönlendirme için kullanmayın.
+Tatbikat aracı yalnızca bağlantıları değerlendirir. Yangın yayılımını veya tahliye süresini hesaplamaz. Acil durumda yönlendirme için kullanmayın.
 
 Her planın altında ayrı bir metin nesnesi bulunur. Düzenlenebilir kaynakta yalnızca `ai-notice` öğesini silerek notu kaldırabilirsiniz.
 
