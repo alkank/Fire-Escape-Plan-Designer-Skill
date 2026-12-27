@@ -8,7 +8,7 @@ FEP Designer ile kat çiziminden kaçış planı taslağı hazırlayabilir, bask
 
 ## Geliştiriciden
 
-Yetkili bir mühendis olarak FEP Designer’ı yangın kaçış planlarının hazırlanmasını kolaylaştırmak ve hızlandırmak için geliştirdim. Geliştirme sürecinde iş sağlığı ve güvenliği ile acil durum planlamasına ilişkin [eğitim dokümanlarından ve daha önce hazırlanmış kaçış planlarından](fep-designer/references/kaynaklar.md) yararlandım. Pano tasarımında [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html) standardını referans aldım.
+Yetkili bir mühendis olarak FEP Designer’ı yangın kaçış planlarının hazırlanmasını kolaylaştırmak ve hızlandırmak için geliştirdim. Geliştirme sürecinde iş sağlığı ve güvenliği ile acil durum planlamasına ilişkin [eğitim dokümanlarından ve daha önce hazırlanmış kaçış planlarından](fep-designer/references/kaynaklar.md) yararlandım. Bu beceri, [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html) standardını temel alır.
 
 ## Son kontrol ve sorumluluk
 

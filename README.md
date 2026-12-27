@@ -8,7 +8,7 @@ FEP Designer turns floor drawings into editable escape plan drafts. Review a sig
 
 ## A note from the developer
 
-I am an authorized engineer. I developed FEP Designer to make fire escape plans easier and faster to prepare. I drew on [occupational safety and emergency planning training materials and existing escape plans](fep-designer/references/sources.md). I used [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html) as a reference for sign design.
+I am an authorized engineer. I developed FEP Designer to make fire escape plans easier and faster to prepare. I drew on [occupational safety and emergency planning training materials and existing escape plans](fep-designer/references/sources.md). This skill is based on [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html).
 
 ## Final review and liability
 
