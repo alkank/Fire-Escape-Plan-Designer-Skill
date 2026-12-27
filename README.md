@@ -1,4 +1,4 @@
-# Fire Escape Plan Designer AI Skill 
+# Fire Escape Plan Designer AI Skill 🔥🏃‍♂️‍➡️➜]
 
 **English** · [Türkçe](README.tr.md) [![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/alkank-fep-designer/badge)](https://www.skillsdirectory.com/skills/alkank-fep-designer)
 
