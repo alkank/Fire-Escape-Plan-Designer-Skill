@@ -1,0 +1,48 @@
+# Fire Escape Plan Designer AI Skill
+
+[English](README.md) · **Türkçe**
+
+![İki çıkışlı kurgusal zemin kat kaçış planı](docs/plan-tr.svg)
+
+FEP Designer ile kat çiziminden kaçış planı taslağı hazırlayabilir, baskı ölçeğini denetleyebilir ve kapanan geçişlerin etkisini çevrimdışı inceleyebilirsiniz. Tek [Agent Skills](https://agentskills.io/specification) paketi kullanılır. Varsayılan dil İngilizcedir. Türkçe isteklerde Türkçe çalışır.
+
+## Kurulum
+
+[Skills CLI](https://github.com/vercel-labs/skills) ile aşağıdaki komutu çalıştırıp ajanlarınızı seçin.
+
+```sh
+npx skills add alkank/Fire-Escape-Plan-Designer-Skill --skill fep-designer
+```
+
+Elle kurulum için [fep-designer](fep-designer) klasörünü tüm içeriğiyle aşağıdaki proje veya kişisel beceri dizinlerinden birine kopyalayın. Yeni bir oturum açın.
+
+| Ajan | Proje | Kişisel |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `.github/skills/` | `~/.copilot/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` | `~/.gemini/skills/` |
+
+Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekleyip ajandan [SKILL.md](fep-designer/SKILL.md) dosyasını ve bağlantılı yönergeleri okumasını isteyin. Otomatik keşif ve çıktı oluşturma ajanın yeteneklerine bağlıdır. Temel iş akışı eklenti gerektirmez.
+
+## Örnek istek
+
+> fep-designer ile ekli kat planından Türkçe A3 kaçış panosu taslağı hazırla. Doğrulanmamış çıkışları ve eksik saha bilgilerini listele.
+
+- [Türkçe iş akışı](fep-designer/references/workflow.tr.md)
+- [A3 SVG şablonu](fep-designer/assets/a3.tr.svg)
+- [Python 3 ile ölçek kontrolü](fep-designer/references/tasarim.md)
+- [Çevrimdışı tatbikat](fep-designer/assets/tatbikat.html) dosyasını indirip tarayıcıda açın. [Senaryo JSON biçimi](fep-designer/references/tatbikat.md) iki dilde de aynıdır.
+
+## Tatbikat örneği
+
+Batı çıkışı ve orta geçiş kapandığında kurgusal modelde 36 kişiden 32’sinin çıkış bağlantısı kesiliyor.
+
+![İki kapanma sonrası erişilemeyen çıkışlar ve ortak geçişler](docs/drill-tr.png)
+
+**Güvenlik**  
+Taslakları sahada doğrulatmadan asmayın. Tatbikat aracı yalnızca bağlantıları değerlendirir. Yangın yayılımını veya tahliye süresini hesaplamaz. Acil durumda yönlendirme için kullanmayın.
+
+Her planın altında ayrı bir metin nesnesi bulunur. Düzenlenebilir kaynakta yalnızca `ai-notice` öğesini silerek notu kaldırabilirsiniz.
+
+> Bu plan yapay zeka tarafından üretilmiştir. Yetkili mühendis onayı olmadan kullanılmamalıdır.
