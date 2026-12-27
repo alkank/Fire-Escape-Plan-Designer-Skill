@@ -33,6 +33,7 @@
 <g id="panel-gaps" inkscape:groupmode="layer" inkscape:label="Panel izleme ve yerleşim kontrolleri"/>
 <g id="speaker-gaps" inkscape:groupmode="layer" inkscape:label="Duyulabilirlik ve konuşma anlaşılırlığı"/>
 <g id="travel-gaps" inkscape:groupmode="layer" inkscape:label="Kaçış mesafesi ve çıkmaz koridor aşımları"/>
+<g id="width-gaps" inkscape:groupmode="layer" inkscape:label="Çıkış sayısı ve genişlik eksikleri"/>
 <g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Anons yönlendirmesi ve kapasite kontrolleri"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın sirenleri"/>
@@ -46,6 +47,7 @@
 <g id="panel-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın alarm panelleri"/>
 <g id="speaker-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil anons hoparlörleri"/>
 <g id="travel-existing" inkscape:groupmode="layer" inkscape:label="Mevcut çıkışlar ve kaçış güzergâhları"/>
+<g id="width-existing" inkscape:groupmode="layer" inkscape:label="Mevcut çıkış genişlikleri"/>
 <g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil anons santralleri"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın sirenleri"/>
@@ -59,6 +61,7 @@
 <g id="panel-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın alarm panelleri"/>
 <g id="speaker-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil anons hoparlörleri"/>
 <g id="travel-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen çıkışlar ve güzergâhlar"/>
+<g id="width-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen çıkışların genişlikleri"/>
 <g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil anons santralleri"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>

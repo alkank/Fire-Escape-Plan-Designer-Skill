@@ -33,6 +33,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Mesafe kılavuzu](travel.tr.md) ölçülü planlarda güzergâh ölçümünü açıklar. Tek yön, iki yön ve çıkmaz koridor uzaklıklarını geçerli sınırlarla karşılaştır. Mevcut ve önerilen güzergâhları ayrı katmanlarda göster, aşımları kırmızıyla işaretle ve incelenmiş konumlardan alternatif çıkış öner. Önerileri teknik inceleme paftasında tut.
 
+## Çıkış sayısı ve genişlikleri
+
+[Genişlik kılavuzu](width.tr.md) kullanıcı yükü hesabını açıklar. Çıkış sayısını, temiz genişlikleri, yük dağılımını ve kapı koşullarını denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek çıkış öner. Önerileri teknik inceleme paftasında tut.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

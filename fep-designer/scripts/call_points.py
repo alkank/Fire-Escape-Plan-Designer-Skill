@@ -152,10 +152,50 @@ def draw_routes(element,doc,layers,m,r,stage,tr,vb):
         label.appendChild(doc.createTextNode(text.replace(".",",") if tr else text))
 
 
+def draw_widths(element,doc,layers,m,r,stage,tr,vb):
+    """Label exit capacity and insufficient widths. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "exits" not in result or after and not r["proposed"]:
+        return
+    def write(layer,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1,"Width label clipped")
+        side = "start" if x<vb[2]*.15 else "end" if x>vb[2]*.85 else "middle"
+        label = element(layer,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:g}" if n==int(n) else f"{n:.1f}"
+        return text.replace(".",",") if tr else text
+    parts = (dict(final_door="dış kapı",door="kapı",stair="merdiven",corridor="koridor") if tr else
+             dict(final_door="final door",door="door",stair="stair",corridor="corridor"))
+    checks = (dict(half_load="yükün yarısından az",leaf_width="kanat > 120 cm",height="yükseklik",swing="açılış yönü",
+                   panic="panik kolu",shape="merdiven tipi") if tr else
+              dict(half_load="under half the load",leaf_width="leaf > 120 cm",height="height",swing="swing",
+                   panic="panic hardware",shape="stair type"))
+    people = "kişi" if tr else "people"
+    for k in r["proposed"] if after else r["credited"]:
+        item = result["exits"][k]
+        x,y = m["nodes"][k]
+        notes = [f"{parts[p['type']]} {show(p['width_cm'])} < {p['needed_cm']} cm" for p in item["parts"] if p["short"]]
+        notes += [checks[v] for v in dict.fromkeys(i.split(":")[-1] for i in item["issues"]) if v in checks]
+        lines = [f"{k} {show(item['capacity'])} {people}"]+notes
+        color = "#c00000" if notes else "#1f5fa8" if after else "#006b47"
+        for i,text in enumerate(lines):
+            write(layers["width-proposed" if after else "width-existing"],x,y+14.5+4.5*i if after else y-8.5-4.5*(len(lines)-1-i),text,color,
+                  data_exit=k)
+    x,y = m["review_label"]
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    text = (f"{title}: {show(result['persons'])} {people} • kapasite {show(result['capacity'])} • çıkış {result['count']}/{result['required_count']}" if tr else
+            f"{title}: {show(result['persons'])} {people} • capacity {show(result['capacity'])} • exits {result['count']}/{result['required_count']}")
+    if "separation" in result["issues"]:
+        text += (" • çıkış aralığı " if tr else " • separation ")+f"{show(result['separation_m'])} < {show(result['required_separation_m'])} m"
+    write(layers["width-gaps"],x,y+(12 if after else 6),text,"#c00000" if result["issues"] or result["flags"] else "#006b47",text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -173,7 +213,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -211,6 +251,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="travel":
         names = (["Mevcut çıkışlar ve kaçış güzergâhları","Önerilen çıkışlar ve güzergâhlar","Kaçış mesafesi ve çıkmaz koridor aşımları"] if tr else
                  ["Existing exits and escape routes","Proposed exits and routes","Travel distance and dead-end exceedances"])
+    if kind=="width":
+        names = (["Mevcut çıkış genişlikleri","Önerilen çıkışların genişlikleri","Çıkış sayısı ve genişlik eksikleri"] if tr else
+                 ["Existing exit widths","Proposed exit widths","Exit count and width shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -254,6 +297,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="travel":
                 color="#c00000"
                 draw_routes(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="width":
+                color="#c00000"
+                draw_widths(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

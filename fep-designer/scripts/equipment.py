@@ -1,4 +1,4 @@
-"""Screen travel distances, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
+"""Screen travel distances, exit widths, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
 import argparse
 from decimal import Decimal as D, ROUND_CEILING
 import json
@@ -7,6 +7,7 @@ from xml.dom import minidom
 
 from egress import screen
 from travel import screen_travel
+from width import screen_width
 from vacie import screen_vacie
 from speakers import screen_speakers
 from panels import screen_panels
@@ -140,11 +141,13 @@ def run(models,base):
     reports = {}
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light","travel","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light","travel","width","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
         if kind=="travel":
             report = screen_travel(m)
+        elif kind=="width":
+            report = screen_width(m)
         elif kind=="vacie":
             report = screen_vacie(m)
         elif kind=="speaker":
@@ -177,13 +180,16 @@ def run(models,base):
         usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
         draft = render(draft,m,usable,False,kind)
         reports[kind] = report
+    if {"travel","width"}<=set(reports):
+        require(set(reports["travel"]["credited"])==set(reports["width"]["credited"]),
+                "Credit the same exits for travel and width")
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

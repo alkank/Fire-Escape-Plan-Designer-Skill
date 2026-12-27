@@ -66,6 +66,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkışlar ve kaçış güzergâhları | `travel-existing` | `travel-proposed` | `travel-gaps` |
 
+## Çıkış sayısı ve genişlikleri
+
+[Genişlik kılavuzu](fep-designer/references/width.tr.md) kullanıcı yükü hesabını açıklar. Çıkış sayısını, temiz genişlikleri, yük dağılımını ve kapı koşullarını denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkış kapasitesi ve genişlikleri | `width-existing` | `width-proposed` | `width-gaps` |
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

@@ -71,6 +71,14 @@ Use the [travel guide](fep-designer/references/travel.md) to measure routes on d
 |---|---|---|---|
 | <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exits and escape routes | `travel-existing` | `travel-proposed` | `travel-gaps` |
 
+## Exit count and widths
+
+Use the [width guide](fep-designer/references/width.md) to calculate occupant load and check exit count, clear widths, load split and door conditions. Mark shortfalls red and propose additional exits from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exit capacity and widths | `width-existing` | `width-proposed` | `width-gaps` |
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

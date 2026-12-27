@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans from dimensioned drawings. Use for travel distance, dead-end corridors, evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, fire alarm panels and repeaters, fire water tanks, fire pumps, standpipe hose outlets, fire department connections (FDC), outdoor fire hydrants, sprinkler heads, smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, yangın alarm panelleri, tekrarlayıcı paneller, yangın su depoları, yangın pompaları, itfaiye su alma ağızları, itfaiye su verme bağlantıları, yangın hidrantları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın sirenleri ve flaşörleri, acil çıkış levhaları, acil aydınlatma ve tatbikat analizi.
+description: Design or review ISO 23601 escape plans from dimensioned drawings. Use for travel distance, dead-end corridors, occupant load, exit widths, evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, fire alarm panels and repeaters, fire water tanks, fire pumps, standpipe hose outlets, fire department connections (FDC), hydrants, sprinkler heads, smoke and heat detectors, alarm sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, yangın alarm panelleri, yangın su depoları, yangın pompaları, itfaiye su alma ağızları, itfaiye su verme bağlantıları, yangın hidrantları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın sirenleri ve flaşörleri, acil çıkış levhaları, acil aydınlatma ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -39,6 +39,10 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 ## Travel distance and dead-end corridors
 
 Use the [travel guide](references/travel.md) to measure routes on dimensioned plans. Check one-way travel, two-way travel and dead-end corridors against the applicable limits. Show existing and proposed routes on separate layers, mark exceedances red and propose alternate exits from screened positions. Keep proposals on technical review sheets.
+
+## Exit count and widths
+
+Use the [width guide](references/width.md) to calculate occupant load and check exit count, clear widths, load split and door conditions. Mark shortfalls red and propose additional exits from screened positions. Keep proposals on technical review sheets.
 
 ## Voice alarm controllers
 
