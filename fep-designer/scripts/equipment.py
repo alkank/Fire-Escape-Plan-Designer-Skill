@@ -1,10 +1,11 @@
-"""Screen extinguisher access and hose deployment. No certification or hydraulic design."""
+"""Screen fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
 import argparse
 from decimal import Decimal as D, ROUND_CEILING
 import json
 from pathlib import Path
 from xml.dom import minidom
 
+from egress import screen
 from call_points import analyse, num, render, require
 
 
@@ -127,10 +128,10 @@ def run(models,base):
     reports = {}
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
-        report = analyse(m,None if kind=="mcp" else evaluate)
+        report = screen(m) if kind in ("exit","light") else analyse(m,None if kind=="mcp" else evaluate)
         review = render(review,m,report,True,kind,not reports)
         # Unavailable devices stay in the review inventory only.
         usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
@@ -140,9 +141,9 @@ def run(models,base):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

@@ -63,6 +63,15 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Exit signs and emergency lighting
+
+The [detection and placement guide](fep-designer/references/egress.md) covers sightlines, direction, runtime and illuminance checks. Without photometry, positions are preliminary only.
+
+| Device | Existing | Proposed | Checks |
+|---|---|---|---|
+| <img src="fep-designer/assets/E001.svg" width="32" alt="E001"> <img src="fep-designer/assets/E002.svg" width="32" alt="E002"> Exit signs | `exit-existing` | `exit-proposed` | `exit-gaps` |
+| <img src="fep-designer/assets/EL.svg" width="32" alt="EL"> Emergency lighting | `light-existing` | `light-proposed` | `light-gaps` |
+
 ## Fire extinguishers and cabinets
 
 The [equipment guide](fep-designer/references/equipment.md) covers detection, proposals and coverage. Check extinguisher count and walking distance separately from cabinet spacing and usable hose reach.

@@ -13,6 +13,12 @@
 <g id="cab-gaps" inkscape:groupmode="layer" inkscape:label="Hose reach gaps"/>
 <g id="cab-existing" inkscape:groupmode="layer" inkscape:label="Existing cabinets"/>
 <g id="cab-proposed" inkscape:groupmode="layer" inkscape:label="Proposed cabinets"/>
+<g id="exit-gaps" inkscape:groupmode="layer" inkscape:label="Sightline checks"/>
+<g id="exit-existing" inkscape:groupmode="layer" inkscape:label="Existing exit signs"/>
+<g id="exit-proposed" inkscape:groupmode="layer" inkscape:label="Proposed exit signs"/>
+<g id="light-gaps" inkscape:groupmode="layer" inkscape:label="Illuminance checks"/>
+<g id="light-existing" inkscape:groupmode="layer" inkscape:label="Existing emergency lighting"/>
+<g id="light-proposed" inkscape:groupmode="layer" inkscape:label="Proposed emergency lighting"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">SITE   /   BUILDING   /   FLOOR</text>

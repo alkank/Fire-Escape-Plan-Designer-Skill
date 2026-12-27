@@ -13,6 +13,12 @@
 <g id="cab-gaps" inkscape:groupmode="layer" inkscape:label="Hortum erişim açıkları"/>
 <g id="cab-existing" inkscape:groupmode="layer" inkscape:label="Mevcut dolaplar"/>
 <g id="cab-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen dolaplar"/>
+<g id="exit-gaps" inkscape:groupmode="layer" inkscape:label="Görüş kontrolleri"/>
+<g id="exit-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yönlendirme levhaları"/>
+<g id="exit-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yönlendirme levhaları"/>
+<g id="light-gaps" inkscape:groupmode="layer" inkscape:label="Aydınlık kontrolleri"/>
+<g id="light-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil aydınlatma"/>
+<g id="light-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil aydınlatma"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">TESİS   /   BİNA   /   KAT</text>

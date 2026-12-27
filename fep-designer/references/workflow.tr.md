@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Acil çıkış yönlendirmesi ve acil aydınlatma
+
+Ölçülü kaynak kontrolünden sonra [levha ve armatür iş akışını](yonlendirme.md) uygula. Her iki türü ayrı tara, saha ve lejantla doğrula. Yönü onaylı rotaya göre kontrol et. Görüş hattı veya fotometri eksikse yeterlilik bildirme. Mevcut, öneri ve inceleme katmanlarını ayır. Analiz işaretlerini kullanıcı panosuna taşıma.
+
 ## Yangın söndürücüler ve dolaplar
 
 Ölçü kontrolünden sonra [ekipman iş akışını](ekipman.md) kullanarak her katta yangın söndürme tüplerini (F001) ve yangın dolaplarını ayrı tara. F002 yalnız hortum makarasını belirtir. Cihaz türünü ve konumunu doğrula. Analiz istenirse tüp adedi ve erişimini, dolaplar arası uzaklığı ve hortum erişimini ayrı hesapla. Mevcut cihaz, öneri ve açıkları her tür için ayrı katmanda tut. Kullanıcı panosunda yalnızca doğrulanmış kullanılabilir cihazları göster.

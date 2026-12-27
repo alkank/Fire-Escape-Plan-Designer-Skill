@@ -114,7 +114,7 @@ def analyse(m, policy=None):
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +132,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -152,6 +152,12 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="cab":
         names = (["Mevcut dolaplar","Önerilen dolaplar","Hortum erişim açıkları"] if tr else
                  ["Existing cabinets","Proposed cabinets","Hose reach gaps"])
+    if kind=="exit":
+        names = (["Mevcut yönlendirme levhaları","Önerilen yönlendirme levhaları","Görüş kontrolleri"] if tr else
+                 ["Existing exit signs","Proposed exit signs","Sightline checks"])
+    if kind=="light":
+        names = (["Mevcut acil aydınlatma","Önerilen acil aydınlatma","Aydınlık kontrolleri"] if tr else
+                 ["Existing emergency lighting","Proposed emergency lighting","Illuminance checks"])
     for k,label in sorted(zip(layer_ids,names), key=lambda pair: pair[0] != layer_ids[2]):
         if not review and k!=layer_ids[0]:
             continue
@@ -162,6 +168,12 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if review:
         gaps=layers[layer_ids[2]]
         for stage,color,stroke in (("before","#7548ad",2),("after_if_installed","#b34400",1)):
+            for point in r[stage].get("flags", []):
+                x,y=m["nodes"][point]
+                ring=element(gaps,"circle",cx=x,cy=y,r=7 if stage=="before" else 6,
+                             stroke=color,stroke_width=.7,fill="none",data_case=stage,
+                             stroke_dasharray="2 1" if stage=="before" else "none")
+                element(ring,"title").appendChild(doc.createTextNode(point))
             for gap in r[stage]["gaps"]:
                 a,b=gap["link"]
                 length=next(v for u,w,v in m["links"] if (u,w)==(a,b))
@@ -190,13 +202,23 @@ def render(base,m,r,review,kind="mcp",warning=True):
             require(6<=x<=vb[2]-6 and 6<=y<=vb[3]-6,"Marker clipped")
             g=element(layers[layer_ids[i]],"g",id=prefix+str(i)+"-"+k,
                       transform=f"translate({x} {y})")
+            side=0
+            if kind=="exit" and m["devices"][k]["direction"]!="none":
+                side=-1 if "left" in m["devices"][k]["direction"] else 1
+                require(0<=x+14*side<=vb[2], "Arrow clipped")
             if i:
-                element(g,"rect",x=-5.5,y=-5.5,width=11,height=11,fill="white",
+                element(g,"rect",x=-14 if side==-1 else -5.5,y=-5.5,
+                        width=19.5 if side else 11,height=11,fill="white",
                         stroke="#924600",stroke_width=.65,stroke_dasharray="1.5 1")
             if kind=="cab" and k not in m["reels"]:
                 element(g,"rect",x=-5,y=-4,width=10,height=8,fill="white",stroke="#962019",stroke_width=.5)
                 label=element(g,"text",x=0,y=1.4,font_size=3.8,text_anchor="middle",fill="#962019")
                 label.appendChild(doc.createTextNode("YD" if tr else "FHC"))
+            if kind=="exit":
+                code=m["devices"][k]["symbol"]
+                require(code in ("E001","E002"), "Confirm exit pictogram")
+                icon=minidom.parse(str(ICON.with_name(code+".svg"))).documentElement
+                element(g,"title").appendChild(doc.createTextNode(k+" / "+m["devices"][k]["direction"]))
             sign=doc.importNode(icon,True)
             for meta in list(sign.getElementsByTagName("sodipodi:namedview")):
                 sign.removeChild(meta)
@@ -210,6 +232,14 @@ def render(base,m,r,review,kind="mcp",warning=True):
                 sign.setAttribute(attr,value)
             if kind!="cab" or k in m["reels"]:
                 g.appendChild(sign)
+            if kind=="exit":
+                direction=m["devices"][k]["direction"]
+                if direction!="none":
+                    angle={"right":0,"down-right":45,"down":90,"down-left":135,
+                           "left":180,"up-left":225,"up":270,"up-right":315}[direction]
+                    element(g,"rect",x=9.0*side-3.8,y=-3.8,width=7.6,height=7.6,fill="#006b47")
+                    element(g,"path",d="M-2.8 -0.6H0V-2.3L2.8 0 0 2.3V0.6H-2.8Z",
+                            fill="white", transform=f"translate({9.0*side} 0) rotate({angle})")
             if i:
                 require(y+11<=vb[3], "Proposal label clipped")
                 tag=element(g,"text",x=0,y=10,font_size=4,text_anchor="middle",

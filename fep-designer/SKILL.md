@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, pano ve tatbikat analizi.
+description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -35,6 +35,10 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 - Match site, building, floor, drawing revision, page, panel ID, mounting position and viewing direction. Compare extracted labels to the rendered drawing. Ask only for consequential gaps and continue independent work.
 - Record the source of each exit, route, stair, alarm, equipment point and assembly area. Hold conflicting or uncertain items for confirmation. Never infer exits from ordinary doors. Use only documented or site-confirmed routes. If unknown, supply a base drawing without directions.
 - Mark every unverified real plan **DRAFT • DO NOT POST UNTIL VERIFIED ON SITE**. For examples based on supplied dimensioned plans mark every page **EXAMPLE • NOT FOR ACTUAL USE**.
+
+## Exit signs and emergency luminaires
+
+After the dimension check follow the [sign and lighting workflow](references/egress.md). Scan separately, verify against site inventory and legend, and check directions against the approved route. Never infer visibility or lux from positions. Keep existing devices, proposals and checks separate. Exclude analysis marks from occupant signs.
 
 ## Fire extinguishers and hose cabinets
 

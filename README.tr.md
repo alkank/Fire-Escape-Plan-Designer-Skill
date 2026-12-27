@@ -58,6 +58,15 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Acil çıkış levhaları ve acil aydınlatma
+
+[Tarama ve yerleşim kılavuzu](fep-designer/references/yonlendirme.md) görüş mesafesi, yön, çalışma süresi ve aydınlık kontrollerini açıklar. Fotometrik veri olmadan yalnızca ön yerleşim önerilir.
+
+| Cihaz | Mevcut | Öneri | Kontrol |
+|---|---|---|---|
+| <img src="fep-designer/assets/E001.svg" width="32" alt="E001"> <img src="fep-designer/assets/E002.svg" width="32" alt="E002"> Yönlendirme | `exit-existing` | `exit-proposed` | `exit-gaps` |
+| <img src="fep-designer/assets/EL.svg" width="32" alt="EL"> Acil aydınlatma | `light-existing` | `light-proposed` | `light-gaps` |
+
 ## Yangın söndürme tüpleri ve dolapları
 
 [Ekipman kılavuzu](fep-designer/references/ekipman.md) otomatik tarama, öneri ve kapsama adımlarını açıklar. Tüp adedi ve yürüyüş mesafesi, dolap aralığı ve kullanılabilir hortum erişimi ayrı incelenir.

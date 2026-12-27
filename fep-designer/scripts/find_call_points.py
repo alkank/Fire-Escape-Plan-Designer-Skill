@@ -9,11 +9,13 @@ LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE
 
 
 PATTERNS = {
+    "exit": re.compile(r"(?:^|[^A-Z0-9])(?:E00[12]|EXIT[ _-]+SIGN|EMERGENCY[ _-]+EXIT|AC[İI]L[ _-]+(?:[ÇC]IKI[ŞS]|Y[ÖO]NLEND[İI]RME)|[ÇC]IKI[ŞS][ _-]+LEVHASI)(?:$|[^A-Z0-9])",re.I),
+    "light": re.compile(r"(?:^|[^A-Z0-9])(?:EL|EMERGENCY[ _-]+(?:LIGHT(?:ING)?|LUMINAIRE)|AC[İI]L[ _-]+(?:DURUM[ _-]+)?AYDINLATMA)(?:$|[^A-Z0-9])",re.I),
     "mcp": LABEL,
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = {"exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
 
 
 def scan_dxf(path, allowed, kind):
@@ -59,11 +61,27 @@ def scan_page(args):
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
-    if args.template:
-        ref = read(args.template)
-    else:
-        with pdf.open(ICON.with_name(ICONS[args.kind])) as doc:
-            ref = raster(doc[0], pdf.Matrix(1, 1))
+    refs = [args.template] if args.template else [
+        ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
+                                          else [ICONS[args.kind]])]
+    hits = []
+    for path in refs:
+        if args.template:
+            ref = read(path)
+        else:
+            with pdf.open(path) as doc:
+                ref = raster(doc[0], pdf.Matrix(1, 1))
+        for hit in match(img, ref, args):
+            hits.append(dict(hit, reference=path.name))
+    h,w = img.shape
+    return dict(space="pixels from top left", width=w, height=h, page=args.page,
+                dpi=args.dpi if args.source.suffix.lower()==".pdf" else None,
+                hits=hits+labels)
+
+
+def match(img, ref, args):
+    import cv2
+    import numpy as np
     if ref.std() < 2:
         raise ValueError("Template needs contrast")
     h, w = img.shape
@@ -84,9 +102,7 @@ def scan_page(args):
         x,y,ww,hh = boxes[i]
         hits.append(dict(kind="template", score=round(scores[i],4), bbox=boxes[i],
                          xy=[x+ww/2,y+hh/2]))
-    return dict(space="pixels from top left", width=w, height=h, page=args.page,
-                dpi=args.dpi if args.source.suffix.lower()==".pdf" else None,
-                hits=hits+labels)
+    return hits
 
 
 def main():
