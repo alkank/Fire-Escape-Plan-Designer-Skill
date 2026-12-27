@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire pumps
+
+Use the [pump guide](fep-designer/references/pumps.md) to identify fire pumps, propose sites and screen capacity on dimensioned plans. Check duty and standby capacity separately and exclude jockey pumps from firefighting flow. Keep proposals on technical review sheets. Require separate hydraulic verification and authorized engineer approval.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/FP.svg" width="32" alt="FP"> Fire pump | `pump-existing` | `pump-proposed` | `pump-gaps` |
+
 ## Fire service standpipe outlets
 
 Use the [outlet guide](fep-designer/references/outlets.md) to detect standpipe hose outlets, propose sites and check reach along measured floor routes. Verify outlets separately from fire department inlets, hydrants and hose cabinets. Keep proposals on technical review sheets.

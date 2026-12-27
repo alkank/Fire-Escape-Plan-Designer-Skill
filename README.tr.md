@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Yangın pompaları
+
+[Pompa kılavuzu](fep-designer/references/pumps.tr.md) ölçülü planlarda tespit, yerleşim önerisi ve kapasite kontrolünü açıklar. Ana ve yedek pompaları ayrı değerlendir. Jokey pompasını söndürme debisine katma. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.
+
+| Cihaz | Mevcut | Önerilen | İnceleme noktaları |
+|---|---|---|---|
+| <img src="fep-designer/assets/FP.svg" width="32" alt="FP"> Yangın pompası | `pump-existing` | `pump-proposed` | `pump-gaps` |
+
 ## İtfaiye su alma ağızları
 
 [Su alma ağzı kılavuzu](fep-designer/references/outlets.tr.md) ölçülü kat planlarında tespit, yerleşim önerisi ve güzergâh boyunca erişim kontrolünü açıklar. Su alma ağızlarını su verme bağlantılarından, hidrantlardan ve yangın dolaplarından ayrı doğrula. Önerileri teknik inceleme paftasında tut.

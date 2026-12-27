@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Yangın pompaları
+
+[Pompa kılavuzu](pumps.tr.md) ölçülü planlarda tespit, yerleşim önerisi ve kapasite kontrolünü açıklar. Ana ve yedek pompaları ayrı değerlendir. Jokey pompasını söndürme debisine katma. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.
+
 ## İtfaiye su alma ağızları
 
 [Su alma ağzı kılavuzu](outlets.tr.md) ölçülü kat planlarında tespit, yerleşim önerisi ve güzergâh boyunca erişim kontrolünü açıklar. Su alma ağızlarını su verme bağlantılarından, hidrantlardan ve yangın dolaplarından ayrı doğrula. Önerileri teknik inceleme paftasında tut.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FP • Fire pump / Yangın pompası</title>
+<rect x="2" y="2" width="76" height="76" rx="12" fill="#941a31"/>
+<path d="M9 42H18M36 22H66M66 13V31M23 65H56" stroke="white" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="37" cy="42" r="20" stroke="white" stroke-width="5" fill="none"/>
+<path d="M30 31L49 42L30 53Z" fill="white"/>
+</svg>
