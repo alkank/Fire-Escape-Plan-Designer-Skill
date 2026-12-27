@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans: travel distance, dead ends, occupant load, exit widths, escape stairs, compartments, fire doors, smoke exhaust, pressurisation, assembly areas, extinguishers (F001), fire blankets, hose cabinets, reels (F002), manual call points (F005), voice alarm (VACIE), speakers, alarm panels, tanks, pumps, standpipes, FDC, hydrants, sprinklers, smoke, heat detectors, sounders, strobes, exit signs, emergency lighting, refuges, accessibility, AEDs, utility cut-offs, gas detectors, fire vehicle access and drills. Kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, OED, elektrik ve gaz kesme, gaz algılama, itfaiye yolu, yangın tüpleri, battaniyeleri, dolapları, ihbar butonları, acil anons, paneller, su depoları, pompalar, itfaiye ağızları, hidrantlar, sprinkler, dedektörler, sirenler, flaşörler, çıkış levhaları, acil aydınlatma ve tatbikat.
+description: Design or review ISO 23601 escape plans: travel distance, dead ends, occupant load, exit widths, escape stairs, compartments, fire doors, smoke exhaust, pressurisation, assembly areas, extinguishers (F001), fire blankets, hose cabinets, reels (F002), manual call points (F005), voice alarm (VACIE), speakers, alarm panels, tanks, pumps, standpipes, FDC, hydrants, sprinklers, detectors, sounders, strobes, exit signs, emergency lighting, refuges, AEDs, utility cut-offs, gas detectors, fire vehicle access, quantity take-off and drills. Kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, OED, elektrik ve gaz kesme, gaz algılama, itfaiye yolu, yangın tüpleri, battaniyeleri, dolapları, ihbar butonları, acil anons, paneller, su depoları, pompalar, itfaiye ağızları, hidrantlar, sprinkler, dedektörler, sirenler, flaşörler, çıkış levhaları, acil aydınlatma, metraj ve tatbikat.
 ---
 
 # Fire Escape Plan Designer
@@ -83,6 +83,10 @@ Use the [fire blanket guide](references/fire-blankets.md) for blankets near hobs
 ## Fire vehicle access
 
 Use the [vehicle access guide](references/vehicle-access.md) for fire vehicle roads, dead ends, turning areas, weak walls and stopping positions on a site plan. Measure hose routes around buildings, mark facade out of reach and unsuitable roads red, and propose the fewest screened positions with their roads.
+
+## Quantity take-off
+
+After the analyses, use the [quantity take-off guide](references/takeoff.md) to count good, faulty, unverified and new items per floor into an Excel file. Give product data in specs, add measured pipes and cables as extras, and report every open point. Never invent products, lengths or prices.
 
 ## Fire regulation in Türkiye
 

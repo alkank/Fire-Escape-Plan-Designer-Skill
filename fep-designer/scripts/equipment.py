@@ -151,10 +151,10 @@ def evaluate(m, measure):
                        if k in m},before=before,after_if_installed=after)
 
 
-def run(models,base):
+def screen_sheet(models):
+    """Analyse one floor. Returns each model with its report."""
     require(isinstance(models,list) and models, "Use a list of floor models")
-    draft = review = base
-    reports = {}
+    reports,found = {},[]
     for m in models:
         kind = m["kind"]
         require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vehicle","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
@@ -214,10 +214,7 @@ def run(models,base):
             report = analyse(m,None if kind=="mcp" else evaluate)
         if m["country"]=="TR":
             report["regulation"] = m.get("regulation","2007")
-        review = render(review,m,report,True,kind,not reports)
-        # Unavailable devices stay in the review inventory only.
-        usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
-        draft = render(draft,m,usable,False,kind)
+        found.append((m,report))
         reports[kind] = report
     if {"travel","width"}<=set(reports):
         require(set(reports["travel"]["credited"])==set(reports["width"]["credited"]),
@@ -233,6 +230,20 @@ def run(models,base):
             if s["type"]=="stair" and "ventilation" in known.get(k,{}):
                 require((known[k]["ventilation"]=="pressurised")==bool(s["pressurised_by"]),
                         "Give the same pressurisation in the stair and smoke control models: "+k)
+    return found
+
+
+def run(models,base):
+    draft = review = base
+    reports = {}
+    for m,report in screen_sheet(models):
+        kind = m["kind"]
+        review = render(review,m,report,True,kind,not reports)
+        # Unavailable devices stay in the review inventory only.
+        usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
+        draft = render(draft,m,usable,False,kind)
+        reports[kind] = report
+
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement

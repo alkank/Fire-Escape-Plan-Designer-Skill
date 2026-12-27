@@ -77,6 +77,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [İtfaiye araç erişimi kılavuzu](vehicle-access.tr.md) vaziyet planında itfaiye yolları, çıkmazlar, manevra alanları, zayıf duvarlar ve araç konumları içindir. Hortum yolunu binaların çevresinden ölç, ulaşılamayan cepheyi ve uygunsuz yolları kırmızıyla işaretle, en az sayıda incelenmiş konumu yollarıyla birlikte öner.
 
+## Metraj
+
+Analizlerden sonra [metraj kılavuzuyla](takeoff.tr.md) sağlam, kusurlu, doğrulanmamış ve yeni kalemleri kat kat Excel dosyasına say. Ürün bilgisini specs alanına yaz, ölçülmüş boru ve kabloları ek kalem olarak gir, bütün açık konuları bildir. Ürün, uzunluk veya fiyat uydurma.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.
