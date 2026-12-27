@@ -6,9 +6,13 @@
 
 FEP Designer turns floor drawings into editable escape plan drafts. Review a sign, check print scale or compare blocked exits in an offline drill. One [Agent Skills](https://agentskills.io/specification) package supports English by default and Turkish on request.
 
-## Purpose, final review and liability
+## A note from the developer
 
-FEP Designer helps users prepare fire escape plans more easily and quickly. Every generated plan is a draft.
+I am an authorized engineer. I developed FEP Designer to make fire escape plans easier and faster to prepare. I drew on [occupational safety and emergency planning training materials and existing escape plans](fep-designer/references/sources.md). I used [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html) as a reference for sign design.
+
+## Final review and liability
+
+Every generated plan is a draft. My work on this tool does not constitute engineering approval of any plan it produces.
 
 **Authorized personnel must perform the final review before use.** They must check each new or revised plan against actual site conditions and applicable regulations. Do not post or use a plan until this review is complete and an authorized engineer has approved it.
 

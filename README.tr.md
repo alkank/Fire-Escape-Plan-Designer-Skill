@@ -6,9 +6,13 @@
 
 FEP Designer ile kat çiziminden kaçış planı taslağı hazırlayabilir, baskı ölçeğini denetleyebilir ve kapanan geçişlerin etkisini çevrimdışı inceleyebilirsiniz. Tek [Agent Skills](https://agentskills.io/specification) paketi kullanılır. Varsayılan dil İngilizcedir. Türkçe isteklerde Türkçe çalışır.
 
-## Amaç, son kontrol ve sorumluluk
+## Geliştiriciden
 
-FEP Designer, yangın kaçış planlarının hazırlanmasını kolaylaştırmak ve hızlandırmak için geliştirilmiştir. Üretilen her plan bir taslaktır.
+Yetkili bir mühendis olarak FEP Designer’ı yangın kaçış planlarının hazırlanmasını kolaylaştırmak ve hızlandırmak için geliştirdim. Geliştirme sürecinde iş sağlığı ve güvenliği ile acil durum planlamasına ilişkin [eğitim dokümanlarından ve daha önce hazırlanmış kaçış planlarından](fep-designer/references/kaynaklar.md) yararlandım. Pano tasarımında [ISO 23601:2020 — *Safety identification — Escape and evacuation plan signs*](https://www.iso.org/standard/80678.html) standardını referans aldım.
+
+## Son kontrol ve sorumluluk
+
+Üretilen her plan bir taslaktır. Bu aracı geliştirmiş olmam, araçla hazırlanan planlara mühendis onayı verdiğim anlamına gelmez.
 
 **Kullanımdan önce yetkili personelin son kontrolü zorunludur.** Yetkili personel her yeni veya güncellenmiş planı sahadaki koşullar ve geçerli mevzuat açısından kontrol etmelidir. Bu kontrol tamamlanmadan ve yetkili mühendis onayı alınmadan planı asmayın veya kullanmayın.
 
