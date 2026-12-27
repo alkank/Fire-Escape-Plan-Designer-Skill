@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Arial, sans-serif" fill="#000000">
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Arial, sans-serif" fill="#000000">
 <title>FEP Designer | A3 yatay çalışma altlığı</title>
 <rect width="420" height="297" fill="white"/>
 <rect id="header-band" x="8" y="8" width="404" height="21" fill="#006b47"/>
 <text id="header-title" x="210" y="23.5" font-size="19" font-weight="bold" text-anchor="middle" fill="white">KAÇIŞ PLANI</text>
-<g id="source"/><g id="architecture" fill="none" stroke="#000000"><g id="structural-walls" stroke-width="1.6"/><g id="partitions" stroke-width="0.6"/><g id="details" stroke-width="0.15"/></g><g id="routes"/><g id="signs"/><g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
+<g id="source"/><g id="architecture" fill="none" stroke="#000000"><g id="structural-walls" stroke-width="1.6"/><g id="partitions" stroke-width="0.6"/><g id="details" stroke-width="0.15"/></g><g id="routes"/><g id="signs"/>
+<g id="mcp-gaps" inkscape:groupmode="layer" inkscape:label="Açık kalan yollar"/>
+<g id="mcp-existing" inkscape:groupmode="layer" inkscape:label="Mevcut butonlar"/>
+<g id="mcp-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen butonlar"/>
+<g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">TESİS   /   BİNA   /   KAT</text>
 <text x="411" y="39" text-anchor="end">PANO NO</text>

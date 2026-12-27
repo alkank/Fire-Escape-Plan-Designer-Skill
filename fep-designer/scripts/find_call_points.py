@@ -1,0 +1,106 @@
+"""Find possible manual fire alarm call points. All hits require human review."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+ICON = Path(__file__).resolve().parents[1] / "assets" / "F005.svg"
+LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE[ _-]+ALARM[ _-]+(?:BUTTON|CALL[ _-]+POINT)|YANGIN[ _-]+(?:(?:İHBAR|IHBAR|ALARM|UYARI)[ _-]+)?BUTON[U]?)(?:$|[^A-Z0-9])", re.I)
+
+
+def scan_dxf(path, allowed):
+    import ezdxf
+    doc = ezdxf.readfile(path)
+    hits = []
+    for e in doc.modelspace().query("INSERT TEXT MTEXT"):
+        insert = e.dxftype() == "INSERT"
+        value = e.dxf.name if insert else e.plain_text()
+        if not (LABEL.search(value) or (insert and value.casefold() in allowed)):
+            continue
+        pt = e.ocs().to_wcs(e.dxf.insert)
+        hits.append(dict(kind=e.dxftype(), label=value, layer=e.dxf.layer,
+                         handle=e.dxf.handle, xy=[pt.x, pt.y]))
+    return dict(space="DXF modelspace XY / drawing units", insunits=doc.units, hits=hits)
+
+
+def scan_page(args):
+    import cv2
+    import numpy as np
+    import pymupdf as pdf
+
+    def read(path):
+        a = cv2.imdecode(np.frombuffer(path.read_bytes(), np.uint8), cv2.IMREAD_GRAYSCALE)
+        if a is None:
+            raise ValueError("Unreadable image")
+        return a
+
+    def raster(page, matrix):
+        pix = page.get_pixmap(matrix=matrix, colorspace=pdf.csGRAY, alpha=False)
+        return np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+
+    labels = []
+    if args.source.suffix.lower() == ".pdf":
+        with pdf.open(args.source) as doc:
+            page = doc[args.page - 1]
+            scale = args.dpi / 72
+            img = raster(page, pdf.Matrix(scale, scale))
+            for block in page.get_text("blocks"):
+                if LABEL.search(block[4]):
+                    r = pdf.Rect(block[:4]) * page.rotation_matrix
+                    labels.append(dict(kind="text", label=block[4][:140],
+                                       xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
+    else:
+        img = read(args.source)
+    if args.template:
+        ref = read(args.template)
+    else:
+        with pdf.open(ICON) as doc:
+            ref = raster(doc[0], pdf.Matrix(1, 1))
+    if ref.std() < 2:
+        raise ValueError("Template needs contrast")
+    h, w = img.shape
+    boxes, scores = [], []
+    for width in sorted(set(np.geomspace(args.low, args.high, 30).round().astype(int))):
+        width = int(width)
+        height = round(width * ref.shape[0] / ref.shape[1])
+        if not (4 <= height <= h and width <= w):
+            continue
+        tpl = cv2.resize(ref, (width, height), interpolation=cv2.INTER_AREA)
+        sim = cv2.matchTemplate(img, tpl, cv2.TM_CCOEFF_NORMED)
+        ys, xs = np.where((sim >= args.score) & (sim == cv2.dilate(sim, np.ones((5,5), np.uint8))))
+        for x, y in zip(xs, ys):
+            boxes.append([int(x), int(y), width, height])
+            scores.append(float(sim[y,x]))
+    hits = []
+    for i in np.asarray(cv2.dnn.NMSBoxes(boxes, scores, 0.0, 0.32)).reshape(-1):
+        x,y,ww,hh = boxes[i]
+        hits.append(dict(kind="template", score=round(scores[i],4), bbox=boxes[i],
+                         xy=[x+ww/2,y+hh/2]))
+    return dict(space="pixels from top left", width=w, height=h, page=args.page,
+                dpi=args.dpi if args.source.suffix.lower()==".pdf" else None,
+                hits=hits+labels)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source", type=Path)
+    p.add_argument("--page", type=int, default=1)
+    p.add_argument("--dpi", type=int, default=150)
+    p.add_argument("--template", type=Path, help="Tightly cropped reference image")
+    p.add_argument("--block", action="append", default=[], help="Exact DXF block name")
+    p.add_argument("--low", type=int, default=12)
+    p.add_argument("--high", type=int, default=110)
+    p.add_argument("--score", type=float, default=.80)
+    args = p.parse_args()
+    ext = args.source.suffix.lower()
+    if ext not in (".png",".jpg",".jpeg",".webp",".bmp",".pdf",".dxf"):
+        p.error("Export a dimensioned DXF, PDF or image first")
+    if args.page < 1 or (ext != ".pdf" and args.page != 1) or not (36 <= args.dpi <= 600 and
+            6 <= args.low <= args.high <= 2000 and 0 < args.score <= 1):
+        p.error("Invalid page, DPI, width range or threshold")
+    result = scan_dxf(args.source, {x.casefold() for x in args.block}) if ext==".dxf" else scan_page(args)
+    print(json.dumps(dict(source=args.source.name, status="unverified", **result), indent=2))
+
+
+if __name__ == "__main__":
+    main()

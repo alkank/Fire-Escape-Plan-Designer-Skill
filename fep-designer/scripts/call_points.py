@@ -1,0 +1,212 @@
+"""Review manual fire alarm call point access on one measured floor."""
+import argparse
+from decimal import Decimal as D
+from heapq import heappop, heappush
+import json
+from pathlib import Path
+import re
+from xml.dom import minidom
+
+INK = "http://www.inkscape.org/namespaces/inkscape"
+ICON = Path(__file__).resolve().parents[1] / "assets" / "F005.svg"
+INF = D("Infinity")
+LAYERS = ("mcp-existing", "mcp-proposed", "mcp-gaps")
+
+
+def require(value, msg):
+    if not value:
+        raise ValueError(msg)
+
+
+def num(x):
+    require(type(x) in (int, float) and D(str(x)).is_finite(), "Invalid number")
+    return D(str(x))
+
+
+def analyse(m):
+    for key in ("floor","drawing","dimensions","rule","country"):
+        require(isinstance(m.get(key), str) and m[key].strip(), "Missing "+key)
+    require(m.get("verified_network") is True, "Confirm measured same-floor network first")
+    limit = num(m["limit_m"])
+    require(re.fullmatch(r"[A-Z]{2}",m["country"]), "Use a two-letter country code")
+    require(0 < limit and (m["country"].upper() != "TR" or limit <= 60), "Check applicable limit")
+    nodes = m["nodes"]
+    require(isinstance(nodes,dict) and nodes, "No nodes")
+    adj = {v:[] for v in nodes}
+    edges, seen = [], set()
+    for k,v in nodes.items():
+        require(re.fullmatch("[A-Za-z0-9_-]+",k) and len(v)==2, "Invalid node")
+        for x in v:
+            num(x)
+    for a,b,metres in m["links"]:
+        pair = frozenset((a,b))
+        length = num(metres)
+        require(a in nodes and b in nodes and a != b and pair not in seen and length>0,
+                "Invalid walking link")
+        seen.add(pair)
+        adj[a].append((b,length))
+        adj[b].append((a,length))
+        edges.append((a,b,length))
+    require(edges and all(adj.values()), "Resolve isolated points or missing paths first")
+    existing = m["confirmed"]
+    eligible = m["eligible"]
+    require(isinstance(existing,list) and isinstance(eligible,list), "Expected lists")
+    ids = existing + eligible
+    require(len({tuple(nodes[k]) for k in ids if k in nodes})==len(ids) and len(ids)==len(set(ids)) and set(ids)<=set(nodes), "Invalid or overlapping points")
+    require(set(eligible)<=set(m["escape_route"])<=set(nodes), "Candidate outside escape route")
+
+    def measure(points):
+        dist = dict.fromkeys(nodes, INF)
+        q = []
+        for k in points:
+            dist[k] = D(0)
+            heappush(q,(D(0),k))
+        while q:
+            du,u = heappop(q)
+            if du != dist[u]:
+                continue
+            for v,length in adj[u]:
+                alt = du+length
+                if alt < dist[v]:
+                    dist[v] = alt
+                    heappush(q,(alt,v))
+        gaps = []
+        missing = D(0)
+        for a,b,length in edges:
+            left = max(D(0),limit-dist[a])
+            right = length-max(D(0),limit-dist[b])
+            if left < right:
+                missing += right-left
+                gaps.append(dict(link=[a,b],from_m=float(left),to_m=float(right),
+                                 worst_m=None if dist[a]==INF else float((dist[a]+dist[b]+length)/2)))
+        return missing,dict(uncovered_m=float(missing),gaps=gaps,
+                    distance_m={k:None if d==INF else float(d) for k,d in dist.items()})
+
+    missing,before = measure(existing)
+    after, chosen = before, []
+    while missing:
+        best = None
+        for k in sorted(set(eligible)-set(chosen)):
+            cost,report = measure(existing+chosen+[k])
+            if cost < missing and (best is None or cost < best[0]):
+                best = cost,k,report
+        if best is None:
+            break
+        missing,k,after = best
+        chosen.append(k)
+    checks = {}
+    for k in existing:
+        attrs = m.get("site_checks",{}).get(k,{})
+        height = attrs.get("height_cm")
+        checks[k] = dict(on_escape_route=k in m["escape_route"],
+                         visible=attrs.get("visible"), accessible=attrs.get("accessible"),
+                         height_cm=height,
+                         tr_height_in_range=(110 <= num(height) <= 130)
+                         if height is not None and m["country"]=="TR" else None)
+    return dict(site_checks=checks, status="DRAFT_NETWORK_ONLY",floor=m["floor"],source=m["drawing"],
+                evidence=m["dimensions"],rule=m["rule"],limit_m=float(limit),
+                confirmed=existing,off_route_check=sorted(set(existing)-set(m["escape_route"])),proposed=chosen,before=before,after_if_installed=after)
+
+
+def render(base,m,r,review):
+    doc = minidom.parseString(base)
+    root = doc.documentElement
+    root.setAttribute("xmlns:inkscape",INK)
+    def element(parent,tag,**attrs):
+        node = doc.createElementNS("http://www.w3.org/2000/svg",tag)
+        for k,v in attrs.items():
+            node.setAttribute(k.replace("_","-"),str(v))
+        parent.appendChild(node)
+        return node
+    indexed = {e.getAttribute("id"):e for e in doc.getElementsByTagName("*") if e.hasAttribute("id")}
+    require(all(k in indexed for k in ("draft","ai-notice")), "Keep the draft and notice groups")
+    require("guides" not in indexed, "Complete the dimensioned base first")
+    vb = list(map(float,root.getAttribute("viewBox").replace(","," ").split()))
+    require(len(vb)==4 and vb[:2]==[0,0] and all(root.getAttribute(k).endswith("mm")
+            and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
+            "Use origin 0 0 and one viewBox unit per mm")
+    tr = m.get("lang")=="tr"
+    for k in LAYERS:
+        if k in indexed:
+            old=indexed[k]
+            require(old.parentNode is root and not old.getElementsByTagName("*"),
+                    "Use a clean base without previous call-point artwork")
+            root.removeChild(old)
+    layers={}
+    names = (["Mevcut butonlar","Önerilen butonlar","Açık kalan yollar"] if tr else
+             ["Existing call points","Proposed call points","Uncovered segments"])
+    for k,label in sorted(zip(LAYERS,names), key=lambda pair: pair[0] != "mcp-gaps"):
+        if not review and k!=LAYERS[0]:
+            continue
+        layer=element(root,"g",id=k)
+        layer.setAttribute("inkscape:groupmode","layer")
+        layer.setAttribute("inkscape:label",label)
+        layers[k]=layer
+    if review:
+        gaps=layers[LAYERS[2]]
+        for stage,color,stroke in (("before","#7548ad",2),("after_if_installed","#b34400",1)):
+            for gap in r[stage]["gaps"]:
+                a,b=gap["link"]
+                length=next(v for u,w,v in m["links"] if (u,w)==(a,b))
+                def at(t):
+                    return [x+(y-x)*t/length for x,y in zip(m["nodes"][a],m["nodes"][b])]
+                x,y=at(gap["from_m"])
+                xx,yy=at(gap["to_m"])
+                element(gaps,"line",x1=x,y1=y,x2=xx,y2=yy,stroke=color,stroke_width=stroke,
+                        stroke_dasharray="2 1",data_case=stage)
+        # Label the review sheet in its reserved space.
+        x,y=m["review_label"]
+        require(0<num(x)<vb[2] and 0<num(y)<vb[3],"Invalid review label position")
+        text=element(gaps,"text",x=x,y=y,font_size=4,font_weight="bold",fill="#792400")
+        text.appendChild(doc.createTextNode("TEKNİK ÖNERİ • ASILMAZ" if tr else "DESIGN REVIEW • DO NOT POST"))
+    icon = minidom.parse(str(ICON)).documentElement
+    for i,keys in enumerate([r["confirmed"],r["proposed"]] if review else [r["confirmed"]]):
+        for k in keys:
+            x,y=m["nodes"][k]
+            require(6<=x<=vb[2]-6 and 6<=y<=vb[3]-6,"Marker clipped")
+            g=element(layers[LAYERS[i]],"g",id="mcp-"+str(i)+"-"+k,
+                      transform=f"translate({x} {y})")
+            if i:
+                element(g,"rect",x=-5.5,y=-5.5,width=11,height=11,fill="white",
+                        stroke="#924600",stroke_width=.65,stroke_dasharray="1.5 1")
+            sign=doc.importNode(icon,True)
+            for meta in list(sign.getElementsByTagName("sodipodi:namedview")):
+                sign.removeChild(meta)
+            for child in [sign,*sign.getElementsByTagName("*")]:
+                for prop in ("inkscape:groupmode","inkscape:label"):
+                    if child.hasAttribute(prop):
+                        child.removeAttribute(prop)
+                if child.hasAttribute("id"):
+                    child.removeAttribute("id")
+            for attr,value in dict(x="-4",y="-4",width="8",height="8").items():
+                sign.setAttribute(attr,value)
+            g.appendChild(sign)
+            if i:
+                require(y+11<=vb[3], "Proposal label clipped")
+                tag=element(g,"text",x=0,y=10,font_size=4,text_anchor="middle",
+                            font_weight="bold",fill="#792400",stroke="white",stroke_width=1,
+                            paint_order="stroke")
+                tag.appendChild(doc.createTextNode(("ÖNERİ " if tr else "PROPOSED ")+k))
+    return doc.toxml(encoding="utf-8")
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model",type=Path)
+    p.add_argument("base",type=Path)
+    p.add_argument("out",type=Path)
+    args=p.parse_args()
+    m=json.loads(args.model.read_text(encoding="utf-8-sig"))
+    report=analyse(m)
+    base=args.base.read_bytes()
+    review=render(base,m,report,True)
+    draft=render(base,m,report,False)
+    args.out.mkdir(parents=True,exist_ok=False)
+    (args.out/"review.svg").write_bytes(review)
+    (args.out/"existing-draft.svg").write_bytes(draft)
+    (args.out/"coverage.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),
+                                          encoding="utf-8")
+
+
+if __name__=="__main__":
+    main()

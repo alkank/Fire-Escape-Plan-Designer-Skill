@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, pano ve tatbikat analizi.
+description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, manual call points (F005), alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın ihbar butonları, pano ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -35,6 +35,10 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 - Match site, building, floor, drawing revision, page, panel ID, mounting position and viewing direction. Compare extracted labels to the rendered drawing. Ask only for consequential gaps and continue independent work.
 - Record the source of each exit, route, stair, alarm, equipment point and assembly area. Hold conflicting or uncertain items for confirmation. Never infer exits from ordinary doors. Use only documented or site-confirmed routes. If unknown, supply a base drawing without directions.
 - Mark every unverified real plan **DRAFT • DO NOT POST UNTIL VERIFIED ON SITE**. For examples based on supplied dimensioned plans mark every page **EXAMPLE • NOT FOR ACTUAL USE**.
+
+## Manual fire alarm call points
+
+After the dimension check, follow the [call point workflow](references/call-points.md) to scan each real plan and reconcile hits with the legend and site inventory. For placement, access or missing-device reviews, also run the coverage and proposal analysis per floor. Keep confirmed devices, proposed devices and coverage gaps on separate layers. Exclude all proposals and analysis marks from occupant plans.
 
 ## Draw and check
 

@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Yangın ihbar butonları
+
+Ölçü kontrolünden sonra her gerçek planda [buton kılavuzuna](butonlar.md) göre mevcut manuel yangın ihbar butonlarını tara, lejant ve saha kayıtlarıyla doğrula. Yerleşim, erişim veya eksik buton incelemesinde her kat için kapsama ve öneri analizini de çalıştır. Mevcut, önerilen ve eksik kapsama katmanlarını ayır. Önerileri ve analiz çizgilerini kullanıcı panosuna aktarma.
+
 ## Tatbikat ve bağlantı analizi
 
 Alternatif çıkış, darboğaz, engel, oda bazlı rota, iki noktadan ölçek kalibrasyonu veya erişilebilirlik çalışmasında [tatbikat kılavuzunu](tatbikat.md) oku. [Çevrimdışı aracı](../assets/tatbikat.html) yeni proje verileriyle kullan. Tatbikatta başlangıç durumunu kapanma senaryolarıyla karşılaştır, doğrulanmış pano ile model çıktısını ayrı teslim et. Yalnız pano istenmişse gereksiz simülasyon ekleme. İncelenen projeler ve yöntem sınırları için [GitHub dizinine](github.md) bak.

@@ -58,6 +58,12 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Yangın ihbar butonları
+
+[Buton kılavuzu](fep-designer/references/butonlar.md) PDF, görsel ve DXF taramasını, aynı katta erişim hesabını ve aday yerleşimlerin karşılaştırmasını açıklar. Teknik SVG'de mevcut ve önerilen F005 işaretleri ayrı katmanlardadır. Mevcut durum taslağına yalnızca doğrulanmış cihazlar girer. DWG için ölçülü DXF veya PDF aktarımı gerekir.
+
+<img src="fep-designer/assets/F005.svg" alt="F005" width="54">
+
 ## Tatbikat örneği
 
 Batı çıkışı ve orta geçiş kapandığında kurgusal modelde 36 kişiden 32’sinin çıkış bağlantısı kesiliyor.
