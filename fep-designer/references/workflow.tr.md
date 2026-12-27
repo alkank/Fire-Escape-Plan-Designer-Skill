@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Kaçış mesafesi ve çıkmaz koridorlar
+
+[Mesafe kılavuzu](travel.tr.md) ölçülü planlarda güzergâh ölçümünü açıklar. Tek yön, iki yön ve çıkmaz koridor uzaklıklarını geçerli sınırlarla karşılaştır. Mevcut ve önerilen güzergâhları ayrı katmanlarda göster, aşımları kırmızıyla işaretle ve incelenmiş konumlardan alternatif çıkış öner. Önerileri teknik inceleme paftasında tut.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

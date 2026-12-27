@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Travel distance and dead-end corridors
+
+Use the [travel guide](fep-designer/references/travel.md) to measure routes on dimensioned plans. Check one-way travel, two-way travel and dead-end corridors against the applicable limits. Show existing and proposed routes on separate layers, mark exceedances red and propose alternate exits from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Exceedances |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exits and escape routes | `travel-existing` | `travel-proposed` | `travel-gaps` |
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

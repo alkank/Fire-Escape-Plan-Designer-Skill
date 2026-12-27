@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Kaçış mesafesi ve çıkmaz koridorlar
+
+[Mesafe kılavuzu](fep-designer/references/travel.tr.md) ölçülü planlarda güzergâh ölçümünü açıklar. Tek yön, iki yön ve çıkmaz koridor uzaklıklarını geçerli sınırlarla karşılaştır. Mevcut ve önerilen güzergâhları ayrı katmanlarda göster, aşımları kırmızıyla işaretle ve incelenmiş konumlardan alternatif çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Aşımlar |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkışlar ve kaçış güzergâhları | `travel-existing` | `travel-proposed` | `travel-gaps` |
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

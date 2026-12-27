@@ -111,10 +111,51 @@ def analyse(m, policy=None):
                 confirmed=existing,off_route_check=sorted(set(existing)-set(m["escape_route"])),proposed=chosen,before=before,after_if_installed=after)
 
 
+def draw_routes(element,doc,layers,m,r,stage,tr,vb):
+    """Draw measured routes per stage. Red marks a route or corridor over its limit."""
+    after = stage!="before"
+    if after and not r["proposed"]:
+        return
+    red = "#c00000"
+    def line(layer,path,**attrs):
+        return element(layer,"polyline",points=" ".join(f"{m['nodes'][k][0]},{m['nodes'][k][1]}" for k in path),
+                       fill="none",data_case=stage,**attrs)
+    for item in r[stage].get("dead_ends",[]):
+        if item["exceeds"]:
+            node = line(layers["travel-gaps"],item["path"],stroke=red,stroke_width=5,stroke_opacity=.25,
+                        data_check="dead_end")
+            element(node,"title").appendChild(doc.createTextNode(
+                f"{item['end']} > {item['to']} / {item['length_m']:g} m > {item['limit_m']:g} m"))
+    known = {p["origin"]:p for p in r["before"].get("paths",[])}
+    for item in r[stage].get("paths",[]):
+        k = item["origin"]
+        if not item["nodes"] or after and item==known[k]:
+            continue
+        layer = layers["travel-proposed" if after else "travel-existing"]
+        color = red if not item["ok"] else "#1f5fa8" if after else "#006b47"
+        line(layer,item["nodes"],stroke=color,stroke_width=1,data_origin=k,
+             stroke_dasharray="3 1.5" if after else "none")
+        route = r[stage]["origins"][k]
+        x,y = m["nodes"][k]
+        left = x>vb[2]/2
+        x += -9 if left else 9
+        y += 5 if after else -2
+        require(4<=y<=vb[3]-1,"Route label clipped")
+        value,limit = route["distance_m"],route["limit_m"]
+        text = f"{k} {value:g}"+(f" > {limit:g}" if "travel" in route["issues"] else "")+" m"
+        if "one_way" in route["issues"]:
+            text += (" • tek yön " if tr else " • one-way ")+f"{route['one_way_m']:g} > {route['one_way_limit_m']:g} m"
+        if "inner" in route["issues"]:
+            text += " • oda içi aşım" if tr else " • room limit"
+        label = element(layer,"text",x=x,y=y,font_size=3.5,font_weight="bold",text_anchor="end" if left else "start",fill=color,
+                        stroke="white",stroke_width=.8,paint_order="stroke")
+        label.appendChild(doc.createTextNode(text.replace(".",",") if tr else text))
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +173,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -167,6 +208,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="panel":
         names = (["Mevcut yangın alarm panelleri","Önerilen yangın alarm panelleri","Panel izleme ve yerleşim kontrolleri"] if tr else
                  ["Existing fire alarm panels","Proposed fire alarm panels","Panel monitoring and site checks"])
+    if kind=="travel":
+        names = (["Mevcut çıkışlar ve kaçış güzergâhları","Önerilen çıkışlar ve güzergâhlar","Kaçış mesafesi ve çıkmaz koridor aşımları"] if tr else
+                 ["Existing exits and escape routes","Proposed exits and routes","Travel distance and dead-end exceedances"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -207,6 +251,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if review:
         gaps=layers[layer_ids[2]]
         for stage,color,stroke in (("before","#7548ad",2),("after_if_installed","#b34400",1)):
+            if kind=="travel":
+                color="#c00000"
+                draw_routes(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,
