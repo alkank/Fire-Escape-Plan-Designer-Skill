@@ -144,6 +144,14 @@ Use the [gas detection guide](fep-designer/references/gas-detection.md) for gas 
 |---|---|---|---|
 | <img src="fep-designer/assets/GD.svg" width="32" alt="Gas detector"> <img src="fep-designer/assets/GV.svg" width="32" alt="Automatic gas valve"> Gas detectors and valves | `gas-existing` | `gas-proposed` | `gas-gaps` |
 
+## Fire blankets
+
+Use the [fire blanket guide](fep-designer/references/fire-blankets.md) for blankets near hobs, benches and similar small risks. Check room, walk, size, oil limit and condition. Mark risks without a suitable blanket red and propose the fewest screened positions. No requirement for blankets was found in the Turkish fire regulations.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/BL.svg" width="32" alt="Fire blanket"> Fire blankets | `blanket-existing` | `blanket-proposed` | `blanket-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

@@ -69,6 +69,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Gaz algılama kılavuzu](gas-detection.tr.md) kazan dairesi, mutfak ve LPG istasyonlarındaki gaz dedektörleri ile otomatik kesme vanaları içindir. Gaz türünü, yüksekliği, kaçak noktalarına mesafeyi ve kumanda bağlantılarını kontrol et. Algılanmayan kaçak noktalarını kırmızıyla işaretle ve en az sayıda incelenmiş cihaz öner.
 
+## Yangın battaniyeleri
+
+[Yangın battaniyesi kılavuzu](fire-blankets.tr.md) ocak, tezgâh ve benzeri küçük riskler içindir. Odayı, yürüme mesafesini, boyutu, yağ sınırını ve battaniyenin durumunu kontrol et. Uygun battaniyesi olmayan riskleri kırmızıyla işaretle ve en az sayıda incelenmiş konum öner. Türkiye yangın yönetmeliklerinde battaniye zorunluluğu bulunmadı.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.

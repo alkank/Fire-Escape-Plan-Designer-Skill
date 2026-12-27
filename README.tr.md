@@ -139,6 +139,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/GD.svg" width="32" alt="Gaz dedektörü"> <img src="fep-designer/assets/GV.svg" width="32" alt="Otomatik gaz vanası"> Gaz dedektörleri ve vanalar | `gas-existing` | `gas-proposed` | `gas-gaps` |
 
+## Yangın battaniyeleri
+
+[Yangın battaniyesi kılavuzu](fep-designer/references/fire-blankets.tr.md) ocak, tezgâh ve benzeri küçük riskler içindir. Odayı, yürüme mesafesini, boyutu, yağ sınırını ve battaniyenin durumunu kontrol et. Uygun battaniyesi olmayan riskleri kırmızıyla işaretle ve en az sayıda incelenmiş konum öner. Türkiye yangın yönetmeliklerinde battaniye zorunluluğu bulunmadı.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/BL.svg" width="32" alt="Yangın battaniyesi"> Yangın battaniyeleri | `blanket-existing` | `blanket-proposed` | `blanket-gaps` |
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.

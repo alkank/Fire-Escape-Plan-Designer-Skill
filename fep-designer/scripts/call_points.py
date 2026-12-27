@@ -946,10 +946,79 @@ def draw_gas(element,doc,layers,m,r,stage,tr,vb):
     write(gaps,x,y+(12 if after else 6)," • ".join([text]+words(left)),wrong if bad else fine,text_anchor="start")
 
 
+BLANKET_RISKS = {"cooking":("Ocak","Cooking"),"bench":("Tezgâh","Bench"),"bin":("Çöp kovası","Waste bin"),
+                 "electrical":("Elektrikli cihaz","Electrical appliance"),"clothing":("Giysi tutuşması","Burning clothes")}
+BLANKET_CHECKS = {
+    "ready":("kullanılmış veya hasarlı","used or damaged"),"clear":("yangında ulaşılamaz","cut off by the fire"),"standard":("EN 1869 dışında","not to EN 1869"),
+    "expired":("değişim tarihi geçti","past its replacement date"),"near":("ısı kaynağına çok yakın","too close to the heat source"),
+    "inspected":("kontrolü yapılmamış","not inspected"),"visible":("görünmüyor","not visible"),"sign":("işaret yok","no sign"),
+    "height":("yükseklik uygun değil","wrong height"),"walk":("battaniye uzak","blanket too far"),"size":("battaniye küçük","blanket too small"),
+    "oil":("yağ miktarı fazla","too much oil"),"route":("odada yol yok","no route in the room"),"no_device":("odada kullanılabilir battaniye yok","no usable blanket in the room")}
+
+
+def draw_blankets(element,doc,layers,m,r,stage,tr,vb):
+    """Draw risk points and the walk to their blanket. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "risks" not in result or after and not r["proposed"]:
+        return
+    fine,new,wrong,plain = "#006b47","#1f5fa8","#c00000","#4a4a4a"
+    layer,gaps = layers["blanket-proposed" if after else "blanket-existing"],layers["blanket-gaps"]
+    side,spots = 0 if tr else 1,m.get("label_mm",{})
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Blanket label clipped")
+        anchor = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":anchor,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.2f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [BLANKET_CHECKS[v][side] for v in found]
+    if not after:
+        for k,room in m["rooms"].items():
+            element(layer,"polygon",points=" ".join(f"{x},{y}" for x,y in room["outline_mm"]),fill="none",stroke=plain,
+                    stroke_width=.5,data_room=k,data_case=stage)
+    for k,v in result["risks"].items():
+        if after and v==r["before"]["risks"][k]:
+            continue
+        lost = bool(v["reasons"])
+        color,where = wrong if lost else new if after else fine,gaps if lost else layer
+        if v["route"]:
+            element(where,"path",d="M"+"L".join(f"{m['nodes'][p][0]} {m['nodes'][p][1]}" for p in v["route"]),fill="none",
+                    stroke=color,stroke_width=.8,stroke_dasharray="2 1",data_case=stage,data_route=k)
+        x,y = m["nodes"][m["risks"][k]["at"]]
+        element(where,"path",d=f"M{x} {y-2.6}L{x+2.6} {y+2}H{x-2.6}Z",fill=color,stroke="white",stroke_width=.3,data_case=stage,data_risk=k)
+        x,y = spots.get(k+"-after" if after else k,[x,y+(16 if after else 7)])
+        rows = [k+" "+BLANKET_RISKS[m["risks"][k]["type"]][side]+(f" → {v['device']} {show(v['distance_m'])} m" if v["device"] else "")]
+        for i,t in enumerate(rows+words(v["reasons"])):
+            write(where,x,y+4.5*i,t,color,data_risk=k)
+    if not after:
+        for k in r["other_means"]:
+            x,y = m["nodes"][m["risks"][k]["at"]]
+            element(layer,"path",d=f"M{x} {y-2.6}L{x+2.6} {y+2}H{x-2.6}Z",fill=plain,stroke="white",stroke_width=.3,data_case=stage,data_risk=k)
+            x,y = spots.get(k,[x,y+7])
+            write(layer,x,y,k+" "+BLANKET_RISKS[m["risks"][k]["type"]][side]+(" • battaniye uygun değil" if tr else " • blanket not suitable"),plain,data_risk=k)
+        for k,found in result["devices"].items():
+            bad = words(found)
+            x,y = m.get("marker_mm",{}).get(k,m["nodes"][k])
+            x,y = spots.get(k,[x,y-8.5-4.5*len(bad)])
+            for i,t in enumerate([k]+bad):
+                write(layer,x,y+4.5*i,t,wrong if bad else fine,data_device=k)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    rows = [f"{title}: "+("battaniyesiz risk noktası" if tr else "risk points without a blanket")+f" {len(result['uncovered'])}/{len(result['risks'])}"]
+    if result["flags"]:
+        rows.append(("kusurlu battaniye " if tr else "blankets with faults ")+str(len(result["flags"])))
+    if r["no_extinguisher"]:
+        rows.append(("söndürücüsüz nokta " if tr else "points without an extinguisher ")+str(len(r["no_extinguisher"])))
+    x,y = m["review_label"]
+    write(gaps,x,y+(12 if after else 6)," • ".join(rows),wrong if result["uncovered"] or len(rows)>1 else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","blanket":"BL.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -967,7 +1036,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -1035,6 +1104,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="gas":
         names = (["Mevcut gaz dedektörleri ve otomatik vanalar","Önerilen gaz dedektörleri ve vanalar","Gaz algılama ve kesme eksikleri"] if tr else
                  ["Existing gas detectors and automatic valves","Proposed gas detectors and valves","Gas detection and shut-off shortfalls"])
+    if kind=="blanket":
+        names = (["Mevcut yangın battaniyeleri","Önerilen yangın battaniyeleri","Yangın battaniyesi eksikleri"] if tr else
+                 ["Existing fire blankets","Proposed fire blankets","Fire blanket shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -1105,6 +1177,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="gas":
                 color="#c00000"
                 draw_gas(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="blanket":
+                color="#c00000"
+                draw_blankets(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

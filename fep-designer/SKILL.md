@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans: travel distance, dead-end corridors, occupant load, exit widths, escape stairs, fire compartments, fire doors, smoke exhaust, pressurisation, assembly areas, extinguishers (F001), hose cabinets, reels (F002), manual call points (F005), voice alarm (VACIE) and speakers, alarm panels, water tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke and heat detectors, sounders, strobes, exit signs, emergency lighting, refuges, accessibility, AEDs, power and gas cut-offs, gas detectors and drills. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, OED, elektrik ve gaz kesme, gaz algılama, yangın tüpleri, dolapları, ihbar butonları, acil anons, alarm panelleri, su depoları, pompalar, itfaiye bağlantıları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, çıkış levhaları, acil aydınlatma ve tatbikat.
+description: Design or review ISO 23601 escape plans: travel distance, dead ends, occupant load, exit widths, escape stairs, compartments, fire doors, smoke exhaust, pressurisation, assembly areas, extinguishers (F001), fire blankets, hose cabinets, reels (F002), manual call points (F005), voice alarm (VACIE), speakers, alarm panels, tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke, heat detectors, sounders, strobes, exit signs, emergency lighting, refuges, accessibility, AEDs, power and gas cut-offs, gas detectors and drills. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, OED, elektrik ve gaz kesme, gaz algılama, yangın tüpleri, battaniyeleri, dolapları, ihbar butonları, acil anons, alarm panelleri, su depoları, pompalar, itfaiye ağızları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, çıkış levhaları, acil aydınlatma ve tatbikat.
 ---
 
 # Fire Escape Plan Designer
@@ -75,6 +75,10 @@ Use the [cut-off guide](references/cutoffs.md) for electricity, gas, generator, 
 ## Gas detection and automatic shut-off
 
 Use the [gas detection guide](references/gas-detection.md) for gas detectors and automatic shut-off valves in boiler rooms, kitchens and LPG stations. Check gas type, height, distance to leak points and control links. Mark leak points without cover red and propose the fewest screened devices.
+
+## Fire blankets
+
+Use the [fire blanket guide](references/fire-blankets.md) for blankets near hobs, benches and similar small risks. Check room, walk, size, oil limit and condition. Mark risks without a suitable blanket red and propose the fewest screened positions. No requirement for blankets was found in the Turkish fire regulations.
 
 ## Fire regulation in Türkiye
 
