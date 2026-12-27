@@ -128,6 +128,14 @@ Use the [first aid guide](fep-designer/references/first-aid.md) for AEDs and fir
 | <img src="fep-designer/assets/AED.svg" width="32" alt="AED"> AEDs | `aed-existing` | `aed-proposed` | `aed-gaps` |
 | <img src="fep-designer/assets/AID.svg" width="32" alt="First aid"> First aid points | `aid-existing` | `aid-proposed` | `aid-gaps` |
 
+## Power and gas cut-off points
+
+Use the [cut-off guide](fep-designer/references/cutoffs.md) for electricity, gas, generator, UPS, battery, solar and vehicle charging cut-offs. List supplies that stay live in red, find switches that also stop fire pumps or other emergency loads, and propose the fewest screened points.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/CUT.svg" width="32" alt="Cut-off"> Cut-off points | `cutoff-existing` | `cutoff-proposed` | `cutoff-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

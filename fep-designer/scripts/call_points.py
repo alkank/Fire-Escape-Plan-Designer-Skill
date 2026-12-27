@@ -755,10 +755,108 @@ def draw_first_aid(element,doc,layers,m,r,stage,tr,vb):
         write(gaps,x,y+18,("OED için son tarih: " if tr else "AED deadline: ")+(day if tr else r["due"]),"#b34400",text_anchor="start")
 
 
+CUTOFF_NAMES = {
+    "mains":("Şebeke elektriği","Mains"),"generator":("Jeneratör","Generator"),"ups":("Kesintisiz güç kaynağı","UPS"),
+    "battery":("Batarya","Battery storage"),"solar":("Güneş paneli","Solar panels"),"ev":("Araç şarjı","EV charging"),
+    "boiler_power":("Kazan dairesi elektriği","Boiler room power"),"gas":("Ana gaz","Main gas"),
+    "boiler_gas":("Kazan dairesi gazı","Boiler room gas"),"lpg":("LPG","LPG")}
+CUTOFF_CHECKS = {
+    "works":("çalışmıyor","not working"),"openable":("hemen açılamıyor","not opened at once"),"clear":("önü kapalı","blocked"),
+    "unreachable":("yol yok","no route"),"walk":("yol uzun","walk too long"),"sign":("işaret yok","no sign"),
+    "status":("açık/kapalı konumu belli değil","on/off position unclear"),"height":("yükseklik uygun değil","wrong height"),
+    "inside_room":("kazan dairesinin içinde","inside the boiler room"),"through_room":("yol kazan dairesinden geçiyor","route crosses the boiler room"),
+    "exposed":("yangından korunmuyor","exposed to fire"),"remote":("uzaktan kapanmıyor","no remote closing"),"indoors":("bina içinde","inside the building"),
+    "seismic":("deprem kesicisi yok","no seismic shut-off"),"plate":("girişte vana yeri levhası yok","no valve plate at the entrance"),
+    "plan":("yerleşim planı asılı değil","no layout plan posted")}
+CUTOFF_LOADS = {
+    "pump":("yangın pompası","fire pump"),"smoke_control":("duman tahliyesi","smoke exhaust"),"pressurisation":("basınçlandırma","pressurisation"),
+    "emergency_lift":("acil durum asansörü","emergency lift"),"emergency_lighting":("acil aydınlatma","emergency lighting"),
+    "alarm":("yangın alarmı","fire alarm"),"voice_alarm":("acil anons","voice alarm"),"other":("acil yük","emergency load")}
+
+
+def draw_cutoffs(element,doc,layers,m,r,stage,tr,vb):
+    """Draw walks to the cut-off points and list supplies that stay live. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "supplies" not in result or after and not r["proposed"]:
+        return
+    fine,new,wrong = "#006b47","#1f5fa8","#c00000"
+    layer,gaps = layers["cutoff-proposed" if after else "cutoff-existing"],layers["cutoff-gaps"]
+    side = 0 if tr else 1
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Cut-off label clipped")
+        anchor = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":anchor,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.2f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [CUTOFF_CHECKS[v][side] for v in found]
+    def name(s):
+        kind = m["supplies"][s]["type"]
+        same = sum(v["type"]==kind for v in m["supplies"].values())>1
+        return CUTOFF_NAMES[kind][side]+(f" {s}" if same else "")
+    def dark(found):
+        return ", ".join(dict.fromkeys(CUTOFF_LOADS[m["loads"][n]["type"]][side] for n in found))
+    spots = m.get("label_mm",{})
+    if not after:
+        for k,room in m.get("rooms",{}).items():
+            element(layer,"polygon",points=" ".join(f"{x},{y}" for x,y in room["outline_mm"]),fill="#b34400",fill_opacity=.08,
+                    stroke="#b34400",stroke_width=.6,stroke_dasharray="2 1",data_room=k,data_case=stage)
+            xs,ys = zip(*room["outline_mm"])
+            x,y = spots.get(k,[(min(xs)+max(xs))/2,max(ys)-2])
+            write(layer,x,y,"Kazan dairesi" if tr else "Boiler room","#b34400")
+        for k in m["arrivals"]:
+            x,y = m["nodes"][k]
+            element(layer,"circle",cx=x,cy=y,r=1.6,fill=fine,data_case=stage,data_arrival=k)
+            x,y = spots.get(k,[x,y+6])
+            write(layer,x,y,"Müdahale girişi" if tr else "Arrival point",fine)
+    for k in r["proposed"] if after else r["credited"]:
+        p = result["points"][k]
+        special = [name(s)+": "+", ".join(words(v["faults"][k])) for s,v in result["supplies"].items() if k in v["faults"]]
+        rows = [k+(f" {show(p['walk_m'])} m" if p["walk_m"] is not None else "")+
+                ((" • kat " if tr else " • floor ")+m["points"][k]["floor"] if "floor" in m["points"][k] else "")]
+        rows += [name(s) for s in p["isolates"]]
+        bad = words(p["faults"])+special
+        if p["cuts"]:
+            bad.append(("bunu da keser: " if tr else "also cuts: ")+dark(p["cuts"]))
+        if p["fire_service_cuts"]:
+            rows.append("yalnızca itfaiye" if tr else "fire service only")
+        color = new if after else fine
+        if len(p["nodes"])>1:
+            element(layer,"polyline",points=" ".join(f"{m['nodes'][n][0]},{m['nodes'][n][1]}" for n in p["nodes"]),fill="none",
+                    stroke=wrong if {"walk"}&set(p["faults"]) else color,stroke_width=.8,stroke_dasharray="3 1.5" if after else "none",
+                    data_case=stage,data_point=k)
+        x,y = m.get("marker_mm",{}).get(k,m["nodes"][k])
+        x,y = spots.get(k,[x,y+15 if after else y-8.5-4.5*(len(rows)+len(bad)-1)])
+        for i,t in enumerate(rows+bad):
+            write(layer,x,y+4.5*i,t,color if i<len(rows) else wrong,data_point=k)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    count,live = len(result["supplies"]),result["live"]
+    rows = [(f"{title}: {count} kaynağın {len(live)} tanesi kesilemiyor" if live else f"{title}: {count} kaynağın hepsi kesiliyor") if tr else
+            (f"{title}: {len(live)} of {count} supplies cannot be cut off" if live else f"{title}: all {count} supplies can be cut off")]
+    if live:
+        rows[0] += " • "+", ".join(map(name,live))
+    lacks = [name(s)+": "+", ".join(words(i for i in v["issues"] if i!="live")) for s,v in result["supplies"].items() if set(v["issues"])-{"live"}]
+    x,y = m["review_label"]
+    y += 12 if after else 6
+    write(gaps,x,y,rows[0],wrong if live else fine,text_anchor="start")
+    if not after:
+        y += 6
+        if lacks:
+            y += 6
+            write(gaps,x,y," • ".join(lacks),wrong,text_anchor="start")
+    last = after or not r["proposed"]
+    if last and result["lost_if_all"]:
+        write(gaps,x,m["review_label"][1]+24,("Hepsi kapatılırsa durur: " if tr else "Stops when everything is cut: ")+dark(result["lost_if_all"]),
+              "#b34400",text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -776,7 +874,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -838,6 +936,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="aid":
         names = (["Mevcut ilk yardım noktaları","Önerilen ilk yardım noktaları","İlk yardım erişimi eksikleri"] if tr else
                  ["Existing first aid points","Proposed first aid points","First aid reach shortfalls"])
+    if kind=="cutoff":
+        names = (["Mevcut enerji ve gaz kesme noktaları","Önerilen kesme noktaları","Kesilemeyen kaynaklar"] if tr else
+                 ["Existing power and gas cut-offs","Proposed cut-offs","Supplies that stay live"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -902,6 +1003,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind in ("aed","aid"):
                 color="#c00000"
                 draw_first_aid(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="cutoff":
+                color="#c00000"
+                draw_cutoffs(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

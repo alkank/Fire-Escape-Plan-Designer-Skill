@@ -123,6 +123,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 | <img src="fep-designer/assets/AED.svg" width="32" alt="OED"> OED cihazları | `aed-existing` | `aed-proposed` | `aed-gaps` |
 | <img src="fep-designer/assets/AID.svg" width="32" alt="İlk yardım"> İlk yardım noktaları | `aid-existing` | `aid-proposed` | `aid-gaps` |
 
+## Elektrik, gaz ve acil enerji kesme noktaları
+
+[Kesme noktaları kılavuzu](fep-designer/references/cutoffs.tr.md) elektrik, gaz, jeneratör, kesintisiz güç kaynağı, batarya, güneş paneli ve araç şarjı içindir. Kesilemeyen kaynakları kırmızı yaz, yangın pompasını veya başka bir acil yükü de durduran noktaları bul ve en az sayıda incelenmiş nokta öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/CUT.svg" width="32" alt="Kesme noktası"> Kesme noktaları | `cutoff-existing` | `cutoff-proposed` | `cutoff-gaps` |
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.
