@@ -64,7 +64,15 @@ def geometry(m,d,persons,floors_served,below,both):
         check(tall<=F("21.5" if new else "51.5" if home else "30.5"),"external_height")
         check(field(d,"opening_m")>=(3 if new else F("1.8")),"opening")
     else:
-        sealed = field(d,"wall_min")>=120 and field(d,"door_min")>=90 and field(d,"smoke_tight",bool)
+        # Articles 47/3 and 157 set the door rating. Article 38/3 asks for 90 minutes in every new stair.
+        rated,tight = field(d,"door_min"),field(d,"smoke_tight",bool)
+        low = built<F("30.5") if not new else floors_served<4 and not below
+        fits = rated>=(60 if low else 90) and tight
+        sealed = field(d,"wall_min")>=120 and fits
+        if new and sealed and rated<90:
+            look.append("door_rating")
+        if not new and rated and not fits:
+            bad.append("door_rating")
         if not sealed:
             if new and not d.get("enclosure_basis"):
                 bad.append("enclosure")
@@ -181,7 +189,7 @@ def screen_stairs(m):
         if turkey:
             where = [ids.index(f) for f in serves]
             below = sum(i>ground for i in where)
-            more,look = geometry(m,d,max(demand[f]["own"] for f in serves),len(serves),below,
+            more,look = geometry(m,d,max(demand[f]["own"] for f in serves),len(serves)+1,below,
                                  0<below<len(serves))
             bad += more
             if new and out["type"]=="lobby":

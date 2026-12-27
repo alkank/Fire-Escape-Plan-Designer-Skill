@@ -32,7 +32,7 @@ Complete the dimension check first. Prepare a clean base SVG in millimetres as d
 - Where two stairs are required in a new building, each must carry at least half the load (art. 33/4).
 - A new stair does not correct a defect of an existing one. needed_cm gives the width to aim for at worst_floor.
 - The program proposes the smallest set of candidates with the best result, up to max_new_stairs (default 3).
-- reviews are open questions, not failures. converging means that people from upper floors and basements meet at the same exit. enclosure means the protection needs an engineer's decision. geometry means only capacity, count and minimum width were checked.
+- reviews are open questions, not failures. converging means that people from upper floors and basements meet at the same exit. enclosure means the protection needs an engineer's decision. door_rating marks a 60 minute door where articles 38 and 47 differ. The discharge floor counts as one of the floors served. geometry means only capacity, count and minimum width were checked.
 
 ## Values for Türkiye
 
@@ -47,7 +47,7 @@ From the [fire regulation](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20071293
 | Spiral | Noncombustible, 100 cm, up to 25 people per floor and 9.50 m (art. 43) | Noncombustible, up to 100 people and 30.50 m, dwellings 51.50. Not in health buildings, primary schools or entertainment venues over 50 people (art. 154) |
 | External | Up to 21.50 m, no openings within 3 m (art. 42) | Up to 30.50 m, dwellings 51.50. No openings within 1.8 m (art. 153) |
 | Ramp | At most 10% (art. 44) | Same value used |
-| Enclosure | 120 minute walls, 90 minute smoke-tight doors (art. 38) | Listed for review |
+| Enclosure | 120 minute walls, 90 minute smoke-tight doors (art. 38). Doors of 60 minutes pass below 4 floors without a basement (art. 47/3) and are listed for review | Doors 60 minutes, 90 from 30.50 m structure height (art. 157). Missing enclosure is listed for review |
 | Ventilation | Protected stairs ventilated or pressurised (art. 45) | Above 30.50 m (art. 155) |
 | Pressurisation | Shaft above 30.50 m, dwellings with structure height above 51.50 m, or more than 4 basements (art. 89) | Above 51.50 m or more than 4 basements (art. 155) |
 | Basement | Separated at ground level. Lobby when serving more than 4 floors (art. 46) | Separated at ground level (art. 156) |

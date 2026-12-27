@@ -82,6 +82,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Merdiven kapasitesi ve ölçüleri | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
 
+## Yangın kompartımanları ve yangın kapıları
+
+[Kompartıman kılavuzu](fep-designer/references/compartments.tr.md) kattaki kompartıman alanlarını, çevreleyen duvarları, döşemeleri, yangın kapılarını ve diğer açıklıkları kapsar. Yetersiz duvar veya kapının iki yanındaki mekânlar tek alan sayılır. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan bölme duvarı öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Kompartımanlar ve yangın kapıları | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

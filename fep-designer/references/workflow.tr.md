@@ -41,6 +41,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Merdiven kılavuzu](stairs.tr.md) bütün katların kaçış merdivenlerini kapsar. Alttaki kolların gereğini en kalabalık kat belirler. Sayıyı, kapasiteyi, sürekliliği, basamak ve sahanlıkları, korunumu ve dışarı çıkışı denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek merdiven öner. Önerileri teknik inceleme paftasında tut.
 
+## Yangın kompartımanları ve yangın kapıları
+
+[Kompartıman kılavuzu](compartments.tr.md) kattaki kompartıman alanlarını, çevreleyen duvarları, döşemeleri, yangın kapılarını ve diğer açıklıkları kapsar. Yetersiz duvar veya kapının iki yanındaki mekânlar tek alan sayılır. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan bölme duvarı öner. Önerileri teknik inceleme paftasında tut.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

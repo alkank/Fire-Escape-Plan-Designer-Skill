@@ -202,6 +202,7 @@ STAIR_CHECKS = {
     "external_height":("dış merdiven yüksekliği","external stair height"),"opening":("yakın duvar boşluğu","nearby opening"),
     "basement_separation":("bodrum ayrımı","basement separation"),"basement_lobby":("bodrum güvenlik holü","basement lobby"),
     "discharge_distance":("dışarıya uzaklık","distance to outside"),"discharge_view":("çıkış görünmüyor","exit not visible"),
+    "door_rating":("kapı dayanımı","door rating"),
     "discharge_door":("dış kapı dar","final door too narrow")}
 
 
@@ -262,10 +263,105 @@ def draw_stairs(element,doc,layers,m,r,stage,tr,vb):
         write(layers["stairs-gaps"],x,y+6+top+5*i,text,"#c00000" if bad else "#006b47",text_anchor="start")
 
 
+FIRE_CHECKS = {
+    "continuity":("birleşimler açık","open joints"),"self_closing":("kendiliğinden kapanmıyor","not self-closing"),
+    "smoke":("duman sızdırıyor","not smoke-tight"),"held_open":("açık bırakılmış","held open"),
+    "not_verified":("doğrulanmadı","not verified"),"seal":("geçiş yalıtımı","penetration seal"),"damper":("yangın damperi","fire damper"),
+    "open_boundary":("sınır açık","open boundary"),"slab":("döşeme dayanımı","slab rating"),"floors":("3 kattan çok","over 3 floors"),
+    "area_open":("komşuya açık","open to next space"),"sprinklers":("yağmurlama gerekli","sprinklers required"),
+    "health_split":("yatılan kat en az 2 kompartıman olmalı","sleeping floor needs 2 compartments")}
+
+
+def draw_compartments(element,doc,layers,m,r,stage,tr,vb):
+    """Draw compartment walls, areas and fire doors. Red marks a shortfall, amber advice for an existing building."""
+    result,after = r[stage],stage!="before"
+    if "parts" not in result or after and not r["proposed"]:
+        return
+    wrong,fine,new = "#b34400" if r["advisory"] else "#c00000","#006b47","#1f5fa8"
+    layer = layers["compartment-proposed" if after else "compartment-existing"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Compartment label clipped")
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":"middle",**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def line(where,points,color,**attrs):
+        element(where,"polyline",points=" ".join(f"{x},{y}" for x,y in points),fill="none",stroke=color,data_case=stage,**attrs)
+    def show(n):
+        text = f"{n:g}" if n==int(n) else f"{n:.1f}"
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [FIRE_CHECKS[v][0 if tr else 1] for v in found if v in FIRE_CHECKS]
+    unit = "dk" if tr else "min"
+    if not after:
+        for k,b in m["barriers"].items():
+            wall = result["barriers"].get(k)
+            if wall is None:
+                line(layer,b["line_mm"],"#6b6b6b",stroke_width=.6,data_wall=k)
+                continue
+            line(layer,b["line_mm"],wrong if wall["issues"] else fine,stroke_width=1.4,data_wall=k)
+            notes = [f"{show(wall['rating_min'])} < {wall['needed_min']} {unit}"] if "rating" in wall["issues"] else []
+            notes += words(wall["issues"])
+            if notes:
+                # Keep the label away from door icons on the same wall.
+                spots = [(x+(xx-x)*t/8,y+(yy-y)*t/8) for (x,y),(xx,yy) in zip(b["line_mm"],b["line_mm"][1:]) for t in range(1,8)]
+                x,y = max(spots,key=lambda p:min([abs(p[0]-q[0])/4+abs(p[1]-q[1]) for q in m["nodes"].values()],default=0))
+                write(layer,x,y-2,f"{k} "+", ".join(notes),wrong)
+        for k,d in result["openings"].items():
+            notes = [f"{show(d['rating_min'])} < {d['needed_min']} {unit}"] if "rating" in d["issues"] else []
+            notes += words(d["issues"])
+            color = "#c00000" if d["binding"] else wrong if notes else fine
+            lines = [f"{k} {show(d['rating_min'])} {unit}"] if not notes else [f"{k} "+notes[0]]+notes[1:]
+            x,y = m["nodes"][k]
+            for i,text in enumerate(lines):
+                write(layer,x,y-8.5-4.5*(len(lines)-1-i),text,color,data_opening=k)
+        for c in result["compartments"].values():
+            for part in c["open"]:
+                line(layers["compartment-gaps"],part,wrong,stroke_width=2,stroke_dasharray="2 1",data_open="1")
+    else:
+        for k in r["proposed"]:
+            wall = r["dividers"][k]
+            line(layer,m["dividers"][k]["line_mm"],new,stroke_width=1.4,stroke_dasharray="4 1.5",data_wall=k)
+            x,y = m["nodes"][k]
+            write(layer,x,y+14.5,(f"duvar {wall['needed_min']}, kapı {wall['door_needed_min']} dk" if tr else
+                                  f"wall {wall['needed_min']}, door {wall['door_needed_min']} min"),new)
+    for n,p in result["parts"].items():
+        own = p["compartment"]
+        if after and n==own:
+            continue
+        if result["compartments"][own]["role"]!="space":
+            if result["compartments"][own]["issues"]:
+                x,y = m.get("label_mm",{}).get(n,p["centre_mm"])
+                write(layer,x,y,n+" "+", ".join(words(result["compartments"][own]["issues"])),wrong,data_part=n)
+            continue
+        bad = p["issues"]+([] if after else result["compartments"][own]["issues"])
+        text = f"{n} {show(p['area_m2'])}"
+        if "area" in p["issues"]:
+            text += f" > {show(p['limit_m2'])}"
+        elif "area_open" in p["issues"]:
+            text += f" ({show(p['effective_m2'])})"
+        x,y = m.get("label_mm",{}).get(n,p["centre_mm"])
+        for i,v in enumerate([text+" m²"]+words(bad)):
+            write(layer,x,y+4.5*i,v,wrong if bad else new if after else fine,data_part=n)
+    walls = sum(bool(v["issues"]) for v in result["barriers"].values())
+    doors = sum(bool(v["issues"]) for v in result["openings"].values())
+    areas = sum(bool(v["issues"]) for v in result["parts"].values())
+    other = sum(bool(v["issues"]) for v in result["compartments"].values())
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    text = (f"{title} eksikler: alan {areas} • duvar {walls} • kapı ve geçiş {doors} • sınır ve döşeme {other}" if tr else
+            f"{title} shortfalls: areas {areas} • walls {walls} • doors and penetrations {doors} • boundaries and slabs {other}")
+    for v in words(result["issues"]):
+        text += " • "+v
+    if r["advisory"]:
+        text += " • mevcut bina, idare görüşü" if tr else " • existing building, authority opinion"
+    x,y = m["review_label"]
+    write(layers["compartment-gaps"],x,y+(12 if after else 6),text,
+          wrong if walls+doors+areas+other or result["issues"] else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -283,7 +379,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -327,6 +423,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="stairs":
         names = (["Mevcut kaçış merdivenleri","Önerilen kaçış merdivenleri","Merdiven kapasitesi ve özellik eksikleri"] if tr else
                  ["Existing escape stairs","Proposed escape stairs","Stair capacity and geometry shortfalls"])
+    if kind=="compartment":
+        names = (["Mevcut kompartımanlar ve yangın kapıları","Önerilen yangın duvarları ve kapıları","Kompartıman eksikleri"] if tr else
+                 ["Existing compartments and fire doors","Proposed fire walls and doors","Compartment shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -376,6 +475,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="stairs":
                 color="#c00000"
                 draw_stairs(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="compartment":
+                color="#b34400" if r.get("advisory") else "#c00000"
+                draw_compartments(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

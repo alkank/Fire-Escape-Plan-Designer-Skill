@@ -32,7 +32,7 @@
 - Yeni binada iki merdiven gerekiyorsa her biri yükün en az yarısını karşılamalıdır (m.33/4).
 - Yeni merdiven, mevcut merdivenin kusurunu gidermez. needed_cm, worst_floor katındaki hedef genişliği verir.
 - Program en iyi sonucu veren en az sayıda aday merdiveni önerir. Üst sınır max_new_stairs değeridir, varsayılanı 3'tür.
-- reviews alanı hata değil, mühendisin karar vereceği konudur. converging üst katlardan ve bodrumdan gelenlerin aynı çıkışta buluştuğunu, enclosure korunumun ayrıca değerlendirilmesi gerektiğini belirtir. geometry yalnızca kapasite, sayı ve en az genişliğin denetlendiğini gösterir.
+- reviews alanı hata değil, mühendisin karar vereceği konudur. converging üst katlardan ve bodrumdan gelenlerin aynı çıkışta buluştuğunu, enclosure korunumun ayrıca değerlendirilmesi gerektiğini belirtir. door_rating, madde 38 ile 47'nin farklı süre verdiği 60 dakikalık kapıyı işaretler. Hizmet edilen kat sayısına çıkış katı da katılır. geometry yalnızca kapasite, sayı ve en az genişliğin denetlendiğini gösterir.
 
 ## Türkiye değerleri
 
@@ -47,7 +47,7 @@
 | Dairesel merdiven | Yanmaz, 100 cm, kat başına en çok 25 kişi, en çok 9,50 m (m.43) | Yanmaz, en çok 100 kişi ve 30,50 m, konutta 51,50. Sağlık yapıları, ilköğretim ve 50 kişiyi aşan eğlence yerlerinde olmaz (m.154) |
 | Dış merdiven | En çok 21,50 m, 3 m içinde açıklık yok (m.42) | En çok 30,50 m, konutta 51,50. 1,8 m içinde açıklık yok (m.153) |
 | Rampa | En çok %10 (m.44) | Aynı değer kullanılır |
-| Korunum | 120 dakika duvar, 90 dakika duman sızdırmaz kapı (m.38) | İnceleme konusu olarak listelenir |
+| Korunum | 120 dakika duvar, 90 dakika duman sızdırmaz kapı (m.38). Bodruma inmeyen ve 4 kattan az kata hizmet eden merdivende 60 dakikalık kapı kabul edilir (m.47/3), ama inceleme konusu olarak listelenir | Kapı 60 dakika, yapı yüksekliği 30,50 m ve üzerinde 90 (m.157). Korunum eksikliği inceleme konusu olarak listelenir |
 | Havalandırma | Korunumlu merdiven havalandırılır veya basınçlandırılır (m.45) | 30,50 m'nin üzerinde (m.155) |
 | Basınçlandırma | Kova 30,50 m'yi, konutta yapı yüksekliği 51,50 m'yi aşarsa veya 4'ten çok bodrum varsa (m.89) | 51,50 m'nin üzerinde veya 4'ten çok bodrumda (m.155) |
 | Bodrum | Zeminde ayrılır. 4'ten çok kata hizmette güvenlik holü (m.46) | Zeminde ayrılır (m.156) |

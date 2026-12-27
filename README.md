@@ -87,6 +87,14 @@ Use the [stair guide](fep-designer/references/stairs.md) to check escape stairs 
 |---|---|---|---|
 | <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Stair capacity and geometry | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
 
+## Fire compartments and fire doors
+
+Use the [compartment guide](fep-designer/references/compartments.md) to check compartment areas, enclosing walls, slabs, fire doors and other openings on a floor. Failed walls and doors join the spaces on both sides. Mark shortfalls red and propose dividing walls from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Compartments and fire doors | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

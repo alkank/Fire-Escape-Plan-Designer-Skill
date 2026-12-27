@@ -104,11 +104,13 @@ class TestStairs(unittest.TestCase):
         b=screen_stairs(m)["before"]
         self.assertEqual({f["id"]:f["governing"] for f in b["floors"]},{"3":240,"2":240,"1":240,"-1":60})
         self.assertEqual(b["stairs"]["A"]["reviews"],["converging"])
+        # The discharge floor is one of the floors served, so this stair serves five.
         m["stairs"]["A"].update(basement_separated=False,basement_lobby=False)
-        self.assertEqual(issues(m),["basement_separation"])
-        m["stairs"]["A"]["serves"]=["3","2","1","-1","-2"]
-        m["floors"].append({"id":"-2","persons":10})
         self.assertEqual(issues(m),["basement_separation","basement_lobby"])
+        del m["floors"][0]
+        for k in "ABC":
+            m["stairs"][k]["serves"]=[f for f in m["stairs"][k]["serves"] if f!="3"]
+        self.assertEqual(issues(m),["basement_separation"])
 
     def test_geometry(self):
         for change,issue in ((dict(riser_mm=176),"riser"),(dict(tread_mm=249),"tread"),
@@ -127,6 +129,23 @@ class TestStairs(unittest.TestCase):
         self.assertEqual((r["issues"],r["reviews"]),([],["enclosure"]))
         m["stairs"]["A"].update(riser_mm=181,tread_mm=199)
         self.assertEqual(issues(m),["riser","tread"])
+
+    def test_door_rating(self):
+        m=good()
+        m["stairs"]["A"]["door_min"]=60
+        self.assertEqual(issues(m),["enclosure"])
+        # Article 47/3 accepts 60 minutes below four floors, article 38/3 says 90.
+        del m["floors"][0]
+        for k in "ABC":
+            m["stairs"][k]["serves"]=["2","1"]
+        a=screen_stairs(m)["before"]["stairs"]["A"]
+        self.assertEqual((a["issues"],a["reviews"]),([],["door_rating"]))
+        m["stairs"]["A"]["door_min"]=59
+        self.assertEqual(issues(m),["enclosure"])
+        m=dict(good(),building="existing")
+        m["stairs"]["A"]["door_min"]=60
+        self.assertEqual(issues(m),[])
+        self.assertEqual(issues(dict(m,structure_height_m=30.5)),["door_rating"])
 
     def test_winder(self):
         m=good()
