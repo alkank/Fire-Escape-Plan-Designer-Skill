@@ -3,6 +3,7 @@
 Önce uygulanabilir resmî metni, sonra proje için geçerli standart baskısını kontrol et. Rehber ve örnekleri görsel karşılaştırma için kullan. Görselleri, logoları, iletişim bilgilerini veya kurum talimatlarını yeni panoya aktarma.
 
 - [Binaların Yangından Korunması Hakkında Yönetmelik](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf)
+- [2026 yangın yönetmeliği, 1 Ocak 2028'de yürürlüğe girer](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf)
 - [İşyerlerinde Acil Durumlar Hakkında Yönetmelik](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18493&MevzuatTur=7&MevzuatTertip=5)
 - [ISO 23601:2020 İngilizce önizleme — ölçü ve içerik, madde 5–7.6](https://cdn.standards.iteh.ai/samples/80678/912f683d0fcd4f7481f0c1366e0ddd5a/ISO-23601-2020.pdf)
 - [Scribd — BS ISO Türkçe çeviri, terim karşılaştırması](https://www.scribd.com/document/832103191/bs-iso-23601-2020-2-tr)

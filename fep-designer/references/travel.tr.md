@@ -41,6 +41,15 @@
 - Kuş uçuşu yöntemi (m.32/5), zemin kat dükkân istisnası (m.32/8), küçük konutlar (m.48/1) ve mevcut binalardaki iki merdiven kuralı (m.147/5) otomatik uygulanmaz. Bunlara dayanılıyorsa mühendis incelemesi için kaydet.
 - limits bu değerleri yalnızca sıkılaştırabilir. Başka ülkelerde doğrulanmış one_way_m, two_way_m ve dead_end_m değerlerini gir. Kapıdan ölçümde inner_m de gerekir. Dayanağı rule alanına yaz.
 
+### 2026 yönetmeliği
+
+[Yeni metne](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) tabi projede regulation için 2026 yaz. Seçim için [ekipman kılavuzuna](ekipman.md) bak. Ek-6 tablodaki bütün uzaklıkları korur. Farklar şunlardır:
+
+- Ayakta tedavi merkezleri retail satırını kullanır.
+- Kuş uçuşu yöntemi kaldırıldı. Yürüme yolunu duvarlardan 40 cm önden ölç (m.32).
+- Kolay alevlenici malzeme üretmeyen ve depolamayan endüstriyel yapılarda distance_factor en çok 1,5 olabilir (Ek-6, not 2).
+- Otomatik uygulanmayanlar: zemin kat ile bitişik katındaki 50 kişiden az ve dış kapıya 25 m'den yakın dükkân, büro ve ayakta tedavi merkezinde tek çıkış (m.32/4). Bodrum dahil 4 katı geçmeyen konutlarda ve tek bağımsız bölümlü binalarda uzaklık sınırı aranmaz (m.48/1).
+
 ## Çizim katmanları
 
 | Katman | İçerik |

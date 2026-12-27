@@ -3,7 +3,7 @@ from fractions import Fraction as F
 from itertools import combinations
 from math import ceil
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 from width import UNITS, positive, width_rules
 
 TYPES = ("straight","winder","spiral","ramp")
@@ -26,27 +26,33 @@ def geometry(m,d,persons,floors_served,below,both):
     """Check one stair against the Turkish regulation. Return issues and points for the engineer."""
     new,kind,home = m["building"]=="new",d["type"],m["occupancy"]=="apartment"
     tall,built = (positive(m[k],"Check heights") for k in ("building_height_m","structure_height_m"))
-    height = field(d,"height_m")
+    height,late = field(d,"height_m"),is_2026(m)
     widest = max(F(num(v)) for v in (d["width_cm"].values() if isinstance(d["width_cm"],dict) else [d["width_cm"]]))
     bad,look = [],[]
     def check(ok,name):
         if not ok and name not in bad:
             bad.append(name)
     if kind=="ramp":
-        check(field(d,"slope_percent")<=10,"slope")
-        check(field(d,"landing_cm")>=min(widest,F(100)),"landing")
+        check(field(d,"slope_percent")<=(8 if late else 10),"slope")
+        if late:
+            check(field(d,"landing_cm")>=150 and field(d,"landing_width_cm")>=widest,"landing")
+        else:
+            check(field(d,"landing_cm")>=min(widest,F(100)),"landing")
     else:
         if kind=="spiral":
-            fits = field(d,"noncombustible",bool)
+            fits = late or field(d,"noncombustible",bool)
             if new:
                 fits = fits and persons<=25 and height<=F("9.5")
+                if late:
+                    young = m["occupancy"]=="education" and field(m,"young_pupils",bool)
+                    fits = fits and m["occupancy"]!="health" and not young
             else:
                 fits = (fits and persons<=100 and height<=F("51.5" if home else "30.5") and m["occupancy"]!="health"
                         and m.get("young_pupils") is not True and not (m.get("entertainment") is True and persons>50))
             check(fits,"type")
         if kind=="winder":
             if new:
-                check(tall<=F("15.5") and persons<=100,"type")
+                check((height if late else tall)<=F("15.5") and persons<=100,"type")
             else:
                 check(m["occupancy"]!="health" and m.get("young_pupils") is not True,"type")
         check(field(d,"riser_mm")<=(175 if new or kind=="spiral" else 180),"riser")
@@ -61,12 +67,14 @@ def geometry(m,d,persons,floors_served,below,both):
                 check(field(d,"landing_rise_cm")<=300,"landing_rise")
     require(d.get("place") in ("internal","external"),"Check stair place")
     if d["place"]=="external":
-        check(tall<=F("21.5" if new else "51.5" if home else "30.5"),"external_height")
+        check((height if late else tall)<=F("21.5" if new else "51.5" if home else "30.5"),"external_height")
         check(field(d,"opening_m")>=(3 if new else F("1.8")),"opening")
     else:
-        # Articles 47/3 and 157 set the door rating. Article 38/3 asks for 90 minutes in every new stair.
+        # Articles 47/3 and 157 set the door rating. Article 38 asks for 90 minutes in every new stair.
         rated,tight = field(d,"door_min"),field(d,"smoke_tight",bool)
         low = built<F("30.5") if not new else floors_served<4 and not below
+        if late:
+            low = tall<=F("15.5") and not (below and floors_served>4)
         fits = rated>=(60 if low else 90) and tight
         sealed = field(d,"wall_min")>=120 and fits
         if new and sealed and rated<90:
@@ -81,12 +89,16 @@ def geometry(m,d,persons,floors_served,below,both):
         require(d.get("ventilation") in AIR,"Check stair ventilation")
         if new:
             pressure = built>F("51.5") if home else height>F("30.5")
+            if late:
+                pressure = height>F("30.5" if home else "21.5")
         else:
             pressure = height>F("51.5")
         if (pressure or below>4) and d["ventilation"]!="pressurised":
             bad.append("pressurisation")
         elif d["ventilation"]=="none" and (sealed if new else height>F("30.5")):
             bad.append("ventilation")
+        if late and not field(d,"lobby",bool) and (built>=F("51.5") if home else height>F("30.5")):
+            bad.append("lobby")
     if both:
         check(field(d,"basement_separated",bool),"basement_separation")
         lobby = field(d,"basement_lobby",bool)
@@ -124,7 +136,7 @@ def screen_stairs(m):
                 "Check occupancy, building status and sprinklers")
         rules["high_rise"] = (positive(m["building_height_m"],"Check heights")>F("21.5") or
                               positive(m["structure_height_m"],"Check heights")>F("30.5"))
-    new = turkey and m["building"]=="new"
+    new,late = turkey and m["building"]=="new",is_2026(m)
     old = turkey and not new
 
     # Floors run from the top down. Everyone moves towards the discharge floor.
@@ -140,6 +152,13 @@ def screen_stairs(m):
             own = positive(floor.get("persons",0),"Check floor load")
             basis = floor.get("single_exit_basis")
             require(basis is None or isinstance(basis,str) and basis.strip(),"Explain the single stair")
+            if late and basis:
+                # Articles 48/4, 50/1 and 52. Other uses need their own provision.
+                use,built = m["occupancy"],F(num(m["structure_height_m"]))
+                top = F("12.5") if use in ("hotel","dormitory") else F("21.5")
+                require(use in ("high_hazard","health","education","assembly") or built<top and
+                        (use in ("apartment","hotel","dormitory") or own<50),
+                        "Single stair not allowed at this height or load: "+ids[i])
             load = max(load,own)
             rate,_,needed,_ = width_rules(dict(rules,single_exit_basis=basis),own)
             count = max(count,needed)
@@ -184,7 +203,7 @@ def screen_stairs(m):
         if any(flights[f]<least[f] for f in least):
             bad.append("min_width")
         out = d["discharge"]
-        require(isinstance(out,dict) and out.get("type") in ("direct","lobby"),"Check stair discharge: "+k)
+        require(isinstance(out,dict) and out.get("type") in ("direct","lobby")+("protected",)*late,"Check stair discharge: "+k)
         door = positive(out["door_width_cm"],"Check discharge door")/rate["final_door"]
         if turkey:
             where = [ids.index(f) for f in serves]
@@ -200,7 +219,8 @@ def screen_stairs(m):
         else:
             look = ["geometry"]
         return dict(flights=flights,caps=caps,least=least,per=per,bad=bad,look=look,door=door,
-                    direct=out["type"]=="direct")
+                    direct=out["type"]=="direct",open=out["type"]=="lobby",
+                    lobby=d.get("place")=="external" or d.get("lobby") is True)
 
     checked = {k:inspect(k) for k in used+away+sites}
     require(m["floor"]==m["discharge_floor"] or all(m["floor"] in m["stairs"][k]["serves"] for k in used+sites),
@@ -241,12 +261,17 @@ def screen_stairs(m):
         if new and arrive:
             direct = [k for k in arrive if checked[k]["direct"]]
             if 2*len(direct)<len(arrive) or 2*sum(arrive[k] for k in direct)<sum(arrive.values()):
-                building.append("direct_half")
+                # Protected corridors on every other stair replace direct exits (41/3 of 2026).
+                if not late or any(checked[k]["open"] for k in arrive):
+                    building.append("direct_half")
+        if late and m["occupancy"]=="apartment" and F("30.5")<=F(num(m["structure_height_m"]))<F("51.5") and \
+                not any(checked[k]["lobby"] for k in active):
+            building.append("one_lobby")
         rows = {}
         for k in active:
             c = checked[k]
             found = c["bad"]+extra[k]
-            if c["door"]<share_of[k]:
+            if c["door"]<share_of[k] or late and num(m["stairs"][k]["discharge"]["door_width_cm"])<90:
                 found.append("discharge_door")
             target = needed[k] or c["least"] or c["flights"]
             worst = max(target,key=lambda f:(target[f]-c["flights"][f],-ids.index(f)))

@@ -73,6 +73,40 @@ Occupant load, Annex 5/A
 - A room that needs two exits also needs scale_denominator and diagonal_m. Straight-line separation is taken from the exit positions.
 - For other countries enter rules with required_count, half_load, cm_per_person and minimum_cm for all four part types. Give each space m2_per_person or persons and cite the provision in rule.
 
+### 2026 regulation
+
+Set regulation to 2026 for new projects under the [new text](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf). See the [equipment guide](equipment.md) for the choice.
+
+| Rule | 2026 |
+|---|---|
+| Doors | 90 × 210 cm. Single leaf up to 120. In a double door the wider leaf must be 90 to 120 cm (art. 33, 47). Enter it as leaf_cm |
+| Corridors | 120 cm wide and 220 cm high. 150 to classrooms, 200 to patients (art. 33) |
+| Stairs | 100 cm, high-rise 120. No steps by number of people (art. 33) |
+| Panic hardware | Every final exit, and every door of a stair, protected corridor or lobby, for any number of people (art. 47/5) |
+| Door swing | Outward over 50 people (art. 47/2) |
+| Exits, half load, separation | Same values as in 2007 (art. 33, 39) |
+| People per 50 cm | Same as in 2007, except 15 on stairs in `health` (Annex 6) |
+
+- Doors other than final_door need protected. True means a stair, lobby or protected corridor door. stair_discharge is not used.
+- Corridors need height_cm. serves_rooms means classrooms in education and patient rooms in health. hospital is not used.
+- Revolving and sliding doors do not count as exits (art. 47/1). Stairs over 200 cm need handrails that divide them into parts of 100 to 160 cm (art. 33/5). Stairs inside a dwelling need 90 cm.
+- For outpatient centres use occupancy retail.
+
+Occupant load uses net area for every space (Annex 5). Enter area_basis net. The table above changes as follows:
+
+| use | Space | m² per person |
+|---|---|---|
+| `terminal` | Terminal waiting halls | 1.5 |
+| `recreation` | Rest, play and activity rooms | 1.5 |
+| `tribune` | Tribune seating, orchestra pit | 1.5 |
+| `fitness` | Fitness, indoor pools, spa. Replaces fitness_reading | 5 |
+| `reading` | Libraries, reading rooms | 10 |
+| `archive_ticket` | Archives, ticket areas | 10 |
+| `hotel_bedroom` | Hotel bedrooms | 15 |
+| `dwelling` | Homes | 15 |
+| `pharmacy_theatre` | Pharmacies, operating theatres. Replaces lab_pharmacy | 7.5 |
+| `laboratory` | Laboratories | 20 |
+
 ## Drawing layers
 
 | Layer | Content |

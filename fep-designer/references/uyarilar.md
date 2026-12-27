@@ -1,6 +1,6 @@
 # Yangın alarm sirenleri ve flaşörleri
 
-Ölçülü plan, milimetre birimli temiz SVG ve çıktı hazırlığı için [ekipman akışını](ekipman.md) izle. Türkiye için [Madde 81](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=200712937&mevzuatTertip=5), ilgili standartlar, erişilebilirlik, kullanım ve yatak alanları, uyarı bölgeleri ve istisnaları incele. Onaylı ölçütleri rule alanına yaz. FS ve VAD proje simgeleridir.
+Ölçülü plan, milimetre birimli temiz SVG ve çıktı hazırlığı için [ekipman akışını](ekipman.md) izle. Türkiye için [Madde 81](https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=200712937&mevzuatTertip=5), ilgili standartlar, erişilebilirlik, kullanım ve yatak alanları, uyarı bölgeleri ve istisnaları incele. Onaylı ölçütleri rule alanına yaz. FS ve VAD proje simgeleridir. 2026 yönetmeliğine tabi projede [ekipman tablosuna](ekipman.md#türkiye-yangın-yönetmeliği) bak.
 
 1. siren ve strobe taramalarını ayrı çalıştır. DWG'yi önce ölçülü DXF veya PDF'ye dönüştür. Farklı görsel simgeler için --template ile kırpılmış lejant örneği ver. Eşleşmeleri lejant, cihaz listesi ve sahayla doğrula. Lejantı, tekrarlı yazıları ve ilgisiz ikaz lambalarını ele. Birleşik cihazı her iki modele aynı kimlik ve koordinatla ekle. Çakışan simgeleri marker_mm ile kaydır. Metrajda birleşik cihazı bir kez say.
 2. Kurulu cihazları confirmed, çalışır durumda olduğu doğrulananları credited listesine al. Veri eksikse mode için inventory, eligible için [] kullan. points, checks ve sites_screened alanlarını çıkar. Bu durumda kapsama hesaplanmaz.

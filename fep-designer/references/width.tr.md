@@ -73,6 +73,40 @@ Kullanıcı yükü, Ek-5/A
 - İki çıkış gereken mekânda scale_denominator ve diagonal_m de gerekir. Çıkışlar arası uzaklık çizimdeki konumlardan düz çizgi olarak hesaplanır.
 - Başka ülkelerde rules içine required_count, half_load ve dört parça türü için cm_per_person ile minimum_cm değerlerini gir. Her mekâna m2_per_person veya persons yaz. Dayanağı rule alanında belirt.
 
+### 2026 yönetmeliği
+
+[Yeni metne](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) tabi yeni projede regulation için 2026 yaz. Seçim için [ekipman kılavuzuna](ekipman.md) bak.
+
+| Kural | 2026 |
+|---|---|
+| Kapı | 90 × 210 cm. Tek kanat en çok 120. Çift kanatlıda geniş kanat 90–120 cm olmalıdır (m.33, 47). leaf_cm alanına yaz |
+| Koridor | Genişlik 120, yükseklik 220 cm. Dersliklere 150, hastalara hizmet edende 200 (m.33) |
+| Merdiven | 100 cm, yüksek binada 120. Kişi sayısına göre basamak yok (m.33) |
+| Panik kolu | Son çıkışta ve merdiven, korunumlu koridor veya güvenlik holü kapılarının hepsinde, kişi sayısına bakılmaz (m.47/5) |
+| Açılış yönü | 50 kişi üzerinde kaçış yönüne (m.47/2) |
+| Çıkış sayısı, yarı yük, çıkış aralığı | 2007 ile aynı değerler (m.33, 39) |
+| 50 cm'den geçen kişi | 2007 ile aynı, yalnızca `health` merdiveninde 15 (Ek-6) |
+
+- final_door dışındaki kapılarda protected gerekir. true, kapının merdivene, güvenlik holüne veya korunumlu koridora ait olduğunu belirtir. stair_discharge kullanılmaz.
+- Koridorlarda height_cm gerekir. serves_rooms eğitimde derslikleri, sağlıkta hasta odalarını anlatır. hospital kullanılmaz.
+- Döner ve kayar kapılar çıkış sayılmaz (m.47/1). 200 cm'den geniş merdiven korkulukla 100–160 cm'lik parçalara ayrılır (m.33/5). Konutun içindeki merdiven 90 cm olmalıdır.
+- Ayakta tedavi merkezinde occupancy için retail yaz.
+
+Kullanıcı yükünde her mekân için net alan kullanılır (Ek-5). area_basis alanına net yaz. Yukarıdaki tablo şöyle değişir:
+
+| use | Mekân | m²/kişi |
+|---|---|---|
+| `terminal` | Terminal bekleme salonu | 1,5 |
+| `recreation` | Dinlenme, oyun ve etkinlik odası | 1,5 |
+| `tribune` | Tribün oturma alanı, orkestra çukuru | 1,5 |
+| `fitness` | Fitnes, kapalı havuz, spa. fitness_reading yerine geçer | 5 |
+| `reading` | Kütüphane, okuma salonu | 10 |
+| `archive_ticket` | Arşiv, bilet gişesi | 10 |
+| `hotel_bedroom` | Otel yatak odası | 15 |
+| `dwelling` | Konut | 15 |
+| `pharmacy_theatre` | Eczane, ameliyathane. lab_pharmacy yerine geçer | 7,5 |
+| `laboratory` | Laboratuvar | 20 |
+
 ## Çizim katmanları
 
 | Katman | İçerik |

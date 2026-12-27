@@ -2,7 +2,7 @@
 from itertools import combinations
 from math import ceil, hypot
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 
 TOL = .5  # mm on the sheet
 # Annex 3/C, minutes: basement deeper than 10 m, other basement, then building height
@@ -21,6 +21,9 @@ AREAS = {"hotel":(4000,2),"dormitory":(4000,2),"health":(1500,2),"education":(60
 HAZARD = {"industrial":{"ordinary_1_2":15000,"ordinary_3_up":6000},"storage":{"ordinary_1_2":5000,"ordinary_3_up":1000}}
 SPECIAL = {"boiler":120,"kitchen":120,"transformer":120,"generator":120,"fuel":120,"stair":120,"lobby":120,
            "shaft":120,"fire_lift":120,"lift":60,"electrical":0}
+# Added by the 2026 regulation.
+LATE_RATINGS = {**RATINGS,"outpatient":CARE}
+LATE_AREAS = {**AREAS,"outpatient":(2000,2)}
 SHAFTS = ("stair","lobby","shaft","fire_lift","lift")
 INTERNAL = ("smoke_stop","bedroom_corridor")
 KINDS = ("door","glazing","hatch","lift_door","penetration","duct")
@@ -133,7 +136,8 @@ def screen_compartments(m):
     scale = float(num(m["scale_denominator"]))/1000
     require(scale>0,"Check scale")
     advisory = turkey and m.get("building")=="existing"
-    building,rules = [],m.get("rules")
+    building,rules,late = [],m.get("rules"),is_2026(m)
+    ratings,areas = (LATE_RATINGS,LATE_AREAS) if late else (RATINGS,AREAS)
     if turkey:
         require(m.get("building") in ("new","existing") and type(m.get("sprinklered")) is bool and
                 m.get("storey") in ("basement","upper"),"Check building status, sprinklers and storey")
@@ -155,7 +159,7 @@ def screen_compartments(m):
     def table(use,col):
         if not turkey:
             return rules["wall_min"]
-        value = RATINGS[use][m["sprinklered"]][col]
+        value = ratings[use][m["sprinklered"]][col]
         if value is None:
             if "sprinklers" not in building:
                 building.append("sprinklers")
@@ -169,7 +173,7 @@ def screen_compartments(m):
         require(re.fullmatch("[A-Za-z0-9_-]+",k) and k not in ("outside","neighbour"),"Invalid compartment ID")
         role = c.get("role","space")
         require(role=="space" or role in SPECIAL,"Unknown compartment role: "+k)
-        require(not turkey or c.get("use") in RATINGS,"Unknown compartment use: "+k)
+        require(not turkey or c.get("use") in ratings,"Unknown compartment use: "+k)
         poly = [xy(p) for p in c["outline_mm"]]
         sides = edges(poly)
         require(len(poly)>2 and size(poly)>1 and all(hypot(a[0]-b[0],a[1]-b[1])>TOL for a,b in sides) and
@@ -185,7 +189,7 @@ def screen_compartments(m):
                 free = control or c["hazard"]=="ordinary_1_2" and m["single_storey"]
                 limit[k] = None if free else HAZARD[c["use"]][c["hazard"]]
             else:
-                area,factor = AREAS[c["use"]]
+                area,factor = areas[c["use"]]
                 limit[k] = area if area is None or not control else area*factor if factor else None
         elif role=="space":
             limit[k] = rules["max_area_m2"]
@@ -206,6 +210,22 @@ def screen_compartments(m):
     def role_of(k):
         return comps[k].get("role","space") if k in comps else k
 
+    def special(k):
+        """Rating a special room asks for. Shafts and lifts follow Annex 3/B and article 62 of 2026."""
+        role = role_of(k)
+        if late and role=="shaft":
+            return 30 if built<=12.5 else 60 if built<21.5 else 120
+        if late and role=="lift" and open_lift(k):
+            return 120
+        return SPECIAL.get(role,0)
+
+    def open_lift(k):
+        require(type(comps[k].get("serves_basement")) is bool,"State whether the lift serves a basement: "+k)
+        if not comps[k]["serves_basement"]:
+            return False
+        require(type(comps[k].get("basement_lobby")) is bool,"State whether basements have a lift lobby: "+k)
+        return not comps[k]["basement_lobby"]
+
     def wall_need(b):
         sides,job = b["between"],b.get("function")
         if job in INTERNAL and turkey:
@@ -217,7 +237,10 @@ def screen_compartments(m):
                     need = min(need,90)
                 roles = [role_of(k) for k in sides]
                 if not set(roles)<={"stair","lobby","fire_lift"}:
-                    need = max([need]+[SPECIAL.get(r,0) for r in roles])
+                    # Service shafts have their own row in Annex 3/B of 2026.
+                    need = max([0 if late and "shaft" in roles else need]+[special(k) for k in sides])
+                elif late:
+                    need = 60
                 if "neighbour" in roles:
                     need = max(need,90)
         return max(need,num(b.get("needed_min",0)))
@@ -240,17 +263,26 @@ def screen_compartments(m):
                 bad.append("damper" if kind=="duct" else "seal")
             return ceil(need),bad,look,stair
         need = ceil(need_wall/2) if turkey else rules["door_min"]
+        if late:
+            # Annex 3 note. Openings between buildings keep the wall rating (25/2).
+            need = need_wall-30 if kind in ("door","hatch") and need_wall>=90 and "neighbour" not in roles else need_wall
+            if b.get("function")=="bedroom_corridor" and kind=="door":
+                need = 30
         if turkey:
             if b.get("function")=="smoke_stop":
                 need = 60
             if "boiler" in roles and kind=="door":
                 need = max(need,90)
-            if kind=="hatch" and "shaft" in roles and (tall>21.5 or built>30.5):
+            if not late and kind=="hatch" and "shaft" in roles and (tall>21.5 or built>30.5):
                 need = 90
-            if kind=="door" and "shaft" in roles and (tall>21.5 or built>30.5):
+            if not late and kind=="door" and "shaft" in roles and (tall>21.5 or built>30.5):
                 need = 90
             if kind=="lift_door":
                 need = 60 if built>51.5 else 30
+                if late:
+                    need = 60 if built>=21.5 else 30 if built>12.5 else 0
+                    if any(role_of(k)=="lift" and open_lift(k) for k in b["between"]):
+                        need = 90
             if kind=="door" and {"stair","lobby"}&set(roles):
                 stair,need = True,60
                 for k in b["between"]:
@@ -258,6 +290,8 @@ def screen_compartments(m):
                         require(type(comps[k].get("floors_served")) is int and comps[k]["floors_served"]>0 and
                                 type(comps[k].get("serves_basement")) is bool,"State the floors served by "+k)
                         long = comps[k]["floors_served"]>=4 or comps[k]["serves_basement"]
+                        if late:
+                            long = tall>15.5 or comps[k]["serves_basement"] and comps[k]["floors_served"]>4
                         if built>=30.5 if advisory else long:
                             need = 90
                 if not advisory and need==60 and 60<=rating<90:

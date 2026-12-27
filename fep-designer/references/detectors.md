@@ -2,7 +2,7 @@
 
 Use these layers for engineering review. Include devices on an occupant plan only when its approved scope calls for them. SD (smoke) and HD (heat) are project markers. Match the approved legend and identify them in the key.
 
-For Türkiye check [Article 75 and Annex 7](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf#page=39) for applicability and the applicable TS EN 54-14 edition for placement. Record the building use, height, area, detection strategy, exceptions, approved design and manufacturer limits. ISO 23601 governs plan presentation and supplies no detector spacing here. Never substitute heat automatically when smoke detection is unsuitable.
+For Türkiye check [Article 75 and Annex 7](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf#page=39) for applicability and the applicable TS EN 54-14 edition for placement. Record the building use, height, area, detection strategy, exceptions, approved design and manufacturer limits. ISO 23601 governs plan presentation and supplies no detector spacing here. Never substitute heat automatically when smoke detection is unsuitable. For projects under the 2026 regulation see [the equipment table](equipment.md#fire-regulation-in-türkiye).
 
 ## Survey and prepare
 

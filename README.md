@@ -105,7 +105,7 @@ Use the [smoke control guide](fep-designer/references/smoke-control.md) to check
 
 ## Fire regulation in Türkiye
 
-A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. Only the smoke control analysis covers both. All other Turkish values here follow the 2007 regulation. For a project under the new one, check them against its text.
+A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).
 
 ## Voice alarm controllers
 

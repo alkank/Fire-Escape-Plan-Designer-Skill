@@ -1,6 +1,6 @@
 """Screen documented fire pump sets at one verified common operating head."""
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 
 
 def screen_pumps(m):
@@ -55,7 +55,7 @@ def screen_pumps(m):
             if tr:
                 h,h0,h150=map(num,(p["rated_head_m"],p["shutoff_m"],p["head_150_m"]))
                 require(min(h,h0,h150)>0,"Verify pump curve")
-                if h0*100>140*h or h150*100<65*h or flow*100>130*rated:
+                if h0*100>140*h or h150*100<65*h or flow*100>(150 if is_2026(m) else 130)*rated:
                     failures.append("curve")
         if failures:
             issues[k]=failures

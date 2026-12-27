@@ -22,13 +22,19 @@ from hydrants import screen_hydrants
 from sprinklers import screen_sprinklers
 from alarms import screen_alarms
 from detectors import screen_detectors
-from call_points import analyse, num, render, require
+from call_points import analyse, is_2026, num, render, require
 
 
 def quantity(m):
     if m["country"] != "TR":
         n = m["required_count"]
         require(type(n) is int and n >= 0, "Check the applicable minimum")
+        return n
+    if is_2026(m):
+        # Article 101 leaves the count and spacing to TS ISO/TS 11602-1.
+        n = m.get("required_count")
+        require(type(n) is int and n > 0 and isinstance(m.get("count_basis"),str) and m["count_basis"].strip(),
+                "Give the count from TS ISO/TS 11602-1 and its basis")
         return n
     require(num(m["limit_m"]) <= 25, "Check extinguisher access limit")
     area = num(m["construction_area_m2"])
@@ -133,7 +139,7 @@ def evaluate(m, measure):
                 excluded=sorted(set(existing)-set(credited)),proposed=proposed,
                 site_checks=checks if ext else m.get("site_checks",{}),
                 basis={k:m[k] for k in ("country","hazard","construction_area_m2","agent_basis",
-                       "compartment","hose_type","hose_length_m","spacing_m","runs","reels",
+                       "required_count","count_basis","compartment","hose_type","hose_length_m","spacing_m","runs","reels",
                        "sprinkler_protected","fire_service_outlets_on_floors","extended_spacing_verified")
                        if k in m},before=before,after_if_installed=after)
 
@@ -147,6 +153,7 @@ def run(models,base):
         require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
+        require(is_2026(m)==is_2026(models[0]),"Use one fire regulation per sheet")
         if kind=="travel":
             report = screen_travel(m)
         elif kind=="width":
@@ -184,6 +191,8 @@ def run(models,base):
             report = screen(m)
         else:
             report = analyse(m,None if kind=="mcp" else evaluate)
+        if m["country"]=="TR":
+            report["regulation"] = m.get("regulation","2007")
         review = render(review,m,report,True,kind,not reports)
         # Unavailable devices stay in the review inventory only.
         usable = dict(report,confirmed=report.get("credited",report["confirmed"]))

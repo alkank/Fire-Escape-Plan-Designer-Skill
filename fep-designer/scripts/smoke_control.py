@@ -2,7 +2,7 @@
 from itertools import combinations
 from math import hypot
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 from compartments import cross, edges, gap, inside, size, xy
 
 SPACES = ("parking","boiler","basement_storage","shelter","corridor","hotel_corridor","atrium","kitchen","generator","other")
@@ -68,8 +68,7 @@ def screen_smoke_control(m):
     if turkey:
         require(m.get("regulation") in ("2007","2026"),"Choose the 2007 or 2026 regulation")
         require(m.get("building") in ("new","existing"),"Check building status")
-        old,late = m["building"]=="existing",m["regulation"]=="2026"
-        require(not (old and late),"Existing buildings keep the 2007 rules")
+        old,late = m["building"]=="existing",is_2026(m)
         home,built = flag(m,"dwelling"),value(m,"structure_height_m",strict=True)
 
     spaces,shafts = m["spaces"],m["shafts"]

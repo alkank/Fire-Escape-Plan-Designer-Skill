@@ -3,9 +3,9 @@ from heapq import heappop, heappush
 from itertools import combinations
 from math import hypot
 import re
-from call_points import INF, num, require
+from call_points import INF, is_2026, num, require
 
-# One-way and two-way metres without/with sprinklers. Ek-5/B and Ek-14 share these values.
+# One-way and two-way metres without/with sprinklers. Ek-5/B, Ek-14 and Ek-6 of 2026 share these values.
 DISTANCES = {"high_hazard":(10,20,20,35),"industrial":(15,25,30,60),"dormitory":(15,30,45,75),
              "retail":(15,25,45,60),"office":(15,30,45,75),"parking_storage":(15,25,45,60),
              "education":(15,30,45,75),"assembly":(15,25,45,60),"health":(15,25,30,45),
@@ -20,6 +20,7 @@ def travel_limits(m):
         require(set(keys[:3])<=set(given), "Enter verified one-way, two-way and dead-end limits")
         require("distance_factor" not in m, "Enter final limits")
         return {k:given.get(k) for k in keys}
+    is_2026(m)  # Annex 6 of 2026 keeps the distances of 2007.
     use,building,wet = m["occupancy"],m["building"],m["sprinklered"]
     require(use in DISTANCES and building in ("new","existing") and type(wet) is bool,
             "Check occupancy, building status and sprinkler protection")

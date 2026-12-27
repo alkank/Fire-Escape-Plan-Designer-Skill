@@ -41,6 +41,15 @@ From [Annex 5/B](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=200712937&MevzuatT
 - The straight-line method (art. 32/5), the ground-floor shop exception (art. 32/8), small housing (art. 48/1) and the two-stair rule for existing buildings (art. 147/5) are not automated. Record any reliance on them for the engineer.
 - limits may only tighten these values. For other countries enter verified one_way_m, two_way_m and dead_end_m, plus inner_m when starting at doors, and cite the provision in rule.
 
+### 2026 regulation
+
+Set regulation to 2026 for projects under the [new text](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf). See the [equipment guide](equipment.md) for the choice. Annex 6 keeps every distance in the table. These points differ:
+
+- Outpatient centres use the retail row.
+- The straight-line method is gone. Measure the walking route from a point 40 cm in front of the walls (art. 32).
+- distance_factor up to 1.5 is allowed for industrial buildings without easily flammable production or storage (Annex 6, note 2).
+- Not automated: a single exit for small shops, offices and outpatient centres on the ground floor and the floor next to it, with fewer than 50 people and less than 25 m to an outside door (art. 32/4). Dwellings up to 4 floors including basements, and single homes, have no distance limit (art. 48/1).
+
 ## Drawing layers
 
 | Layer | Content |

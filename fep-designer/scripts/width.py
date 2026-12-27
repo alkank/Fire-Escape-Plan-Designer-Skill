@@ -3,13 +3,17 @@ from fractions import Fraction as F
 from itertools import combinations
 from math import ceil, hypot
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 
 # Annex 5/A, m2 per person. The first group uses net area, the rest gross area.
 NET = {"conference":1.5,"dance_seated":1,"dance_standing":.5,"exhibition":1.5,"terminal":3}
 GROSS = {"classroom":1.5,"reception":3,"sports_hall":3,"shop":5,"gallery_workshop":5,"fitness_reading":5,
          "office":10,"student_bedroom":10,"production":10,"ward":20,"kitchen_laundry":10,"hotel_bedroom":20,
          "lab_pharmacy":20,"clinic_student_lab":5,"storage_plant":30,"parking":30}
+# Annex 5 of 2026, net area only.
+LATE = {**NET,**GROSS,"terminal":1.5,"recreation":1.5,"tribune":1.5,"fitness":5,"reading":10,"archive_ticket":10,
+        "hotel_bedroom":15,"pharmacy_theatre":7.5,"laboratory":20,"dwelling":15}
+del LATE["fitness_reading"],LATE["lab_pharmacy"]
 TYPES = ("final_door","door","stair","corridor")
 # Annex 5/B, people per 50 cm for final doors, other doors, stairs and corridors.
 SLOW,FAST = (50,40,30,50),(100,80,60,100)
@@ -27,7 +31,7 @@ def positive(x,msg):
 def occupant_load(m):
     spaces = m["spaces"]
     require(isinstance(spaces,dict) and spaces,"List every occupied space")
-    rows,total = {},F(0)
+    rows,total,late = {},F(0),is_2026(m)
     for k,s in spaces.items():
         known = s.get("persons",0)
         require(type(known) is int and known>=0,"Check known occupancy: "+k)
@@ -38,10 +42,11 @@ def occupant_load(m):
         elif s["use"]=="other":
             require("area_m2" not in s,"Use a table category or a documented head count: "+k)
         else:
-            net = s["use"] in NET
-            require(net or s["use"] in GROSS,"Unknown space use: "+k)
+            net = late or s["use"] in NET
+            table = LATE if late else NET if net else GROSS
+            require(s["use"] in table,"Unknown space use: "+k)
             require(s["area_basis"]==("net" if net else "gross"),"Check net or gross area: "+k)
-            count = max(count,positive(s["area_m2"],"Check area")/F(str((NET if net else GROSS)[s["use"]])))
+            count = max(count,positive(s["area_m2"],"Check area")/F(str(table[s["use"]])))
         require(count>0,"No occupants in "+k)
         excluded = s.get("excluded_basis")
         require(excluded is None or isinstance(excluded,str) and excluded.strip(),"Explain the exclusion: "+k)
@@ -63,13 +68,17 @@ def width_rules(m,load):
                 {k:positive(r["minimum_cm"][k],"Check minimum width") for k in TYPES},
                 r["required_count"],r["half_load"])
     use,new = m["occupancy"],m["building"]=="new"
-    high = use=="high_hazard"
+    high,late = use=="high_hazard",is_2026(m)
     if new:
         rate = {k:F(50,n) for k,n in zip(TYPES,UNITS[use])}
+        if late and use=="health":
+            rate["stair"] = F(50,15)
         route = 200 if load>2000 else 150 if load>500 else 100 if load>=50 else 80
         if m["high_rise"]:
             route = max(route,120)
         least = dict(final_door=80,door=80,stair=route,corridor=route)
+        if late:
+            least = dict(final_door=90,door=90,stair=120 if m["high_rise"] else 100,corridor=120)
         steps = ((25 if high else 50,2),(500,3),(1000,4))
     else:
         rate = dict.fromkeys(TYPES,F(2,5))
@@ -115,7 +124,7 @@ def screen_width(m):
                 "Check occupancy, building status, height class and sprinklers")
     basis = m.get("single_exit_basis")
     require(basis is None or isinstance(basis,str) and basis.strip(),"Explain the single exit")
-    new = turkey and m["building"]=="new"
+    new,late = turkey and m["building"]=="new",is_2026(m)
     old = turkey and not new
     load,rows = occupant_load(m)
     rate,least,required,half = width_rules(m,load)
@@ -128,9 +137,14 @@ def screen_width(m):
         issues,reviews = [],[]
         if turkey and kind=="corridor" and new:
             require(type(p["serves_rooms"]) is bool,"State whether the corridor serves rooms")
-            if p["serves_rooms"]:
+            if late:
+                if p["serves_rooms"]:
+                    minimum = max(minimum,F({"health":200,"education":150}.get(m["occupancy"],0)))
+                if positive(p.get("height_cm",0),"Check corridor height")<220:
+                    issues.append("height")
+            elif p["serves_rooms"]:
                 minimum = max(minimum,F(110))
-            if m["occupancy"]=="health" and m.get("hospital",True):
+            if not late and m["occupancy"]=="health" and m.get("hospital",True):
                 minimum = max(minimum,F(200))
         if old and kind=="stair" and p.get("shape","straight")!="straight":
             require(p["shape"]=="spiral","Check stair shape")
@@ -146,13 +160,21 @@ def screen_width(m):
             if turkey:
                 if new and p["leaves"]==1 and width>120:
                     issues.append("leaf_width")
-                if height<(200 if new else 190):
+                if late and p["leaves"]==2 and not 90<=positive(p.get("leaf_cm",0),"Check the wider leaf")<=120:
+                    issues.append("leaf_width")
+                if height<(210 if late else 200 if new else 190):
                     issues.append("height")
                 if load>50 and not p["opens_outward"]:
                     issues.append("swing")
-                if (load>100 or p.get("stair_discharge") is True) and not p["panic"]:
+                if late:
+                    require(kind=="final_door" or type(p.get("protected")) is bool,
+                            "State whether the door is on a stair, lobby or protected corridor")
+                    grip = kind=="final_door" or p["protected"]
+                else:
+                    grip = load>100 or p.get("stair_discharge") is True
+                if grip and not p["panic"]:
                     issues.append("panic")
-                if new and minimum<=width<least["stair"]:
+                if new and not late and minimum<=width<least["stair"]:
                     reviews.append("route_class")
         if new and kind=="stair" and width>200:
             reviews.append("handrail_division")

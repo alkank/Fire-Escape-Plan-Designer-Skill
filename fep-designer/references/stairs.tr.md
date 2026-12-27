@@ -59,6 +59,29 @@
 - Başka ülkelerde rules alanını genişlik kılavuzundaki gibi doldur. Bu tablodaki ölçü kontrolleri uygulanmaz, yerel kuralları ayrıca kontrol et.
 - Merdivenler arası uzaklığı, yan yana merdivenleri, madde 34'teki güvenlik hollerini, sahanlığı daraltan kapıları, merdivene açılan şaftları ve zemine inmeyen dış merdivenleri elle kontrol et.
 
+### 2026 yönetmeliği
+
+[Yeni metne](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) tabi yeni projede regulation için 2026 yaz. Seçim için [ekipman kılavuzuna](ekipman.md) bak. Listede olmayan kurallarda yukarıdaki yeni bina değeri geçerlidir.
+
+| Kural | 2026 |
+|---|---|
+| Dengelenmiş merdiven | Bina yüksekliğine değil merdiven kovasına bakılır, en çok 15,50 m (m.41/5) |
+| Dairesel merdiven | Aynı sınırlar. Yataklı sağlık yapısında, okul öncesinde ve ilköğretimde olmaz (m.43) |
+| Dış merdiven | Merdivenin kendi yüksekliği en çok 21,50 m (m.42/3) |
+| Rampa | En çok %8. Sahanlık en az rampa genişliğinde ve 150 cm uzunluğunda (m.44) |
+| Merdiven kapısı | Bina yüksekliği 15,50 m'yi aşarsa veya merdiven bodruma ve 4'ten çok kata hizmet ederse 90 dakika. Diğerlerinde 60 kabul edilir (m.47/3), madde 38 90 istediği için inceleme konusu olarak listelenir |
+| Basınçlandırma | Kova 21,50 m'yi, konutta 30,50 m'yi aşarsa veya 4'ten çok bodrum varsa (m.90) |
+| Yangın güvenlik holü | Kova 30,50 m'yi aşarsa (m.34/3). Konutta yapı yüksekliği 30,50 m'den itibaren en az bir merdivende, 51,50 m'den itibaren hepsinde (m.48/4) |
+| Dışarı çıkış | Merdivenlerin yarısı doğrudan dışarı. Sağlanamıyorsa diğer bütün merdivenlerde korunumlu koridor gerekir (m.41/3) |
+| Dış kapı | 90 cm (m.47/1) |
+| Tek merdiven | Yapı yüksekliği 21,50 m'den az konut (m.48/4). 12,50 m'den alçak ve 12'den az yatak odalı otel (m.50/1). 21,50 m'den alçak ve katta 50'den az kişili dükkân, büro, ayakta tedavi merkezi, sanayi ve depo (m.52) |
+
+- İç merdivenlerde lobby gerekir, her katta güvenlik holünden giriliyorsa true yaz. noncombustible kullanılmaz. Rampada landing_width_cm gerekir, landing_cm sahanlığın uzunluğudur.
+- discharge için protected türü de kullanılabilir. Merdivenle aynı korunuma sahip koridor veya hol demektir, yalnızca door_width_cm ister.
+- Dairesel merdivenli eğitim yapısında young_pupils gerekir.
+- Tablodaki yükseklik ve kişi sınırının üzerinde single_exit_basis reddedilir. Diğer koşulları elle kontrol et. Yapı yüksekliği 21,50–30,50 m arasındaki konutta iki merdivenden biri korunumsuz olabilir. Onun için enclosure_basis yaz.
+- Holün 3–6 m² alanını ve 1,8 m derinliğini, en çok 4 katta bir geri giriş kapısını (m.47/4), makas merdiveni (m.41/12), aynı koridordaki iki merdivenin aralığını (m.39/5) ve tekerlekli sandalye bekleme noktalarını (m.35) elle kontrol et.
+
 ## Çizim katmanları
 
 | Katman | İçerik |

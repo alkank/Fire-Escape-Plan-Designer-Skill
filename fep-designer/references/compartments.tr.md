@@ -97,6 +97,23 @@ En büyük kompartıman alanı, m², Ek-4
 - Başka ülkelerde rules içine wall_min, door_min, slab_min ve max_area_m2 gir, sınır yoksa null yaz. Özel odalara ayrıca needed_min ver.
 - İki katın pencereleri arasındaki 100 cm dayanımlı bölümü, giydirme cephe birleşimlerini, atriumları, taşıyıcı sistem dayanımını, çatıları, duman kesici aralıklarını, koridor havalandırmasını, hastane kompartımanlarının büyüklük dengesini, patlayıcı ve LPG odalarını ve kapıların takım olarak belgelenmesini elle kontrol et.
 
+### 2026 yönetmeliği
+
+[Yeni metne](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) tabi yeni projede regulation için 2026 yaz. Seçim için [ekipman kılavuzuna](ekipman.md) bak. Ek-3/C süreleri ve Ek-4 alanları yukarıdakiyle aynıdır. Yalnızca ayakta tedavi merkezi için `outpatient` eklendi. Süreleri `health` ile aynı, alanı 2000 m², fire_control_basis ile 4000 m²'dir. Müze ve eğlence yerlerinde `dining` alan sınırı olan 4000 m² geçerlidir. Listede olmayan kurallar değişmez.
+
+| Konu | 2026 |
+|---|---|
+| Kapı veya kapak | 90 ve 120 dakikalık duvarda 30 dakika daha az, diğerlerinde duvarın tam süresi (Ek-3 notu) |
+| Cam | Duvarın tam süresi. Yönetmelik indirim belirtmez |
+| Başka binayla ortak duvardaki açıklık | Duvarın tam süresi (m.25/2) |
+| Merdiven ve güvenlik holü kapısı | Bina yüksekliği 15,50 m'yi aşarsa veya merdiven bodruma ve 4'ten çok kata hizmet ederse 90 dakika. Diğerlerinde 60 (m.47/3), madde 34 ve 38 90 istediği için door_rating olarak listelenir |
+| Tesisat şaftı duvarı ve kapağı | Yapı yüksekliği 12,50 m'ye kadar 30 ve 30 dakika, 21,50 m'den az ise 60 ve 60, 21,50 m'den itibaren 120 ve 90 (Ek-3/B) |
+| Asansör kat kapısı | Yapı yüksekliği 12,50 m'ye kadar yok, 21,50 m'den az ise 30, 21,50 m'den itibaren 60 (Ek-3/B) |
+| Bodrumda holü veya korunumlu koridoru olmayan, bodruma inen asansör | Kuyu 120, kapılar 90 (m.62/5) |
+
+- Her asansörde serves_basement, değeri true ise basement_lobby yaz.
+- Genel sığınakları (4000 m²), açık otoparkları (15 dakika, 30,50 m üzerinde 60), tabloda 30 dakika görünen yerlerde binaları ayıran 60 dakikalık duvarları ve atriumları (m.24/4) elle kontrol et. Otopark, ana elektrik odası, trafo ve jeneratör odaları ayrı kompartıman olmalıdır (m.24/2).
+
 ## Çizim katmanları
 
 | Katman | İçerik |

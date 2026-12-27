@@ -59,6 +59,29 @@ From the [fire regulation](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20071293
 - For other countries enter rules as in the width guide. The geometry checks in this table do not apply. Check local requirements separately.
 - Check by hand the distance between stairs, adjacent stairs, lobbies under article 34, door swing over landings, shafts opening into the stair, and an external stair ending above ground.
 
+### 2026 regulation
+
+Set regulation to 2026 for new projects under the [new text](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf). See the [equipment guide](equipment.md) for the choice. Rules not listed keep the value for new buildings above.
+
+| Rule | 2026 |
+|---|---|
+| Winder | Stair shaft up to 15.50 m, not the building height (art. 41/5) |
+| Spiral | Same limits. Not in bed health buildings, nurseries and primary schools (art. 43) |
+| External | The stair itself up to 21.50 m (art. 42/3) |
+| Ramp | At most 8%. Landing at least as wide as the ramp and 150 cm long (art. 44) |
+| Stair doors | 90 minutes above 15.50 m building height, or when the stair serves a basement and more than 4 floors. Otherwise 60 pass (art. 47/3) and are listed for review, because article 38 asks for 90 |
+| Pressurisation | Shaft above 21.50 m, dwellings 30.50 m, or more than 4 basements (art. 90) |
+| Fire safety lobby | Shaft above 30.50 m (art. 34/3). In dwellings at least one stair from 30.50 m structure height, all from 51.50 m (art. 48/4) |
+| Discharge | Half of the stairs directly outside. If not, every other stair needs a protected corridor (art. 41/3) |
+| Final door | 90 cm (art. 47/1) |
+| Single stair | Dwellings below 21.50 m structure height (art. 48/4). Hotels below 12.50 m with fewer than 12 bedrooms (art. 50/1). Shops, offices, outpatient centres, industry and storage below 21.50 m with fewer than 50 people per floor (art. 52) |
+
+- Internal stairs need lobby, true when every floor enters through a fire safety lobby. noncombustible is not used. Ramps need landing_width_cm, and landing_cm is the landing length.
+- discharge also accepts type protected, a corridor or hall with the same protection as the stair. It needs only door_width_cm.
+- Education buildings with a spiral stair need young_pupils.
+- single_exit_basis is refused above the height and head count in the table. Check the other conditions by hand. In dwellings from 21.50 to 30.50 m structure height one of the two stairs may be unprotected. Give enclosure_basis for it.
+- Check by hand the lobby size of 3 to 6 m² and 1.8 m depth, re-entry doors at least every 4 floors (art. 47/4), scissor stairs (art. 41/12), the distance between two stairs on one corridor (art. 39/5) and refuge points for wheelchairs (art. 35).
+
 ## Drawing layers
 
 | Layer | Content |

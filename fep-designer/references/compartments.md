@@ -97,6 +97,23 @@ Largest compartment area in m², Annex 4
 - For other countries enter rules with wall_min, door_min, slab_min and max_area_m2, or null for no limit. Special rooms then need needed_min.
 - Check by hand the 100 cm fire-resistant strip between windows of two floors, curtain wall joints, atriums, structural fire resistance, roofs, smoke stop spacing, corridor ventilation, equal sizes of hospital compartments, explosive and LPG rooms, and doors tested as complete sets.
 
+### 2026 regulation
+
+Set regulation to 2026 for new projects under the [new text](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf). See the [equipment guide](equipment.md) for the choice. The ratings of Annex 3/C and the areas of Annex 4 are the same as above, except that use `outpatient` is added with the ratings of `health` and 2000 m², or 4000 m² with fire_control_basis. Museums and entertainment venues have the `dining` area limit of 4000 m². Rules not listed stay the same.
+
+| Item | 2026 |
+|---|---|
+| Door or hatch | 30 minutes less than a 90 or 120 minute wall, otherwise the full wall rating (Annex 3 note) |
+| Glazing | Full wall rating. The regulation names no reduction |
+| Opening in a wall shared with another building | Full wall rating (art. 25/2) |
+| Stair and lobby door | 90 minutes above 15.50 m building height, or when the stair serves a basement and more than 4 floors. Otherwise 60 (art. 47/3), listed as door_rating because articles 34 and 38 ask for 90 |
+| Service shaft wall and hatch | Structure height up to 12.50 m 30 and 30 minutes, below 21.50 m 60 and 60, from 21.50 m 120 and 90 (Annex 3/B) |
+| Lift landing door | None up to 12.50 m structure height, 30 below 21.50 m, 60 from 21.50 m (Annex 3/B) |
+| Lift that serves a basement without a lobby or protected corridor there | Shaft 120, doors 90 (art. 62/5) |
+
+- Give serves_basement for every lift, and basement_lobby when it is true.
+- Check by hand public shelters (4000 m²), open car parks (15 minutes, 60 above 30.50 m), 60 minute walls between buildings where the table gives 30, and atriums (art. 24/4). Car parks, main electrical rooms, transformer and generator rooms must be compartments of their own (art. 24/2).
+
 ## Drawing layers
 
 | Layer | Content |

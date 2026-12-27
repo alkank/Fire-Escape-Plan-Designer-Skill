@@ -18,6 +18,18 @@ def require(value, msg):
         raise ValueError(msg)
 
 
+def is_2026(m):
+    """True under the Turkish fire regulation of 2026. A missing value means the 2007 one."""
+    if m.get("country")!="TR":
+        require("regulation" not in m,"regulation is for Türkiye only")
+        return False
+    require(m.get("regulation","2007") in ("2007","2026"),"Choose the 2007 or 2026 regulation")
+    late = m.get("regulation")=="2026"
+    # Article 141. An owner who chooses the new rules is assessed as a new building.
+    require(not late or m.get("building")!="existing","Existing buildings keep the 2007 rules")
+    return late
+
+
 def num(x):
     require(type(x) in (int, float) and D(str(x)).is_finite(), "Invalid number")
     return D(str(x))
@@ -172,6 +184,8 @@ def draw_widths(element,doc,layers,m,r,stage,tr,vb):
                    panic="panik kolu",shape="merdiven tipi") if tr else
               dict(half_load="under half the load",leaf_width="leaf > 120 cm",height="height",swing="swing",
                    panic="panic hardware",shape="stair type"))
+    if m.get("regulation")=="2026":
+        checks["leaf_width"] = "kanat 90–120 cm değil" if tr else "leaf not 90–120 cm"
     people = "kişi" if tr else "people"
     for k in r["proposed"] if after else r["credited"]:
         item = result["exits"][k]
@@ -202,7 +216,7 @@ STAIR_CHECKS = {
     "external_height":("dış merdiven yüksekliği","external stair height"),"opening":("yakın duvar boşluğu","nearby opening"),
     "basement_separation":("bodrum ayrımı","basement separation"),"basement_lobby":("bodrum güvenlik holü","basement lobby"),
     "discharge_distance":("dışarıya uzaklık","distance to outside"),"discharge_view":("çıkış görünmüyor","exit not visible"),
-    "door_rating":("kapı dayanımı","door rating"),
+    "door_rating":("kapı dayanımı","door rating"),"lobby":("yangın güvenlik holü","fire safety lobby"),
     "discharge_door":("dış kapı dar","final door too narrow")}
 
 
@@ -245,6 +259,8 @@ def draw_stairs(element,doc,layers,m,r,stage,tr,vb):
         lines.append((f"+{len(floors)-5} kat daha" if tr else f"+{len(floors)-5} more floors",True))
     if "direct_half" in result["issues"]:
         lines.append(("Merdivenlerin yarısı doğrudan dışarı açılmıyor" if tr else "Fewer than half the stairs open directly outside",True))
+    if "one_lobby" in result["issues"]:
+        lines.append(("En az bir merdivende yangın güvenlik holü yok" if tr else "No stair has a fire safety lobby",True))
     hidden = [k for k in r["elsewhere"] if result["stairs"][k]["issues"]]
     if hidden:
         lines.append((("Pafta dışında eksik: " if tr else "Shortfalls not on this sheet: ")+", ".join(hidden),True))
@@ -255,7 +271,7 @@ def draw_stairs(element,doc,layers,m,r,stage,tr,vb):
     if after:
         old = r["before"]
         shown = sum(f["id"]==m["floor"] or bool(f["issues"]) for f in old["floors"])
-        top = 5*(min(shown,5)+(shown>5)+("direct_half" in old["issues"])+1+
+        top = 5*(min(shown,5)+(shown>5)+len(old["issues"])+1+
                  any(old["stairs"][k]["issues"] for k in r["elsewhere"]))
     red = bool(result["issues"] or any(f["issues"] for f in result["floors"]) or any(s["issues"] for s in result["stairs"].values()))
     lines.insert(0,(f"{title}: {count} merdiven" if tr else f"{title}: {count} stairs",red))
