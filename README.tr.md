@@ -54,6 +54,10 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 - [Python 3 ile ölçek kontrolü](fep-designer/references/tasarim.md)
 - [Çevrimdışı tatbikat](fep-designer/assets/tatbikat.html) dosyasını indirip tarayıcıda açın. [Senaryo JSON biçimi](fep-designer/references/tatbikat.md) iki dilde de aynıdır.
 
+## Baskı ve saha denetimi
+
+[Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
+
 ## Tatbikat örneği
 
 Batı çıkışı ve orta geçiş kapandığında kurgusal modelde 36 kişiden 32’sinin çıkış bağlantısı kesiliyor.

@@ -59,6 +59,10 @@ For other agents, use their skill importer or attach the folder and ask the agen
 
 Download the HTML and open it locally. Both versions accept the same scenario JSON.
 
+## Print and site checks
+
+The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
+
 ## Drill example
 
 Closing the west exit and central link leaves 32 of 36 people without an exit connection in this fictional model.

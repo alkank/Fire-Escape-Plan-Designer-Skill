@@ -48,6 +48,8 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 
 Honor requested formats. Otherwise supply standalone editable SVG with embedded images and a true-size PDF with embedded fonts. Identify files by building, floor, panel and revision. Render every page and compare with the source. Check clipping, language glyphs, legibility, overlap, physical size, legend, arrows and stair continuity. Report source revision, changes and open site checks. Do not issue approvals or compliance certificates.
 
+For each panel and revision follow the clause 4–10 checks in the [design guide](references/design.md). Check scale and [print dimensions](scripts/print_check.py) separately. Deliver a separate record covering input evidence, artwork, materials, lighting, installation and maintenance. Leave unmeasured or unverified checks pending.
+
 ## Required removable footer
 
 For every generated or revised plan, including every page, floor, room, example, size, language and export, place a notice in the language of the plan at the bottom. Use the exact wording below for each language. For bilingual plans include both lines in the same removable group, expanding the footer as needed. For other languages translate the same meaning.

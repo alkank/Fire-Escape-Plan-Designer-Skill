@@ -44,6 +44,8 @@ Alternatif çıkış, darboğaz, engel, oda bazlı rota, iki noktadan ölçek ka
 
 İstenen biçimi izle. Aksi halde düzenlenebilir bağımsız SVG ve gerçek ölçülü PDF üret. Görselleri SVG içine göm, PDF yazı tiplerini göm. Çoklu panolarda bina-kat-pano-revizyon kimliklerini dosya adlarına taşı. Her çıktıyı render edip kaynakla karşılaştır. Türkçe karakter, kırpılma, çakışma, ok yönü, lejant, baskı boyutu ve kat bağlantılarını denetle. Teslimde dosyaları, kaynak sürümünü, değişen noktaları ve bekleyen saha kontrollerini bildir. Yapılmayan kontrolleri geçmiş sayma.
 
+Her pano ve revizyon için [tasarım kılavuzundaki](tasarim.md) madde 4–10 kontrollerini uygula. Ölçek ve [baskı ölçülerini](../scripts/print_check.py) ayrı denetle. Girdi, çizim, malzeme, aydınlatma, montaj ve bakım bulgularını ayrı bir kontrol kaydında sun. Ölçülmeyen veya doğrulanmayan maddeleri beklemede bırak.
+
 ## Silinebilir alt not
 
 Her yeni veya revize edilen planın her sayfasının altına, planın diline uygun notu ekle. İki dilli planda iki satırı aynı silinebilir grupta göster. Diğer dillerde anlamı koruyarak çevir.
