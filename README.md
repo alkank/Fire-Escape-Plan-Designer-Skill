@@ -164,6 +164,10 @@ Use the [vehicle access guide](fep-designer/references/vehicle-access.md) for fi
 
 After the analyses, use the [quantity take-off guide](fep-designer/references/takeoff.md) to count good, faulty, unverified and new items per floor into an Excel file. Give product data in specs, add measured pipes and cables as extras, and report every open point. Never invent products, lengths or prices.
 
+## Compliance and deficiency report
+
+After the analyses, use the [report guide](fep-designer/references/report.md) to list all floors in one printable HTML report: open shortfalls, shortfalls that proposals close, advice, manual checks, unverified data and checks not made, each with the measured value, limit and article. It is a pre-check, never a certificate. Leave the review block to the engineer.
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

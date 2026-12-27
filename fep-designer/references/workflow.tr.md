@@ -81,6 +81,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 Analizlerden sonra [metraj kılavuzuyla](takeoff.tr.md) sağlam, kusurlu, doğrulanmamış ve yeni kalemleri kat kat Excel dosyasına say. Ürün bilgisini specs alanına yaz, ölçülmüş boru ve kabloları ek kalem olarak gir, bütün açık konuları bildir. Ürün, uzunluk veya fiyat uydurma.
 
+## Uygunluk ve eksiklik raporu
+
+Analizlerden sonra [rapor kılavuzuyla](report.tr.md) bütün katları yazdırılabilir tek HTML raporunda topla: açık eksikler, öneriyle kapanan eksikler, tavsiyeler, elle kontroller, doğrulanmamış veri ve yapılmayan analizler. Her bulguda ölçülen değer, sınır ve madde yazar. Rapor ön kontroldür, uygunluk belgesi değildir. İnceleme kutusunu mühendise bırak.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.
