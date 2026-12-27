@@ -1,0 +1,117 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>FEP Designer • Tatbikat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#153538;font:15px/1.5 'Segoe UI',sans-serif}main{max-width:1220px;margin:auto;padding:24px}header,.bar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,th{font-weight:650}h1{font-size:27px;margin:4px 0 16px;letter-spacing:-.6px}h2{font-size:17px;margin:0 0 10px}small{letter-spacing:2px;color:#006857;font-weight:bold}button,select,.file{border:1px solid #bdd0cc;background:white;color:inherit;border-radius:7px;padding:8px 12px;cursor:pointer;font:inherit}button:hover,.file:hover{background:#d9eee8}button.main{background:#006857;color:white}.warn{padding:10px 14px;background:#fff0d6;color:#744119;border-left:4px solid #c68126;margin:10px 0 16px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:16px 0}section{border:1px solid #d5e1dc;border-radius:12px;background:white;padding:16px;overflow:auto}svg{width:100%;display:block;background:#f8faf9;border-radius:8px;margin:12px 0}svg g,svg g text{cursor:pointer}svg text{font:600 15px 'Segoe UI';pointer-events:all;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #dfe7e5}th{background:#edf4f2}p{margin:6px 0 14px}#bad{color:#982e28}#route{font-weight:600;color:#006857}#hot button{margin:3px;font-size:14px}#hot{max-height:210px;overflow:auto}#mapnote,footer{font-size:13px;color:#485d61}footer{padding:15px 0}.danger{color:#b03629}input[type=range]{max-width:110px} @media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:12px}}@media print{body,main{background:white;padding:0}.bar,header .row,#zoom{display:none}svg{width:100%!important}section{break-inside:avoid;overflow:visible}#hot{max-height:none}.grid{grid-template-columns:2fr 1fr}tr{break-inside:avoid}}
+</style><main><header><div><small>FEP DESIGNER  /  TATBİKAT</small><h1 id="title"></h1></div><div class="row"><label class="file">JSON aç<input hidden type=file id="load" accept=".json"></label><button id="save">Senaryoyu kaydet</button><button onclick="window.print()">Yazdır</button></div></header>
+<div class="warn"><b>Yalnızca tatbikat için • Acil durumda kullanılmaz.</b> Şema ölçekli değildir. Bağlantı bulunması güvenli tahliyeyi kanıtlamaz.</div>
+<div class="bar"><label>Başlangıç <select id="start"></select></label><label><input type=checkbox id="access"> Yalnız erişilebilir bağlantılar</label><button id="undo">Geri al</button><button id="reset">Tümünü aç</button><button class="main" id="next">Sonraki olay</button></div>
+<div id="bad" role="alert"></div>
+<div class="grid"><section><div class="row"><b id="status"></b><label id="zoom">Yakınlaştır <input type=range min=100 max=240 value=100></label></div><svg id="map" viewBox="0 0 800 400"></svg><div id="mapnote">Nokta veya çizgiye tıklayarak kapatıp açın. Yeşil çizgi seçilen bağlantıyı, kesikli kırmızı çizgi kapanmayı gösterir. Kareler çıkıştır.</div></section>
+<section><h2>En kısa açık bağlantı</h2><p id="route"></p><h2>Başka çıkışa bağlantı</h2><p id="alt"></p><p id="common"></p><h2>Tek nokta kapanma testi</h2><div id="hot"></div><footer>Bir ek kapanmada bağlantısını kaybedecek kişi sayısı. Başlangıç odaları da ayrı ayrı sınanır.</footer></section></div>
+<section><h2 id="summary"></h2><p id="closed"></p><table><thead><tr><th>Başlangıç</th><th>Kişi</th><th>Ulaşılan çıkışlar</th><th>En kısa mesafe</th><th>Toplanma yeri</th></tr></thead><tbody id="rows"></tbody></table><p id="flow"></p></section>
+<footer id="foot"></footer></main>
+<script id="data" type="application/json">
+{"title":"Örnek • Eğitim merkezi / Zemin kat","source":"Kurgusal tatbikat verisi","nodes":[["A","Atölye",115,66,12],["B","Derslik",395,66,20],["C","Ofis",665,66,4],["H","Batı holü",115,193,0],["J","Orta hol",395,193,0],["K","Doğu holü",665,193,0],["X","Batı çıkışı",115,337,0,"Bahçe"],["Y","Doğu çıkışı",665,337,0,"Avlu"]],"edges":[["A","H",6,true],["B","J",7,true],["C","K",5,true],["H","J",12,true],["J","K",10,true],["H","X",8,true],["K","Y",6,false]],"events":[["Batı çıkışı kapalı",["X"]],["Orta geçiş de kapalı",["J:K"]],["Doğu çıkışı da kapalı",["Y"]]]}
+</script><script>
+'use strict';
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+let model,closedSet,step,historyList,selected,accessible;
+function validate(m){
+ const ids=new Set(),edges=new Set(),ok=s=>typeof s==='string'&&s.trim().length>0&&s.length<=150;
+ function check(x){if(!x)throw Error("Geçersiz model. Kimlik, konum, mesafe, erişim ve olayları kontrol edin.")}
+ check(ok(m.title)&&ok(m.source)&&Array.isArray(m.nodes)&&m.nodes.length<=120&&Array.isArray(m.edges)&&m.edges.length<=400&&Array.isArray(m.events));
+ for(const a of m.nodes){
+ check(Array.isArray(a)&&[5,6].includes(a.length));const [id,name,x,y,n,assembly]=a;
+ check(ok(id)&&/^[a-zA-Z0-9_-]+$/.test(id)&&!ids.has(id)&&ok(name)&&Number.isFinite(x)&&x>=15&&x<=785&&Number.isFinite(y)&&y>=15&&y<=365&&Number.isInteger(n)&&n>=0&&n<1e6&&(a.length===5||(!n&&ok(assembly))));ids.add(id)}
+ check(m.nodes.some(a=>a[4])&&m.nodes.some(a=>a[5]));
+ for(const [a,b,d,w] of m.edges){
+ check(ids.has(a)&&ids.has(b)&&a!==b&&!edges.has(a+':'+b)&&!edges.has(b+':'+a)&&Number.isFinite(d)&&d>0&&d<=1e6&&typeof w==='boolean');edges.add(a+':'+b)}
+ const known=k=>ids.has(k)||edges.has(k);
+ check(m.events.length<=500&&m.events.every(([s,c])=>ok(s)&&Array.isArray(c)&&c.every(known)));
+ if(m.state){let s=m.state;check(Array.isArray(s.closed)&&s.closed.every(known)&&Number.isInteger(s.step)&&s.step>=0&&s.step<=m.events.length&&typeof s.accessible==='boolean'&&m.nodes.some(a=>a[0]===s.selected&&a[4]))}
+}
+function solve(m,blocked,access){
+ const adj=new Map(m.nodes.map(n=>[n[0],[]])),exits=m.nodes.filter(n=>n[5]);
+ for(const [a,b,d,w] of m.edges){
+ if(blocked.has(a)||blocked.has(b)||blocked.has(a+':'+b)||(access&&!w))continue;
+ adj.get(a).push([b,d]);adj.get(b).push([a,d])}
+ const results=new Map(m.nodes.filter(n=>n[4]).map(n=>[n[0],[]]));
+ for(const [exit] of exits){
+ if(blocked.has(exit))continue;
+ const dist=new Map([[exit,0]]),next=new Map(),done=new Set();
+ while(true){
+ let u,cost=Infinity;
+ for(const [k,v] of dist)if(v<cost&&!done.has(k)){cost=v;u=k}
+ if(!u)break;done.add(u);
+ for(const [v,d] of adj.get(u))if(!exits.some(n=>n[0]===v)&&cost+d<(dist.get(v)??Infinity)){
+ dist.set(v,cost+d);next.set(v,u)}
+ }
+ for(const [id,arr] of results)if(dist.has(id)){
+ let path=[id];while(next.has(path.at(-1)))path.push(next.get(path.at(-1)));
+ arr.push({exit,path,d:dist.get(id)})}
+ }
+ for(const arr of results.values())arr.sort((a,b)=>a.d-b.d);
+ return results
+}
+function state(){return {selected,accessible,step,closed:[...closedSet]}}
+function restore(s){selected=s.selected;accessible=s.accessible;step=s.step;closedSet=new Set(s.closed);render()}
+function init(m){
+ validate(m);model=m;historyList=[];
+ const rooms=m.nodes.filter(n=>n[4]);el('start').replaceChildren(...rooms.map(n=>new Option(n[1],n[0])));
+ restore(m.state||{selected:rooms[0][0],accessible:false,step:0,closed:[]});put('bad','')
+}
+function change(fn){historyList.push(state());fn();render()}
+function toggle(k){change(()=>closedSet.has(k)?closedSet.delete(k):closedSet.add(k))}
+function render(){
+ let {nodes,edges,events}=model,by=new Map(nodes.map(n=>[n[0],n])),name=k=>k.split(':').map(x=>by.get(x)[1]).join(' – ');
+ const r=solve(model,closedSet,accessible),[a,b]=r.get(selected),fmt=d=>Number(d.toFixed(2)).toLocaleString('tr-TR')+' m';
+ const describe=x=>x?x.path.map(name).join(' → ')+' · '+fmt(x.d):'Bağlantı yok';
+ put('title',model.title);put('status',name(selected)+' · '+(step?'Son olay • '+events[step-1][0]:'Başlangıç')+(accessible?' · Erişilebilir filtre':''));
+ el('access').checked=accessible;el('start').value=selected;el('undo').disabled=!historyList.length;el('next').disabled=step>=events.length;
+ put('route',describe(a));put('alt',describe(b));
+ let common=b?a.path.slice(1).filter(k=>b.path.includes(k)):[];
+ put('common',b?(common.length?'Ortak geçişler • '+common.map(name).join(', '):'Seçilen iki yolda ortak ara nokta yok.'):'');
+ const map=el('map');map.replaceChildren();
+ function svg(tag,attrs,parent=map){let e=document.createElementNS(map.namespaceURI,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e}
+ function group(id){let g=svg('g',{tabindex:0,role:'button','aria-label':name(id),'aria-pressed':closedSet.has(id)});g.onclick=()=>toggle(id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(id)}};return g}
+ const load=new Map();let lost=0,total=0,rows=el('rows');rows.replaceChildren();
+ for(const [id,list] of r){
+ let n=by.get(id)[4],first=list[0];total+=n;if(!first)lost+=n;
+ if(first)for(let i=1;i<first.path.length;i++){
+ let key=first.path.slice(i-1,i+1).sort().join(':');load.set(key,(load.get(key)||0)+n)}
+ const tr=rows.insertRow();if(!first)tr.className='danger';
+ for(const v of [name(id),n,list.map(x=>name(x.exit)).join(', ')||'Bağlantı yok',first?fmt(first.d):'—',first?by.get(first.exit)[5]:'—'])tr.insertCell().textContent=v
+ }
+ for(const [u,v,d,w] of edges){
+ const [,,x1,y1]=by.get(u),[,,x2,y2]=by.get(v),id=u+':'+v,g=group(id),off=[id,u,v].some(k=>closedSet.has(k)),active=a?.path.some((p,i)=>p===u&&a.path[i+1]===v||p===v&&a.path[i+1]===u);
+ svg('line',{x1,y1,x2,y2,stroke:'transparent','stroke-width':22},g);
+ svg('line',{x1,y1,x2,y2,stroke:off?'#be4235':active?'#008466':'#b1c4c5','stroke-width':active?7:4,'stroke-dasharray':off?'9 5':accessible&&!w?'2 7':'none'},g);
+ svg('circle',{cx:(x1+x2)/2,cy:(y1+y2)/2,r:12,fill:'transparent'},g);
+ svg('text',{x:(x1+x2)/2+10,y:(y1+y2)/2-8,fill:'#495d62'},g).textContent=fmt(d)+(w?'':' *')
+ }
+ for(const [id,label,x,y,n,exit] of nodes){
+ let g=group(id),off=closedSet.has(id),fill=off?'#be4235':id===selected?'#2263af':exit?'#00755d':'#27464e';
+ svg('rect',{x:x-17,y:y-13,width:34,height:46,fill:'transparent'},g);
+ svg('rect',{x:x-11,y:y-11,width:22,height:22,rx:exit?2:11,fill},g);
+ svg('text',{x,y:y+29,fill,'text-anchor':'middle'},g).textContent=(off?'× ':'')+label+(n?' · '+n:'')
+ }
+ put('summary',lost?total+' kişiden '+lost+' kişi için çıkış bağlantısı yok':total+' kişinin tamamı için en az bir çıkış bağlantısı var');
+ put('closed','Kapalı noktalar ve geçişler • '+([...closedSet].map(name).join(', ')||'Yok'));
+ put('flow','En çok kullanılan geçişler • '+([...load].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>name(k)+' ('+v+' kişi)').join(', ')||'Yok'));
+ const hot=el('hot');hot.replaceChildren();
+ const risks=nodes.filter(n=>!closedSet.has(n[0])).map(([id])=>{
+ const after=solve(model,new Set([...closedSet,id]),accessible);
+ return [id,[...r].reduce((sum,[u,l])=>sum+(l.length&&!after.get(u).length?by.get(u)[4]:0),0)]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ for(const [id,n] of risks){let btn=document.createElement('button');btn.textContent=name(id)+' · '+n;btn.onclick=()=>toggle(id);hot.append(btn)}
+ if(!risks.length)hot.textContent='Ek kayıp saptanmadı.';
+ put('foot',model.source+' • * Erişilebilirliği doğrulanmamış veya uygun olmayan geçiş. Mesafeler girilen değerlerdir. Eşitlikte ilk çıkış kullanılır. Kullanım sayısı kapasite ölçümü değildir. Yangın yayılımı, süre ve kuyruk hesaplanmaz.')
+}
+el('start').onchange=e=>change(()=>selected=e.target.value);
+el('access').onchange=e=>change(()=>accessible=e.target.checked);
+el('next').onclick=()=>change(()=>model.events[step++][1].forEach(k=>closedSet.add(k)));
+el('reset').onclick=()=>change(()=>{step=0;closedSet.clear()});
+el('undo').onclick=()=>restore(historyList.pop());
+el('zoom').oninput=e=>el('map').style.width=e.target.value+'%';
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...model,state:state()},null,2)],{type:'application/json'}));a.download='fep-senaryo.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el('load').onchange=async e=>{try{let file=e.target.files[0];if(file.size>1000000)throw Error('Boyut sınırı 1 MB');init(JSON.parse(await file.text()))}catch(err){put('bad','Dosya açılamadı. '+err.message)}e.target.value=''};
+init(JSON.parse(el('data').textContent));
+</script></html>

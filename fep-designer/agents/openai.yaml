@@ -1,0 +1,4 @@
+interface:
+  display_name: "FEP Designer — Fire Escape Plan Designer"
+  short_description: "Kat planından yangın kaçış ve tahliye krokisi tasarla"
+  default_prompt: "$fep-designer ile ekli kat planından Türkçe bir yangın kaçış planı taslağı hazırla ve eksik bilgileri belirt."
