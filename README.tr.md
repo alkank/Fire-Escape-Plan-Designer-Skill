@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Yangın su depoları
+
+[Depo kılavuzu](fep-designer/references/tanks.tr.md) ölçülü planlarda tespit, yerleşim önerisi ve rezerv kontrolünü açıklar. Yalnızca yangına ayrılan ve çekilebilen suyu hesaba kat. Hidrolik hesap sonucuna öncelik ver. Önerileri teknik inceleme paftasında tut.
+
+| Cihaz | Mevcut | Önerilen | İnceleme noktaları |
+|---|---|---|---|
+| <img src="fep-designer/assets/FWT.svg" width="32" alt="FWT"> Yangın su deposu | `tank-existing` | `tank-proposed` | `tank-gaps` |
+
 ## Yangın pompaları
 
 [Pompa kılavuzu](fep-designer/references/pumps.tr.md) ölçülü planlarda tespit, yerleşim önerisi ve kapasite kontrolünü açıklar. Ana ve yedek pompaları ayrı değerlendir. Jokey pompasını söndürme debisine katma. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.

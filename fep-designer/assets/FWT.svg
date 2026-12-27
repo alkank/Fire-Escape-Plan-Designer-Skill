@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FWT • Fire water tank / Yangın su deposu</title>
+<rect x="2" y="2" width="76" height="76" rx="12" fill="#075472"/>
+<path d="M14 21V58C14 71 66 71 66 58V21M14 42Q20 36 27 42T40 42T53 42T66 42M14 53Q20 47 27 53T40 53T53 53T66 53" stroke="white" stroke-width="5" fill="none"/>
+<ellipse cx="40" cy="21" rx="26" ry="8" fill="none" stroke="white" stroke-width="5"/>
+</svg>

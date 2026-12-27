@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire water tanks
+
+Use the [tank guide](fep-designer/references/tanks.md) to identify tanks, propose sites and check storage on dimensioned plans. Credit only protected, usable firefighting reserves. Use the hydraulic result when available. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/FWT.svg" width="32" alt="FWT"> Fire water tank | `tank-existing` | `tank-proposed` | `tank-gaps` |
+
 ## Fire pumps
 
 Use the [pump guide](fep-designer/references/pumps.md) to identify fire pumps, propose sites and screen capacity on dimensioned plans. Check duty and standby capacity separately and exclude jockey pumps from firefighting flow. Keep proposals on technical review sheets. Require separate hydraulic verification and authorized engineer approval.
