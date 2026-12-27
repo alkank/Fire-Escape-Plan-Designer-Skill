@@ -71,9 +71,10 @@ def analyse(m, policy=None):
     def measure(points):
         dist = dict.fromkeys(nodes, INF)
         q = []
-        for k in points:
-            dist[k] = D(0)
-            heappush(q,(D(0),k))
+        # A dict gives the walk already needed to reach a device outside this drawing.
+        for k,start in (points if isinstance(points,dict) else dict.fromkeys(points,D(0))).items():
+            dist[k] = start
+            heappush(q,(start,k))
         while q:
             du,u = heappop(q)
             if du != dist[u]:
@@ -681,10 +682,83 @@ def draw_access(element,doc,layers,m,r,stage,tr,vb):
                   f"Correct {names} to open {v['origin']} → {v['target']} {show(v['distance_m'])} m"),"#b34400",text_anchor="start")
 
 
+AID_CHECKS = {
+    "ready":("kullanıma hazır değil","not ready for use"),"openable":("hemen açılamıyor","cannot be opened at once"),
+    "always":("her saatte ulaşılamıyor","not available at all hours"),"clear_of_hazard":("patlama riski olan alanda","in an explosion risk area"),
+    "visible":("görünmüyor","not visible"),"reachable":("yüksekliği uygun değil","height out of reach"),
+    "sign":("işareti eksik","sign missing"),"cabinet":("koruyucu dolabı eksik","protective cabinet missing"),
+    "alarm":("dolap alarmı eksik","cabinet alarm missing"),"instructions":("kullanım talimatı eksik","instructions missing"),
+    "pediatric":("çocuk pedi eksik","child pads missing"),"registered":("OED-Net kaydı yok","not registered in OED-Net"),
+    "phones":("acil telefonlar yazılı değil","emergency numbers missing"),"count":("cihaz sayısı yetersiz","too few devices"),
+    "first_aiders":("ilk yardımcı yetersiz","too few first aiders"),"no_device":("kullanılabilir nokta yok","no usable device")}
+
+
+def draw_first_aid(element,doc,layers,m,r,stage,tr,vb):
+    """Name devices with faults, the farthest point and the totals. Red marks a shortfall."""
+    result,after,kind = r[stage],stage!="before",r["kind"]
+    if "devices" not in result or after and not r["proposed"]:
+        return
+    fine,new,wrong = "#006b47","#1f5fa8","#c00000"
+    gaps = layers[kind+"-gaps"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"First aid label clipped")
+        side = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.2f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [AID_CHECKS[v][0 if tr else 1] for v in found]
+    spots = m.get("label_mm",{})
+    if not after:
+        for k,bad in result["devices"].items():
+            x,y = m.get("marker_mm",{}).get(k,m["nodes"][k])
+            x,y = spots.get(k,[x,y-8.5-4.5*len(bad)])
+            for i,t in enumerate([k]+words(bad)):
+                write(layers[kind+"-existing"],x,y+4.5*i,t,wrong if bad else fine,data_device=k)
+        for k,d in m.get("elsewhere",{}).items():
+            x,y = m["nodes"][k]
+            element(layers[kind+"-existing"],"circle",cx=x,cy=y,r=1.6,fill="white",stroke=fine,stroke_width=.8,data_case=stage,data_device=k)
+            x,y = spots.get(k,[x,y-4])
+            write(layers[kind+"-existing"],x,y,f"{d['device']} • "+("kat " if tr else "floor ")+f"{d['floor']} • +{show(d['distance_m'])} m",fine)
+    far,limit = result["farthest"],m["criteria"].get("max_minutes")
+    color = wrong if result["uncovered_m"] else new if after else fine
+    bound = f"{show(limit)} "+("dk" if tr else "min") if limit else f"{show(r['limit_m'])} m"
+    if far:
+        a,b = far["link"]
+        length = next(v for u,w,v in m["links"] if [u,w]==[a,b])
+        x,y = (p+(q-p)*far["at_m"]/length for p,q in zip(m["nodes"][a],m["nodes"][b]))
+        element(gaps,"circle",cx=round(x,3),cy=round(y,3),r=1.3,fill=color,data_case=stage,data_check="farthest")
+        text = f"{far['device']} → {show(far['distance_m'])} m"
+        x,y = spots.get("farthest-after" if after else "farthest",[x,y+(11 if after else 6)])
+        write(gaps,round(x,3),round(y,3),text,color)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    if kind=="aed":
+        name = "OED" if tr else "AED"
+        have = f" {result['have']}/{result['needed']}" if result["needed"] is not None else ""
+    else:
+        name = "İlk yardımcı" if tr else "First aiders"
+        have = f" {result['have']}/{result['needed']}"
+        if result["needed"] is None:
+            name,have = "İlk yardım" if tr else "First aid",""
+    rows = [name+have,f"{show(result['uncovered_m'])} m yol {bound} dışında" if tr else f"{show(result['uncovered_m'])} m of route beyond {bound}"]
+    if far:
+        rows.append(("en uzak nokta " if tr else "farthest point ")+f"{show(far['distance_m'])} m"+
+                    (f", {show(far['minutes'])} "+("dk" if tr else "min") if far["minutes"] is not None else ""))
+    x,y = m["review_label"]
+    write(gaps,x,y+(12 if after else 6),f"{title}: "+" • ".join(rows+words(result["issues"])),
+          wrong if result["uncovered_m"] or result["flags"] or result["issues"] else fine,text_anchor="start")
+    if r["due"] and not after:
+        day = ".".join(reversed(r["due"].split("-")))
+        write(gaps,x,y+18,("OED için son tarih: " if tr else "AED deadline: ")+(day if tr else r["due"]),"#b34400",text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -702,7 +776,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -758,6 +832,12 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="access":
         names = (["Mevcut engelsiz güzergâhlar ve bekleme noktaları","Önerilen bekleme noktaları ve güzergâhlar","Engelli erişimi eksikleri"] if tr else
                  ["Existing step-free routes and refuges","Proposed refuges and routes","Access shortfalls"])
+    if kind=="aed":
+        names = (["Mevcut OED cihazları","Önerilen OED cihazları","OED erişim ve sayı eksikleri"] if tr else
+                 ["Existing AEDs","Proposed AEDs","AED reach and count shortfalls"])
+    if kind=="aid":
+        names = (["Mevcut ilk yardım noktaları","Önerilen ilk yardım noktaları","İlk yardım erişimi eksikleri"] if tr else
+                 ["Existing first aid points","Proposed first aid points","First aid reach shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -819,6 +899,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="access":
                 color="#c00000"
                 draw_access(element,doc,layers,m,r,stage,tr,vb)
+            if kind in ("aed","aid"):
+                color="#c00000"
+                draw_first_aid(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

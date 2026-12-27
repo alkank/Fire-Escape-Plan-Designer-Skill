@@ -119,6 +119,15 @@ Use the [access guide](fep-designer/references/access.md) for people who cannot 
 |---|---|---|---|
 | <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Routes and refuges | `access-existing` | `access-proposed` | `access-gaps` |
 
+## First aid points and AEDs
+
+Use the [first aid guide](fep-designer/references/first-aid.md) for AEDs and first aid points. Check walking time or distance, the number of AEDs for the building type, first aiders, access, signs and readiness. Mark route parts beyond the limit red and propose the fewest screened positions.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/AED.svg" width="32" alt="AED"> AEDs | `aed-existing` | `aed-proposed` | `aed-gaps` |
+| <img src="fep-designer/assets/AID.svg" width="32" alt="First aid"> First aid points | `aid-existing` | `aid-proposed` | `aid-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

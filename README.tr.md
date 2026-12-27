@@ -114,6 +114,15 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Güzergâh ve bekleme noktası | `access-existing` | `access-proposed` | `access-gaps` |
 
+## İlk yardım noktaları ve AED (OED)
+
+[İlk yardım kılavuzu](fep-designer/references/first-aid.tr.md) OED cihazları ve ilk yardım noktaları içindir. Yürüme süresini veya mesafesini, bina türüne göre OED sayısını, ilk yardımcıları, erişimi, işaretleri ve kullanıma hazır olmayı kontrol et. Sınırı aşan yolları kırmızıyla işaretle ve en az sayıda incelenmiş konum öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/AED.svg" width="32" alt="OED"> OED cihazları | `aed-existing` | `aed-proposed` | `aed-gaps` |
+| <img src="fep-designer/assets/AID.svg" width="32" alt="İlk yardım"> İlk yardım noktaları | `aid-existing` | `aid-proposed` | `aid-gaps` |
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.
