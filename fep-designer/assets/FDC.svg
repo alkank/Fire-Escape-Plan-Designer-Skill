@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FDC • Fire department connection / İtfaiye su verme bağlantısı</title>
+<rect x="2" y="2" width="76" height="76" rx="12" fill="#741539"/>
+<path d="M21 35V46L40 56L59 46V35M40 56V68" fill="none" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<g fill="none" stroke="white" stroke-width="6">
+<circle cx="21" cy="26" r="12"/><circle cx="59" cy="26" r="12"/>
+</g>
+</svg>

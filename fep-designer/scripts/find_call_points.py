@@ -9,6 +9,7 @@ LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE
 
 
 PATTERNS = {
+    "fdc": re.compile(r"(?:^|[^A-Z0-9])(?:FDC|[İI]SVB|FIRE[ _-]+(?:DEPARTMENT|BRIGADE)[ _-]+(?:CONNECTION|INLET)|BREECHING[ _-]+INLET|(?:[İI]TFA[İI]YE[ _-]+)?SU[ _-]+VERME[ _-]+(?:BA[ĞG]LANTI(?:SI|LARI)?|A[ĞG]ZI|A[ĞG]IZLARI))(?=$|[^A-Z])",re.I),
     "hydrant": re.compile(r"(?:^|[^A-Z0-9])(?:HYD|FH|HYDRANT|H[İI]DRANT(?:I|LARI)?)(?=$|[^A-Z])",re.I),
     "sprinkler": re.compile(r"(?:^|[^A-Z0-9])(?:SPK|SPR[İI]NKLER(?:[ _-]+HEAD)?|YA[ĞG]MURLAMA[ _-]+BA[ŞS]LI[ĞG][Iİ])(?=$|[^A-Z])",re.I),
     "siren": re.compile(r"(?:^|[^A-Z0-9])(?:FS|SOUNDER|HORN|S[İI]REN[İI]?)(?=$|[^A-Z])",re.I),
@@ -21,7 +22,7 @@ PATTERNS = {
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = {"fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
 
 
 def scan_dxf(path, allowed, kind):
@@ -67,10 +68,10 @@ def scan_page(args):
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
-    compare = not args.template and args.kind in ("hydrant","sprinkler","siren","strobe","smoke","heat","light")
+    compare = not args.template and args.kind in ("fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
     refs = [args.template] if args.template else [
         ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
-                                          else [ICONS[k] for k in ("hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
+                                          else [ICONS[k] for k in ("fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
     hits = []
     for path in refs:
         if args.template:

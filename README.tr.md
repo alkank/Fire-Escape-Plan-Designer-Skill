@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## İtfaiye su verme bağlantıları
+
+[Bağlantı kılavuzu](fep-designer/references/fdc.tr.md) ölçülü vaziyet planlarında tespit, yerleşim önerisi ve araç erişimi kontrolünü açıklar. Su verme ağızlarını hidrantlardan ve su alma ağızlarından ayrı doğrula. Her bağlantının beslediği sistemi kontrol et. Önerileri teknik inceleme paftasında tut.
+
+| Cihaz | Mevcut | Önerilen | İnceleme noktaları |
+|---|---|---|---|
+| <img src="fep-designer/assets/FDC.svg" width="32" alt="FDC"> İtfaiye su verme bağlantısı | `fdc-existing` | `fdc-proposed` | `fdc-gaps` |
+
 ## Dış yangın hidrantları
 
 [Hidrant kılavuzu](fep-designer/references/hidrantlar.md) ölçülü vaziyet planlarında tespit ve yerleşim önerilerini açıklar. Hidrant aralıklarını ve hortum erişimini ayrı kontrol et. İtfaiye erişimi ve bağlantı koşullarını doğrula. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.

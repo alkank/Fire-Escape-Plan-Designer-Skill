@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire department connections
+
+Use the [inlet guide](fep-designer/references/fdc.md) to detect and propose fire department connections (FDCs) on dimensioned site plans. Check apparatus access and the system served by each inlet. Distinguish inlets from hydrants and outlets. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/FDC.svg" width="32" alt="FDC"> Fire department connection | `fdc-existing` | `fdc-proposed` | `fdc-gaps` |
+
 ## Outdoor fire hydrants
 
 Use the [hydrant guide](fep-designer/references/hydrants.md) to identify hydrants and propose locations on dimensioned site plans. Check perimeter spacing and hose reach independently. Verify fire service access and connections. Keep proposals on technical review sheets and require hydraulic verification and authorized engineering approval.
