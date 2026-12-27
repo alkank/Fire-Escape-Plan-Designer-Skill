@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FV • Fire vehicle position in review / İnceleme için itfaiye aracı konumu, own drawing</title>
+<rect x="2" y="2" width="76" height="76" fill="#b11226"/>
+<path d="M10 34H48V58H10ZM51 34H62L70 46V58H51Z" fill="white"/>
+<path d="M55 38H60L65 46H55Z" fill="#b11226"/>
+<path d="M12 27L54 17" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<circle cx="23" cy="60" r="7" fill="white" stroke="#b11226" stroke-width="3"/>
+<circle cx="58" cy="60" r="7" fill="white" stroke="#b11226" stroke-width="3"/>
+</svg>
