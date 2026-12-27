@@ -63,6 +63,15 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Smoke and heat detectors
+
+The [detector guide](fep-designer/references/detectors.md) explains detection, placement and coverage screening by ceiling section. SD and HD are project markers. Calculations require verified device and ceiling data.
+
+| Type | Existing | Proposed | Areas to review |
+|---|---|---|---|
+| <img src="fep-designer/assets/SD.svg" width="32" alt="SD"> Smoke | `smoke-existing` | `smoke-proposed` | `smoke-gaps` |
+| <img src="fep-designer/assets/HD.svg" width="32" alt="HD"> Heat | `heat-existing` | `heat-proposed` | `heat-gaps` |
+
 ## Exit signs and emergency lighting
 
 The [detection and placement guide](fep-designer/references/egress.md) covers sightlines, direction, runtime and illuminance checks. Without photometry, positions are preliminary only.

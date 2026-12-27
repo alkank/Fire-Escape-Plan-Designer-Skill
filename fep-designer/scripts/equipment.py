@@ -6,6 +6,7 @@ from pathlib import Path
 from xml.dom import minidom
 
 from egress import screen
+from detectors import screen_detectors
 from call_points import analyse, num, render, require
 
 
@@ -128,10 +129,15 @@ def run(models,base):
     reports = {}
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
-        report = screen(m) if kind in ("exit","light") else analyse(m,None if kind=="mcp" else evaluate)
+        if kind in ("smoke","heat"):
+            report = screen_detectors(m)
+        elif kind in ("exit","light"):
+            report = screen(m)
+        else:
+            report = analyse(m,None if kind=="mcp" else evaluate)
         review = render(review,m,report,True,kind,not reports)
         # Unavailable devices stay in the review inventory only.
         usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
@@ -141,9 +147,9 @@ def run(models,base):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

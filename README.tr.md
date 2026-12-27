@@ -58,6 +58,15 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Duman ve ısı dedektörleri
+
+[Dedektör kılavuzu](fep-designer/references/dedektorler.md) tarama, aday yerleşim ve tavan bölümü bazında kapsama incelemesini açıklar. SD ve HD teknik proje simgeleridir. Hesap için doğrulanmış cihaz ve tavan verileri gerekir.
+
+| Tür | Mevcut | Öneri | İncelenecek alanlar |
+|---|---|---|---|
+| <img src="fep-designer/assets/SD.svg" width="32" alt="SD"> Duman | `smoke-existing` | `smoke-proposed` | `smoke-gaps` |
+| <img src="fep-designer/assets/HD.svg" width="32" alt="HD"> Isı | `heat-existing` | `heat-proposed` | `heat-gaps` |
+
 ## Acil çıkış levhaları ve acil aydınlatma
 
 [Tarama ve yerleşim kılavuzu](fep-designer/references/yonlendirme.md) görüş mesafesi, yön, çalışma süresi ve aydınlık kontrollerini açıklar. Fotometrik veri olmadan yalnızca ön yerleşim önerilir.

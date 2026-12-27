@@ -11,11 +11,13 @@ LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE
 PATTERNS = {
     "exit": re.compile(r"(?:^|[^A-Z0-9])(?:E00[12]|EXIT[ _-]+SIGN|EMERGENCY[ _-]+EXIT|AC[İI]L[ _-]+(?:[ÇC]IKI[ŞS]|Y[ÖO]NLEND[İI]RME)|[ÇC]IKI[ŞS][ _-]+LEVHASI)(?:$|[^A-Z0-9])",re.I),
     "light": re.compile(r"(?:^|[^A-Z0-9])(?:EL|EMERGENCY[ _-]+(?:LIGHT(?:ING)?|LUMINAIRE)|AC[İI]L[ _-]+(?:DURUM[ _-]+)?AYDINLATMA)(?:$|[^A-Z0-9])",re.I),
+    "smoke": re.compile(r"(?:^|[^A-Z0-9])(?:SD|SMOKE[ _-]+(?:DETECTOR|SENSOR)|DUMAN[ _-]+(?:DE[DT]EKT[ÖO]R[ÜU]?|ALGILAYICI(?:SI)?))(?=$|[^A-Z])",re.I),
+    "heat": re.compile(r"(?:^|[^A-Z0-9])(?:HD|HEAT[ _-]+(?:DETECTOR|SENSOR)|(?:ISI|SICAKLIK)[ _-]+(?:DE[DT]EKT[ÖO]R[ÜU]?|ALGILAYICI(?:SI)?))(?=$|[^A-Z])",re.I),
     "mcp": LABEL,
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = {"smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
 
 
 def scan_dxf(path, allowed, kind):
@@ -61,9 +63,10 @@ def scan_page(args):
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
+    compare = not args.template and args.kind in ("smoke","heat","light")
     refs = [args.template] if args.template else [
         ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
-                                          else [ICONS[args.kind]])]
+                                          else [ICONS[k] for k in ("smoke","heat","light")] if compare else [ICONS[args.kind]])]
     hits = []
     for path in refs:
         if args.template:
@@ -73,6 +76,17 @@ def scan_page(args):
                 ref = raster(doc[0], pdf.Matrix(1, 1))
         for hit in match(img, ref, args):
             hits.append(dict(hit, reference=path.name))
+    if compare:
+        def stronger(hit):
+            x,y,w,h = hit["bbox"]
+            for other in hits:
+                if other["reference"]==hit["reference"] or other["score"]<=hit["score"]:
+                    continue
+                a,b,c,d = other["bbox"]
+                if abs((x+w/2)-(a+c/2)) < min(w,c)/3 and abs((y+h/2)-(b+d/2)) < min(h,d)/3:
+                    return True
+            return False
+        hits = [hit for hit in hits if hit["reference"]==ICONS[args.kind] and not stronger(hit)]
     h,w = img.shape
     return dict(space="pixels from top left", width=w, height=h, page=args.page,
                 dpi=args.dpi if args.source.suffix.lower()==".pdf" else None,

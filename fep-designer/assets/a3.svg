@@ -19,6 +19,12 @@
 <g id="light-gaps" inkscape:groupmode="layer" inkscape:label="Illuminance checks"/>
 <g id="light-existing" inkscape:groupmode="layer" inkscape:label="Existing emergency lighting"/>
 <g id="light-proposed" inkscape:groupmode="layer" inkscape:label="Proposed emergency lighting"/>
+<g id="smoke-gaps" inkscape:groupmode="layer" inkscape:label="Smoke coverage review"/>
+<g id="smoke-existing" inkscape:groupmode="layer" inkscape:label="Existing smoke detectors"/>
+<g id="smoke-proposed" inkscape:groupmode="layer" inkscape:label="Proposed smoke detectors"/>
+<g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Heat coverage review"/>
+<g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Existing heat detectors"/>
+<g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Proposed heat detectors"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">SITE   /   BUILDING   /   FLOOR</text>

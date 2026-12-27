@@ -19,6 +19,12 @@
 <g id="light-gaps" inkscape:groupmode="layer" inkscape:label="Aydınlık kontrolleri"/>
 <g id="light-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil aydınlatma"/>
 <g id="light-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil aydınlatma"/>
+<g id="smoke-gaps" inkscape:groupmode="layer" inkscape:label="Duman kapsama kontrolü"/>
+<g id="smoke-existing" inkscape:groupmode="layer" inkscape:label="Mevcut duman dedektörleri"/>
+<g id="smoke-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen duman dedektörleri"/>
+<g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
+<g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
+<g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">
 <text x="9" y="39" font-size="6" font-weight="bold">TESİS   /   BİNA   /   KAT</text>

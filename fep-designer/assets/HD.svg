@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>HD • Heat detector / Isı dedektörü</title>
+<path d="M22 4H58L76 22V58L58 76H22L4 58V22Z" fill="white" stroke="#913410" stroke-width="5"/>
+<path d="M16 26V54M16 40H34M34 26V54M46 26V54H53Q66 54 66 40T53 26Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#913410" fill="none"/>
+</svg>

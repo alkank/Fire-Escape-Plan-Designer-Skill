@@ -114,7 +114,7 @@ def analyse(m, policy=None):
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +132,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -158,6 +158,12 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="light":
         names = (["Mevcut acil aydınlatma","Önerilen acil aydınlatma","Aydınlık kontrolleri"] if tr else
                  ["Existing emergency lighting","Proposed emergency lighting","Illuminance checks"])
+    if kind=="smoke":
+        names = (["Mevcut duman dedektörleri","Önerilen duman dedektörleri","Duman kapsama kontrolü"] if tr else
+                 ["Existing smoke detectors","Proposed smoke detectors","Smoke coverage review"])
+    if kind=="heat":
+        names = (["Mevcut ısı dedektörleri","Önerilen ısı dedektörleri","Isı kapsama kontrolü"] if tr else
+                 ["Existing heat detectors","Proposed heat detectors","Heat coverage review"])
     for k,label in sorted(zip(layer_ids,names), key=lambda pair: pair[0] != layer_ids[2]):
         if not review and k!=layer_ids[0]:
             continue
@@ -168,6 +174,14 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if review:
         gaps=layers[layer_ids[2]]
         for stage,color,stroke in (("before","#7548ad",2),("after_if_installed","#b34400",1)):
+            for cell in r[stage].get("unresolved", []):
+                x,y,w,h=cell["box_mm"]
+                require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,
+                        "Coverage box outside sheet")
+                rect=element(gaps,"rect",x=x,y=y,width=w,height=h,fill=color,fill_opacity=.13,
+                             stroke=color,stroke_width=.25,data_case=stage,
+                             stroke_dasharray="1 1" if stage=="before" else "none")
+                element(rect,"title").appendChild(doc.createTextNode(cell["zone"]+" / "+cell["reason"]))
             for point in r[stage].get("flags", []):
                 x,y=m["nodes"][point]
                 ring=element(gaps,"circle",cx=x,cy=y,r=7 if stage=="before" else 6,
