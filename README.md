@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Voice alarm loudspeakers
+
+Use the [speaker guide](fep-designer/references/speakers.md) to identify and propose emergency announcement speakers on dimensioned floor plans. Check listener levels, speech intelligibility and line loads for each emergency zone. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/VAS.svg" width="32" alt="VAS"> Voice alarm speaker | `speaker-existing` | `speaker-proposed` | `speaker-gaps` |
+
 ## Fire alarm panels
 
 Use the [panel guide](fep-designer/references/panels.md) to identify main, secondary and repeater panels and propose sites on dimensioned plans. Check monitoring across shifts and main panel capacity. Keep proposals on technical review sheets.

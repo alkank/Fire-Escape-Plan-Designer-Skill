@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Acil anons hoparlörleri
+
+[Hoparlör kılavuzu](fep-designer/references/speakers.tr.md) ölçülü kat planında tespit ve yerleşim önerilerini açıklar. Her anons bölgesinde dinleme noktalarındaki ses düzeyini, konuşma anlaşılırlığını ve hat yüklerini doğrula. Önerileri teknik inceleme paftasında tut.
+
+| Cihaz | Mevcut | Önerilen | İnceleme noktaları |
+|---|---|---|---|
+| <img src="fep-designer/assets/VAS.svg" width="32" alt="VAS"> Acil anons hoparlörü | `speaker-existing` | `speaker-proposed` | `speaker-gaps` |
+
 ## Yangın alarm panelleri
 
 [Panel kılavuzu](fep-designer/references/panels.tr.md) ölçülü planlarda ana, tali ve tekrarlayıcı panellerin tespitini ve yerleşim önerilerini açıklar. Her vardiyada izlemeyi ve ana panel kapasitesini kontrol et. Önerileri teknik inceleme paftasında tut.

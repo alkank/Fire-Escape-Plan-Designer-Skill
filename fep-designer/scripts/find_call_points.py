@@ -9,13 +9,14 @@ LABEL = re.compile(r"(?:^|[^A-Z0-9])(?:F005|MCP|MANUAL[ _-]+CALL[ _-]+POINT|FIRE
 
 
 PATTERNS = {
+    "speaker": re.compile(r"(?:^|[^A-Z0-9])(?:VAS|VA[ _-]?SPK|AAH|AC[İI]L[ _-]+(?:DURUM[ _-]+)?ANONS[ _-]+(?:S[İI]STEM[İI][ _-]+)?HOPARL[ÖO]R(?:[ÜU]|LER[İI])?|(?:VOICE[ _-]+(?:ALARM|EVACUATION)|EMERGENCY[ _-]+(?:PA|ANNOUNCEMENT|VOICE|EVACUATION))[ _-]+(?:LOUD)?SPEAKERS?)(?=$|[^A-Z])",re.I),
     "panel": re.compile(r"(?:^|[^A-Z0-9])(?:FACP|FAP|YAP|YKP|FIRE[ _-]+(?:ALARM[ _-]+)?(?:CONTROL[ _-]+|REPEATER[ _-]+)?PANEL|YANGIN[ _-]+(?:(?:ALARM|ALGILAMA|KONTROL|[İI]HBAR|TEKRARLAYICI)[ _-]+)+(?:PANEL[İI]?|SANTRAL[İI]?)|TEKRARLAYICI[ _-]+PANEL[İI]?)(?=$|[^A-Z])",re.I),
     "tank": re.compile(r"(?:^|[^A-Z0-9])(?:FWT|YSD|FIRE[ _-]*(?:FIGHTING[ _-]+|PROTECTION[ _-]+)?WATER[ _-]+(?:STORAGE[ _-]+)?(?:TANK|RESERVOIR)|YANGIN[ _-]+SU(?:YU)?[ _-]+(?:DEPO(?:SU|LARI)?|TANK(?:I|LARI)?))(?=$|[^A-Z])",re.I),
     "pump": re.compile(r"(?:^|[^A-Z0-9])(?:FP|YP|(?:FIRE|JOCKEY)[ _-]+PUMP|(?:YANGIN|JOKEY)[ _-]+POMPA(?:SI|LARI)?)(?![ _-]+(?:ROOM|ODASI|PANEL|DA[İI]RES[İI]))(?=$|[^A-Z])",re.I),
     "outlet": re.compile(r"(?:^|[^A-Z0-9])(?:FHO|[İI]SAA|LANDING[ _-]+VALVE|(?:STANDPIPE|FIRE[ _-]+(?:DEPARTMENT|BRIGADE|SERVICE))[ _-]+(?:HOSE[ _-]+)?OUTLET|(?:[İI]TFA[İI]YE[ _-]+)?SU[ _-]+ALMA[ _-]+(?:A[ĞG]ZI|A[ĞG]IZLARI|BA[ĞG]LANTI(?:SI|LARI)?))(?=$|[^A-Z])",re.I),
     "fdc": re.compile(r"(?:^|[^A-Z0-9])(?:FDC|[İI]SVB|FIRE[ _-]+(?:DEPARTMENT|BRIGADE)[ _-]+(?:CONNECTION|INLET)|BREECHING[ _-]+INLET|(?:[İI]TFA[İI]YE[ _-]+)?SU[ _-]+VERME[ _-]+(?:BA[ĞG]LANTI(?:SI|LARI)?|A[ĞG]ZI|A[ĞG]IZLARI))(?=$|[^A-Z])",re.I),
     "hydrant": re.compile(r"(?:^|[^A-Z0-9])(?:HYD|FH|HYDRANT|H[İI]DRANT(?:I|LARI)?)(?=$|[^A-Z])",re.I),
-    "sprinkler": re.compile(r"(?:^|[^A-Z0-9])(?:SPK|SPR[İI]NKLER(?:[ _-]+HEAD)?|YA[ĞG]MURLAMA[ _-]+BA[ŞS]LI[ĞG][Iİ])(?=$|[^A-Z])",re.I),
+    "sprinkler": re.compile(r"(?:^|[^A-Z0-9])(?:(?<!VA[ _-])SPK|SPR[İI]NKLER(?:[ _-]+HEAD)?|YA[ĞG]MURLAMA[ _-]+BA[ŞS]LI[ĞG][Iİ])(?=$|[^A-Z])",re.I),
     "siren": re.compile(r"(?:^|[^A-Z0-9])(?:FS|SOUNDER|HORN|S[İI]REN[İI]?)(?=$|[^A-Z])",re.I),
     "strobe": re.compile(r"(?:^|[^A-Z0-9])(?:VAD|STROBE|BEACON|VISUAL[ _-]+ALARM[ _-]+DEVICE|FLA[ŞS][ÖO]R(?:L[ÜU]|[ÜU])?)(?=$|[^A-Z])",re.I),
     "exit": re.compile(r"(?:^|[^A-Z0-9])(?:E00[12]|EXIT[ _-]+SIGN|EMERGENCY[ _-]+EXIT|AC[İI]L[ _-]+(?:[ÇC]IKI[ŞS]|Y[ÖO]NLEND[İI]RME)|[ÇC]IKI[ŞS][ _-]+LEVHASI)(?:$|[^A-Z0-9])",re.I),
@@ -26,7 +27,7 @@ PATTERNS = {
     "ext": re.compile(r"(?:^|[^A-Z0-9])(?:F001|FE|YSC|YSÇ|YSC6|YANGIN[ _-]+(?:T[ÜU]P[ÜU]?|S[ÖO]ND[ÜU]R(?:[ÜU]C[ÜU]|ME[ _-]+(?:C[İI]HAZI|T[ÜU]P[ÜU])))|(?:FIRE[ _-]+)?EXTINGUISHER)(?:$|[^A-Z0-9])",re.I),
     "cab": re.compile(r"(?:^|[^A-Z0-9])(?:F002|YD|FHC|FHR|YANGIN[ _-]+DOLA(?:BI|Bİ|P)|(?:FIRE[ _-]+)?HOSE[ _-]+(?:REEL|CABINET)|FIRE[ _-]+CABINET)(?:$|[^A-Z0-9])",re.I),
 }
-ICONS = {"panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
+ICONS = {"speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke": "SD.svg", "heat": "HD.svg", "exit": "E001.svg", "light": "EL.svg", "mcp": "F005.svg", "ext": "F001.svg", "cab": "F002.svg"}
 
 
 def scan_dxf(path, allowed, kind):
@@ -72,10 +73,10 @@ def scan_page(args):
                                        xy=[(r.x0+r.x1)*scale/2, (r.y0+r.y1)*scale/2]))
     else:
         img = read(args.source)
-    compare = not args.template and args.kind in ("panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
+    compare = not args.template and args.kind in ("speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")
     refs = [args.template] if args.template else [
         ICON.with_name(name) for name in (["E001.svg","E002.svg"] if args.kind=="exit"
-                                          else [ICONS[k] for k in ("panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
+                                          else [ICONS[k] for k in ("speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat","light")] if compare else [ICONS[args.kind]])]
     hits = []
     for path in refs:
         if args.template:

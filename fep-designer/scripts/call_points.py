@@ -114,7 +114,7 @@ def analyse(m, policy=None):
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +132,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -167,6 +167,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="panel":
         names = (["Mevcut yangın alarm panelleri","Önerilen yangın alarm panelleri","Panel izleme ve yerleşim kontrolleri"] if tr else
                  ["Existing fire alarm panels","Proposed fire alarm panels","Panel monitoring and site checks"])
+    if kind=="speaker":
+        names = (["Mevcut acil anons hoparlörleri","Önerilen acil anons hoparlörleri","Duyulabilirlik ve konuşma anlaşılırlığı"] if tr else
+                 ["Existing voice alarm speakers","Proposed voice alarm speakers","Audibility and speech intelligibility"])
     if kind=="tank":
         names = (["Mevcut yangın su depoları","Önerilen yangın su depoları","Yangın suyu rezervi ve yerleşim kontrolleri"] if tr else
                  ["Existing fire water tanks","Proposed fire water tanks","Fire water reserve and site checks"])
