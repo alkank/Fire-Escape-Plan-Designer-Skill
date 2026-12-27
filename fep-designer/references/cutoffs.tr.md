@@ -23,7 +23,7 @@ Bu modeli doldurmak için hiçbir şalteri veya vanayı çalıştırma. Devreler
 
 - Bu metinler yürüme mesafesi ve ana şalter için genel bir yer vermez. Jeneratör, kesintisiz güç kaynağı ve batarya için kesme noktası da yazmaz. Program bunu kendi güvenlik kontrolü olarak ister, çünkü şebeke kesildikten sonra bu kaynaklar devreleri enerjili tutabilir.
 - Ana vananın yerini gaz şirketleri belirler. Bir [şartname](https://udas.com.tr/wp-content/uploads/2020/11/Dogal-gaz-ic-tesisat-sartnamesi.pdf) vanayı bina dışında, ana girişe yakın ve 180–210 cm yükseklikte ister. Kendi şirketinin şartnamesini oku ve gas_outside ile gas_height_cm alanlarını doldur.
-- Gaz dedektörleri ve onlara bağlı otomatik vanalar burada kontrol edilmez.
+- Gaz dedektörleri ve onlara bağlı otomatik vanalar için [gaz algılama kılavuzunu](gas-detection.tr.md) kullan.
 - 2026 kuralları 1 Ocak 2028'de başlar. regulation 2007 iken program güneş paneli ayrıntılarını yalnızca sen girersen kontrol eder.
 
 Türkiye dışında özel alanlar yalnızca girildiğinde kontrol edilir. Örnek olarak [2023 National Electrical Code](https://nyeia.com/2023-national-electrical-code-article-230-85-emergency-disconnects/) konutlarda dışarıda, binanın üzerinde veya binadan görülen bir acil kesici ister.

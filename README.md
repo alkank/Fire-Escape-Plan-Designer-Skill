@@ -136,6 +136,14 @@ Use the [cut-off guide](fep-designer/references/cutoffs.md) for electricity, gas
 |---|---|---|---|
 | <img src="fep-designer/assets/CUT.svg" width="32" alt="Cut-off"> Cut-off points | `cutoff-existing` | `cutoff-proposed` | `cutoff-gaps` |
 
+## Gas detection and automatic shut-off
+
+Use the [gas detection guide](fep-designer/references/gas-detection.md) for gas detectors and automatic shut-off valves in boiler rooms, kitchens and LPG stations. Check gas type, height, distance to leak points and control links. Mark leak points without cover red and propose the fewest screened devices.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/GD.svg" width="32" alt="Gas detector"> <img src="fep-designer/assets/GV.svg" width="32" alt="Automatic gas valve"> Gas detectors and valves | `gas-existing` | `gas-proposed` | `gas-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

@@ -23,7 +23,7 @@ Never operate a switch or valve to fill in this model. Take the circuits from th
 
 - These texts give no walking distance and no general place for the main breaker. They also name no cut-off for generators, UPS units and batteries. The program asks for one as its own safety check, because these supplies can keep circuits live after the mains is off.
 - Gas companies set the place of the main valve. One [specification](https://udas.com.tr/wp-content/uploads/2020/11/Dogal-gaz-ic-tesisat-sartnamesi.pdf) asks for a valve outside, near the main entrance, at 180 to 210 cm. Read the one of your company and enter gas_outside and gas_height_cm.
-- Gas detectors and automatic valves tied to them are not checked here.
+- Study gas detectors and the automatic valves tied to them with the [gas detection guide](gas-detection.md).
 - The 2026 rules start on 1 January 2028. With regulation 2007 the program checks solar details only when you enter them.
 
 Outside Türkiye the special fields are checked only when entered. As an example, the [2023 National Electrical Code](https://nyeia.com/2023-national-electrical-code-article-230-85-emergency-disconnects/) asks for an emergency disconnect outdoors at dwellings, on or within sight of the building.

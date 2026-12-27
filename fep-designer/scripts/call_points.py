@@ -853,10 +853,103 @@ def draw_cutoffs(element,doc,layers,m,r,stage,tr,vb):
               "#b34400",text_anchor="start")
 
 
+GAS_ROOMS = {"boiler":("Kazan dairesi","Boiler room"),"kitchen":("Mutfak","Kitchen"),"generator":("Jeneratör odası","Generator room"),
+             "dispenser":("LPG dispenseri","LPG dispenser"),"tank":("LPG tankı","LPG tank"),"other":("Gazlı mahal","Room with gas")}
+GAS_CHECKS = {
+    "works":("çalışmıyor","not working"),"ex":("patlama korumasız","not explosion protected"),"gas":("yanlış gaz türü","wrong gas type"),
+    "height":("yükseklik uygun değil","wrong height"),"vent":("üst menfezin altında","below the upper vent"),"threshold":("alarm eşiği yüksek","alarm level too high"),
+    "near":("kaçak noktasına çok yakın","too close to the leak point"),"fail_closed":("elektrik kesilince kapanmıyor","stays open without power"),
+    "outside":("mahallin içinde","inside the room"),"reset":("elle kurma yok","no manual reset"),"remote":("uzaktan kapanmıyor","no remote closing"),
+    "entrance":("bina girişinde değil","not at the building entrance"),"count":("dedektör eksik","too few detectors"),
+    "coverage":("algılanmayan kaçak noktası","leak point not covered"),"valve":("otomatik gaz kesme yok","no automatic shut-off"),
+    "ventilation":("havalandırma yok","no ventilation"),"alarm":("alarm duyulmuyor","alarm not heard"),
+    "integrated":("entegre alarm cihazı yok","no integrated alarm unit"),"power_cut":("elektrik kesilmiyor","power not cut"),
+    "lpg_basement":("bodrumda LPG","LPG in basement")}
+
+
+def draw_gas(element,doc,layers,m,r,stage,tr,vb):
+    """Draw rooms, leak points, detector reach and valve links. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "rooms" not in result or after and not r["proposed"]:
+        return
+    fine,new,wrong,plain = "#006b47","#1f5fa8","#c00000","#4a4a4a"
+    layer,gaps = layers["gas-proposed" if after else "gas-existing"],layers["gas-gaps"]
+    side,spots = 0 if tr else 1,m.get("label_mm",{})
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Gas label clipped")
+        anchor = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":anchor,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.2f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [GAS_CHECKS[v][side] for v in found]
+    if not after:
+        for k,room in m["rooms"].items():
+            state = result["rooms"][k]
+            color = wrong if state["issues"] else fine if state["required"] else plain
+            element(layer,"polygon",points=" ".join(f"{x},{y}" for x,y in room["outline_mm"]),fill=color,fill_opacity=.05,
+                    stroke=color,stroke_width=.7,data_room=k,data_case=stage)
+            xs,ys = zip(*room["outline_mm"])
+            x,y = spots.get(k,[(min(xs)+max(xs))/2,max(ys)+5])
+            name = GAS_ROOMS[room["type"]][side]+" • "+(("doğalgaz" if tr else "natural gas") if room["gas"]=="natural" else "LPG")
+            if state["required"]:
+                name += (" • dedektör " if tr else " • detectors ")+f"{len(state['detectors'])}/{state['needed']}"
+            else:
+                name += " • zorunluluk bulunmadı" if tr else " • no duty found"
+            for i,t in enumerate([name]+words(state["issues"])):
+                write(layer,x,y+4.5*i,t,wrong if i else color,data_room=k)
+    for k in r["proposed"] if after else r["credited"]:
+        d,bad = m["devices"][k],words(result["devices"][k])
+        x,y = m["nodes"][k]
+        color = new if after else wrong if bad else fine
+        if d["type"]=="detector":
+            element(layer,"circle",cx=x,cy=y,r=round(m["criteria"]["max_distance_m"]*1000/m["scale_denominator"],3),fill="none",stroke=color,
+                    stroke_width=.4,stroke_dasharray="2 1.5",data_case=stage,data_reach=k)
+            text = f"{k} {show(d['height_cm'])} cm"
+        else:
+            text = k+(" otomatik vana" if tr else " automatic valve")
+        x,y = m.get("marker_mm",{}).get(k,[x,y])
+        x,y = spots.get(k,[x,y+15 if after else y-7-4.5*len(bad)])
+        for i,t in enumerate([text]+bad):
+            write(layer,x,y+4.5*i,t,wrong if i else color,data_device=k)
+    # Control links. Only new ones are drawn for the proposal.
+    active = r["credited"]+(r["proposed"] if after else [])
+    for v in active:
+        for d in active:
+            if m["devices"][v]["type"]=="valve" and m["devices"][d]["type"]=="detector" and (not after or {v,d}&set(r["proposed"])) and \
+                    (d in m["devices"][v].get("detectors",[]) or v in m["devices"][d].get("valves",[])):
+                (x,y),(xx,yy) = m["nodes"][d],m["nodes"][v]
+                element(layer,"path",d=f"M{x} {y}Q{(x+xx)/2} {(y+yy)/2+(14 if after else 9)} {xx} {yy}",fill="none",stroke=new if after else fine,
+                        stroke_width=.6,stroke_dasharray="1 1",data_case=stage,data_link=d+"-"+v)
+    for k,v in result["leaks"].items():
+        lost = k in result["undetected"]
+        if after and v==r["before"]["leaks"][k]:
+            continue
+        x,y = m["leaks"][k]["at_mm"]
+        color = wrong if lost else new if after else fine
+        s = 1.8
+        element(gaps if lost else layer,"path",d=f"M{x-s} {y-s}L{x+s} {y+s}M{x-s} {y+s}L{x+s} {y-s}",stroke=color,stroke_width=.9,
+                data_case=stage,data_leak=k)
+        x,y = spots.get(k+"-after" if after else k,[x,y+(11 if after else 6)])
+        write(gaps if lost else layer,x,y,k+(f" {show(v['distance_m'])} m" if v["detector"] else ""),color,data_leak=k)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    duty = [v for v in result["rooms"].values() if v["required"]]
+    bad = sum(bool(v["issues"]) for v in duty)
+    points = sum(result["rooms"][v["room"]]["required"] for v in m["leaks"].values())
+    text = (f"{title}: eksik mahal {bad}/{len(duty)} • algılanmayan kaçak noktası {len(result['undetected'])}/{points}" if tr else
+            f"{title}: rooms with faults {bad}/{len(duty)} • leak points not covered {len(result['undetected'])}/{points}")
+    left = sorted({i for v in duty for i in v["issues"]}) if after else []
+    x,y = m["review_label"]
+    write(gaps,x,y+(12 if after else 6)," • ".join([text]+words(left)),wrong if bad else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -874,7 +967,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -939,6 +1032,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="cutoff":
         names = (["Mevcut enerji ve gaz kesme noktaları","Önerilen kesme noktaları","Kesilemeyen kaynaklar"] if tr else
                  ["Existing power and gas cut-offs","Proposed cut-offs","Supplies that stay live"])
+    if kind=="gas":
+        names = (["Mevcut gaz dedektörleri ve otomatik vanalar","Önerilen gaz dedektörleri ve vanalar","Gaz algılama ve kesme eksikleri"] if tr else
+                 ["Existing gas detectors and automatic valves","Proposed gas detectors and valves","Gas detection and shut-off shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -1006,6 +1102,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="cutoff":
                 color="#c00000"
                 draw_cutoffs(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="gas":
+                color="#c00000"
+                draw_gas(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,
@@ -1077,6 +1176,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
                 require(code in ("E001","E002"), "Confirm exit pictogram")
                 icon=minidom.parse(str(ICON.with_name(code+".svg"))).documentElement
                 element(g,"title").appendChild(doc.createTextNode(k+" / "+m["devices"][k]["direction"]))
+            if kind=="gas":
+                valve=m.get("devices",{}).get(k,{}).get("type")=="valve"
+                icon=minidom.parse(str(ICON.with_name("GV.svg" if valve else "GD.svg"))).documentElement
             sign=doc.importNode(icon,True)
             for meta in list(sign.getElementsByTagName("sodipodi:namedview")):
                 sign.removeChild(meta)

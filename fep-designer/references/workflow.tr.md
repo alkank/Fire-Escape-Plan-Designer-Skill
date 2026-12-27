@@ -65,6 +65,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Kesme noktaları kılavuzu](cutoffs.tr.md) elektrik, gaz, jeneratör, kesintisiz güç kaynağı, batarya, güneş paneli ve araç şarjı içindir. Kesilemeyen kaynakları kırmızı yaz, yangın pompasını veya başka bir acil yükü de durduran noktaları bul ve en az sayıda incelenmiş nokta öner.
 
+## Gaz algılama ve otomatik gaz kesme
+
+[Gaz algılama kılavuzu](gas-detection.tr.md) kazan dairesi, mutfak ve LPG istasyonlarındaki gaz dedektörleri ile otomatik kesme vanaları içindir. Gaz türünü, yüksekliği, kaçak noktalarına mesafeyi ve kumanda bağlantılarını kontrol et. Algılanmayan kaçak noktalarını kırmızıyla işaretle ve en az sayıda incelenmiş cihaz öner.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.
