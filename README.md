@@ -168,6 +168,10 @@ After the analyses, use the [quantity take-off guide](fep-designer/references/ta
 
 After the analyses, use the [report guide](fep-designer/references/report.md) to list all floors in one printable HTML report: open shortfalls, shortfalls that proposals close, advice, manual checks, unverified data and checks not made, each with the measured value, limit and article. It is a pre-check, never a certificate. Leave the review block to the engineer.
 
+## Evacuation simulation
+
+After the travel, width and stair analyses, use the [simulation guide](fep-designer/references/simulation.md) to estimate when each floor and the building are empty. Test the loss of each exit, show queues, compare candidate exits and play the evacuation on the plan. Get start times and the available time from the engineer. It is an estimate, never a certificate.
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).
