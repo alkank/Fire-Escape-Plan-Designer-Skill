@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Outdoor fire hydrants
+
+Use the [hydrant guide](fep-designer/references/hydrants.md) to identify hydrants and propose locations on dimensioned site plans. Check perimeter spacing and hose reach independently. Verify fire service access and connections. Keep proposals on technical review sheets and require hydraulic verification and authorized engineering approval.
+
+| Device | Existing | Proposed | Review areas |
+|---|---|---|---|
+| <img src="fep-designer/assets/HYD.svg" width="32" alt="HYD"> Fire hydrant | `hydrant-existing` | `hydrant-proposed` | `hydrant-gaps` |
+
 ## Sprinkler heads
 
 Use the [sprinkler guide](fep-designer/references/sprinklers.md) to locate heads on dimensioned plans and propose missing heads on verified rectangular layouts. Check spacing, wall distances and area per head against project limits. Require separate hydraulic verification and authorized engineering approval. Keep proposals on technical review sheets.

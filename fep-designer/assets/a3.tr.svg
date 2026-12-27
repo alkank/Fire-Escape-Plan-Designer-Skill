@@ -25,14 +25,17 @@
 <g id="siren-gaps" inkscape:groupmode="layer" inkscape:label="Duyulabilirlik kontrolü"/>
 <g id="strobe-gaps" inkscape:groupmode="layer" inkscape:label="Görsel uyarı kontrolü"/>
 <g id="sprinkler-gaps" inkscape:groupmode="layer" inkscape:label="Sprinkler yerleşim kontrolü"/>
+<g id="hydrant-gaps" inkscape:groupmode="layer" inkscape:label="Hidrant erişimi ve aralıkları"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın sirenleri"/>
 <g id="strobe-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın flaşörleri"/>
 <g id="sprinkler-existing" inkscape:groupmode="layer" inkscape:label="Mevcut sprinkler başlıkları"/>
+<g id="hydrant-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın hidrantları"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın sirenleri"/>
 <g id="strobe-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın flaşörleri"/>
 <g id="sprinkler-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen sprinkler başlıkları"/>
+<g id="hydrant-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın hidrantları"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
 <g id="guides" font-size="4.5">

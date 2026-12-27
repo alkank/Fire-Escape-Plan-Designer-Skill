@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Dış yangın hidrantları
+
+[Hidrant kılavuzu](fep-designer/references/hidrantlar.md) ölçülü vaziyet planlarında tespit ve yerleşim önerilerini açıklar. Hidrant aralıklarını ve hortum erişimini ayrı kontrol et. İtfaiye erişimi ve bağlantı koşullarını doğrula. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.
+
+| Cihaz | Mevcut | Önerilen | Kontrol alanları |
+|---|---|---|---|
+| <img src="fep-designer/assets/HYD.svg" width="32" alt="HYD"> Yangın hidrantı | `hydrant-existing` | `hydrant-proposed` | `hydrant-gaps` |
+
 ## Sprinkler başlıkları
 
 [Sprinkler kılavuzu](fep-designer/references/sprinkler.tr.md) ölçülü planlarda başlık tespitini ve doğrulanmış dikdörtgen yerleşimlerde eksik başlık önerilerini açıklar. Başlık aralığını, duvar mesafesini ve başlık başına alanı proje sınırlarıyla karşılaştır. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir. Önerileri teknik inceleme paftasında tut.

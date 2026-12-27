@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Dış yangın hidrantları
+
+[Hidrant kılavuzu](hidrantlar.md) ölçülü vaziyet planlarında tespit ve yerleşim önerilerini açıklar. Hidrant aralıklarını ve hortum erişimini ayrı kontrol et. İtfaiye erişimi ve bağlantı koşullarını doğrula. Önerileri teknik inceleme paftasında tut. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir.
+
 ## Sprinkler başlıkları
 
 [Sprinkler kılavuzu](sprinkler.tr.md) ölçülü planlarda başlık tespitini ve doğrulanmış dikdörtgen yerleşimlerde eksik başlık önerilerini açıklar. Başlık aralığını, duvar mesafesini ve başlık başına alanı proje sınırlarıyla karşılaştır. Hidrolik hesap ve yetkili mühendis onayı ayrıca gereklidir. Önerileri teknik inceleme paftasında tut.
