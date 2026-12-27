@@ -58,6 +58,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## İtfaiye su alma ağızları
+
+[Su alma ağzı kılavuzu](fep-designer/references/outlets.tr.md) ölçülü kat planlarında tespit, yerleşim önerisi ve güzergâh boyunca erişim kontrolünü açıklar. Su alma ağızlarını su verme bağlantılarından, hidrantlardan ve yangın dolaplarından ayrı doğrula. Önerileri teknik inceleme paftasında tut.
+
+| Cihaz | Mevcut | Önerilen | İncelenecek alanlar |
+|---|---|---|---|
+| <img src="fep-designer/assets/FHO.svg" width="32" alt="FHO"> İtfaiye su alma ağzı | `outlet-existing` | `outlet-proposed` | `outlet-gaps` |
+
 ## İtfaiye su verme bağlantıları
 
 [Bağlantı kılavuzu](fep-designer/references/fdc.tr.md) ölçülü vaziyet planlarında tespit, yerleşim önerisi ve araç erişimi kontrolünü açıklar. Su verme ağızlarını hidrantlardan ve su alma ağızlarından ayrı doğrula. Her bağlantının beslediği sistemi kontrol et. Önerileri teknik inceleme paftasında tut.

@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), fire department connections (FDC), outdoor fire hydrants, sprinkler heads, smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, itfaiye su verme bağlantıları, yangın hidrantları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın alarm sirenleri ve flaşörleri, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
+description: Design, revise or review fire escape plans, evacuation maps and floor or room signs from dimensioned architectural drawings. Use for ISO 23601 layout checks, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), standpipe hose outlets, fire department connections (FDC), outdoor fire hydrants, sprinkler heads, smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, itfaiye su alma ağızları, itfaiye su verme bağlantıları, yangın hidrantları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın alarm sirenleri ve flaşörleri, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -35,6 +35,10 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 - Match site, building, floor, drawing revision, page, panel ID, mounting position and viewing direction. Compare extracted labels to the rendered drawing. Ask only for consequential gaps and continue independent work.
 - Record the source of each exit, route, stair, alarm, equipment point and assembly area. Hold conflicting or uncertain items for confirmation. Never infer exits from ordinary doors. Use only documented or site-confirmed routes. If unknown, supply a base drawing without directions.
 - Mark every unverified real plan **DRAFT • DO NOT POST UNTIL VERIFIED ON SITE**. For examples based on supplied dimensioned plans mark every page **EXAMPLE • NOT FOR ACTUAL USE**.
+
+## Fire service standpipe outlets
+
+Use the [outlet guide](references/outlets.md) to detect standpipe hose outlets, propose sites and check reach along measured floor routes. Verify outlets separately from fire department inlets, hydrants and hose cabinets. Keep proposals on technical review sheets.
 
 ## Fire department connections
 

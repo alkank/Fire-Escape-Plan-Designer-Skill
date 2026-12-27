@@ -63,6 +63,14 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire service standpipe outlets
+
+Use the [outlet guide](fep-designer/references/outlets.md) to detect standpipe hose outlets, propose sites and check reach along measured floor routes. Verify outlets separately from fire department inlets, hydrants and hose cabinets. Keep proposals on technical review sheets.
+
+| Device | Existing | Proposed | Review areas |
+|---|---|---|---|
+| <img src="fep-designer/assets/FHO.svg" width="32" alt="FHO"> Standpipe hose outlet | `outlet-existing` | `outlet-proposed` | `outlet-gaps` |
+
 ## Fire department connections
 
 Use the [inlet guide](fep-designer/references/fdc.md) to detect and propose fire department connections (FDCs) on dimensioned site plans. Check apparatus access and the system served by each inlet. Distinguish inlets from hydrants and outlets. Keep proposals on technical review sheets.
