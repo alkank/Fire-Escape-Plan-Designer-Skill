@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans from dimensioned drawings. Use for evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, fire alarm panels and repeaters, fire water tanks, fire pumps, standpipe hose outlets, fire department connections (FDC), outdoor fire hydrants, sprinkler heads, smoke and heat detectors, alarm sirens, sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, yangın tüpleri, dolapları ve ihbar butonları, acil anons santralleri ve hoparlörleri, yangın alarm panelleri, tekrarlayıcı paneller, yangın su depoları, yangın pompaları, itfaiye su alma ağızları, itfaiye su verme bağlantıları, yangın hidrantları, sprinkler başlıkları, duman ve ısı dedektörleri, yangın alarm sirenleri ve flaşörleri, acil çıkış yönlendirme levhaları, acil aydınlatma armatürleri ve tatbikat analizi.
+description: Design or review ISO 23601 escape plans: travel distance, dead ends, occupant load, exit widths, escape stairs, compartments, fire doors, smoke exhaust, pressurisation, assembly areas, extinguishers (F001), fire blankets, hose cabinets, reels (F002), manual call points (F005), voice alarm (VACIE), speakers, alarm panels, tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke, heat detectors, sounders, strobes, exit signs, emergency lighting, refuges, accessibility, AEDs, power and gas cut-offs, gas detectors and drills. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, toplanma alanı, engelli erişimi, OED, elektrik ve gaz kesme, gaz algılama, yangın tüpleri, battaniyeleri, dolapları, ihbar butonları, acil anons, alarm panelleri, su depoları, pompalar, itfaiye ağızları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, çıkış levhaları, acil aydınlatma ve tatbikat.
 ---
 
 # Fire Escape Plan Designer
@@ -35,6 +35,54 @@ Before creating, revising, reviewing or simulating a plan, inspect a user-suppli
 - Match site, building, floor, drawing revision, page, panel ID, mounting position and viewing direction. Compare extracted labels to the rendered drawing. Ask only for consequential gaps and continue independent work.
 - Record the source of each exit, route, stair, alarm, equipment point and assembly area. Hold conflicting or uncertain items for confirmation. Never infer exits from ordinary doors. Use only documented or site-confirmed routes. If unknown, supply a base drawing without directions.
 - Mark every unverified real plan **DRAFT • DO NOT POST UNTIL VERIFIED ON SITE**. For examples based on supplied dimensioned plans mark every page **EXAMPLE • NOT FOR ACTUAL USE**.
+
+## Travel distance and dead-end corridors
+
+Use the [travel guide](references/travel.md) to measure routes on dimensioned plans. Check one-way travel, two-way travel and dead-end corridors against the applicable limits. Show existing and proposed routes on separate layers, mark exceedances red and propose alternate exits from screened positions. Keep proposals on technical review sheets.
+
+## Exit count and widths
+
+Use the [width guide](references/width.md) to calculate occupant load and check exit count, clear widths, load split and door conditions. Mark shortfalls red and propose additional exits from screened positions. Keep proposals on technical review sheets.
+
+## Escape stairs
+
+Use the [stair guide](references/stairs.md) to check escape stairs over all floors. The most crowded floor governs the flights below it. Check count, capacity, continuity, steps, landings, enclosure and discharge. Mark shortfalls red and propose additional stairs from screened positions. Keep proposals on technical review sheets.
+
+## Fire compartments and fire doors
+
+Use the [compartment guide](references/compartments.md) to check compartment areas, enclosing walls, slabs, fire doors and other openings on a floor. Failed walls and doors join the spaces on both sides. Mark shortfalls red and propose dividing walls from screened positions. Keep proposals on technical review sheets.
+
+## Smoke exhaust and pressurisation
+
+Use the [smoke control guide](references/smoke-control.md) to check smoke exhaust in car parks, storage and other spaces, vents in stairs and lift shafts, and pressurisation fans. Compare the airflow with the required value, mark shortfalls red and propose systems from screened positions. For Türkiye choose the 2007 or the 2026 regulation.
+
+## Assembly areas
+
+Use the [assembly area guide](references/assembly.md) on a site plan to check whether everyone leaving the exits reaches a safe area with enough room. Check the distance from buildings and hazards, outdoor routes, signs and the headcount. Mark shortfalls red, redistribute people and propose areas from screened positions. Turkish rules set no distance or area per person, so record the basis of the values used.
+
+## Accessible routes and refuges
+
+Use the [access guide](references/access.md) for people who cannot use stairs. Check step-free routes, door widths, ramps, refuge spaces, signs, help calls and the evacuation method on each floor. Mark obstacles red and propose refuges from screened positions. Record numbers only, never names or medical details.
+
+## First aid points and AEDs
+
+Use the [first aid guide](references/first-aid.md) for AEDs and first aid points. Check walking time or distance, the number of AEDs for the building type, first aiders, access, signs and readiness. Mark route parts beyond the limit red and propose the fewest screened positions.
+
+## Power and gas cut-off points
+
+Use the [cut-off guide](references/cutoffs.md) for electricity, gas, generator, UPS, battery, solar and vehicle charging cut-offs. List supplies that stay live in red, find switches that also stop fire pumps or other emergency loads, and propose the fewest screened points.
+
+## Gas detection and automatic shut-off
+
+Use the [gas detection guide](references/gas-detection.md) for gas detectors and automatic shut-off valves in boiler rooms, kitchens and LPG stations. Check gas type, height, distance to leak points and control links. Mark leak points without cover red and propose the fewest screened devices.
+
+## Fire blankets
+
+Use the [fire blanket guide](references/fire-blankets.md) for blankets near hobs, benches and similar small risks. Check room, walk, size, oil limit and condition. Mark risks without a suitable blanket red and propose the fewest screened positions. No requirement for blankets was found in the Turkish fire regulations.
+
+## Fire regulation in Türkiye
+
+A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](references/equipment.md#fire-regulation-in-türkiye).
 
 ## Voice alarm controllers
 

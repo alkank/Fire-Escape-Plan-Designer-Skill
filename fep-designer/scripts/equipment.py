@@ -1,4 +1,4 @@
-"""Screen fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
+"""Screen travel distances, exit widths, escape stairs, fire compartments, smoke control, assembly areas, step-free routes, refuges, AEDs, first aid points, power and gas cut-offs, gas detection, fire blankets, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
 import argparse
 from decimal import Decimal as D, ROUND_CEILING
 import json
@@ -6,6 +6,17 @@ from pathlib import Path
 from xml.dom import minidom
 
 from egress import screen
+from travel import screen_travel
+from access import screen_access
+from first_aid import screen_first_aid
+from cutoffs import screen_cutoffs
+from gas_detection import screen_gas_detection
+from blankets import screen_blankets
+from assembly import screen_assembly
+from compartments import screen_compartments
+from smoke_control import screen_smoke_control
+from stairs import screen_stairs
+from width import screen_width
 from vacie import screen_vacie
 from speakers import screen_speakers
 from panels import screen_panels
@@ -17,13 +28,19 @@ from hydrants import screen_hydrants
 from sprinklers import screen_sprinklers
 from alarms import screen_alarms
 from detectors import screen_detectors
-from call_points import analyse, num, render, require
+from call_points import analyse, is_2026, num, render, require
 
 
 def quantity(m):
     if m["country"] != "TR":
         n = m["required_count"]
         require(type(n) is int and n >= 0, "Check the applicable minimum")
+        return n
+    if is_2026(m):
+        # Article 101 leaves the count and spacing to TS ISO/TS 11602-1.
+        n = m.get("required_count")
+        require(type(n) is int and n > 0 and isinstance(m.get("count_basis"),str) and m["count_basis"].strip(),
+                "Give the count from TS ISO/TS 11602-1 and its basis")
         return n
     require(num(m["limit_m"]) <= 25, "Check extinguisher access limit")
     area = num(m["construction_area_m2"])
@@ -128,7 +145,7 @@ def evaluate(m, measure):
                 excluded=sorted(set(existing)-set(credited)),proposed=proposed,
                 site_checks=checks if ext else m.get("site_checks",{}),
                 basis={k:m[k] for k in ("country","hazard","construction_area_m2","agent_basis",
-                       "compartment","hose_type","hose_length_m","spacing_m","runs","reels",
+                       "required_count","count_basis","compartment","hose_type","hose_length_m","spacing_m","runs","reels",
                        "sprinkler_protected","fire_service_outlets_on_floors","extended_spacing_verified")
                        if k in m},before=before,after_if_installed=after)
 
@@ -139,10 +156,33 @@ def run(models,base):
     reports = {}
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
-        if kind=="vacie":
+        require(is_2026(m)==is_2026(models[0]),"Use one fire regulation per sheet")
+        if kind=="travel":
+            report = screen_travel(m)
+        elif kind=="width":
+            report = screen_width(m)
+        elif kind=="stairs":
+            report = screen_stairs(m)
+        elif kind=="compartment":
+            report = screen_compartments(m)
+        elif kind=="smokecontrol":
+            report = screen_smoke_control(m)
+        elif kind=="assembly":
+            report = screen_assembly(m)
+        elif kind=="access":
+            report = screen_access(m)
+        elif kind in ("aed","aid"):
+            report = screen_first_aid(m)
+        elif kind=="cutoff":
+            report = screen_cutoffs(m)
+        elif kind=="gas":
+            report = screen_gas_detection(m)
+        elif kind=="blanket":
+            report = screen_blankets(m)
+        elif kind=="vacie":
             report = screen_vacie(m)
         elif kind=="speaker":
             report = screen_speakers(m)
@@ -169,18 +209,34 @@ def run(models,base):
             report = screen(m)
         else:
             report = analyse(m,None if kind=="mcp" else evaluate)
+        if m["country"]=="TR":
+            report["regulation"] = m.get("regulation","2007")
         review = render(review,m,report,True,kind,not reports)
         # Unavailable devices stay in the review inventory only.
         usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
         draft = render(draft,m,usable,False,kind)
         reports[kind] = report
+    if {"travel","width"}<=set(reports):
+        require(set(reports["travel"]["credited"])==set(reports["width"]["credited"]),
+                "Credit the same exits for travel and width")
+    if {"width","stairs"}<=set(reports) and "persons" in reports["width"] and "floors" in reports["stairs"]["before"]:
+        w,s = reports["width"],reports["stairs"]
+        require(w["basis"]["scope"]!="floor" or w["floor"]!=s["floor"] or
+                all(abs(f["persons"]-w["persons"])<=.02 for f in s["before"]["floors"] if f["id"]==s["floor"]),
+                "Use the same floor load for widths and stairs")
+    if {"stairs","smokecontrol"}<=set(reports) and all("basis" in reports[k] for k in ("stairs","smokecontrol")):
+        known = reports["stairs"]["basis"]["stairs"]
+        for k,s in reports["smokecontrol"]["before"]["shafts"].items():
+            if s["type"]=="stair" and "ventilation" in known.get(k,{}):
+                require((known[k]["ventilation"]=="pressurised")==bool(s["pressurised_by"]),
+                        "Give the same pressurisation in the stair and smoke control models: "+k)
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","smokecontrol-gaps","assembly-gaps","access-gaps","aed-gaps","aid-gaps","cutoff-gaps","gas-gaps","blanket-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","smokecontrol-existing","assembly-existing","access-existing","aed-existing","aid-existing","cutoff-existing","gas-existing","blanket-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

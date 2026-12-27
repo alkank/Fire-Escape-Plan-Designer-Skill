@@ -2,7 +2,7 @@
 
 Bu katmanları mühendislik incelemesinde kullan. Kullanıcıya asılacak planda cihazları yalnızca onaylı kapsam gerektiriyorsa göster. SD (duman) ve HD (ısı) proje simgeleridir. Onaylı lejantla eşleştir ve açıklamalarını ekle.
 
-Türkiye için [Madde 75 ve Ek 7](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf#page=39) kapsamında kullanım, bina yüksekliği, alan, algılama stratejisi ve istisnaları kontrol et. Yerleşimde geçerli TS EN 54-14 sürümünü, onaylı projeyi ve üretici sınırlarını kaydet. ISO 23601'i planın sunumu için kullan. Duman algılaması uygun değilse otomatik olarak ısı dedektörüne geçme.
+Türkiye için [Madde 75 ve Ek 7](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf#page=39) kapsamında kullanım, bina yüksekliği, alan, algılama stratejisi ve istisnaları kontrol et. Yerleşimde geçerli TS EN 54-14 sürümünü, onaylı projeyi ve üretici sınırlarını kaydet. ISO 23601'i planın sunumu için kullan. Duman algılaması uygun değilse otomatik olarak ısı dedektörüne geçme. 2026 yönetmeliğine tabi projede [ekipman tablosuna](ekipman.md#türkiye-yangın-yönetmeliği) bak.
 
 ## Tespit ve hazırlık
 

@@ -29,6 +29,54 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Kaçış mesafesi ve çıkmaz koridorlar
+
+[Mesafe kılavuzu](travel.tr.md) ölçülü planlarda güzergâh ölçümünü açıklar. Tek yön, iki yön ve çıkmaz koridor uzaklıklarını geçerli sınırlarla karşılaştır. Mevcut ve önerilen güzergâhları ayrı katmanlarda göster, aşımları kırmızıyla işaretle ve incelenmiş konumlardan alternatif çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+## Çıkış sayısı ve genişlikleri
+
+[Genişlik kılavuzu](width.tr.md) kullanıcı yükü hesabını açıklar. Çıkış sayısını, temiz genişlikleri, yük dağılımını ve kapı koşullarını denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+## Kaçış merdivenleri
+
+[Merdiven kılavuzu](stairs.tr.md) bütün katların kaçış merdivenlerini kapsar. Alttaki kolların gereğini en kalabalık kat belirler. Sayıyı, kapasiteyi, sürekliliği, basamak ve sahanlıkları, korunumu ve dışarı çıkışı denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek merdiven öner. Önerileri teknik inceleme paftasında tut.
+
+## Yangın kompartımanları ve yangın kapıları
+
+[Kompartıman kılavuzu](compartments.tr.md) kattaki kompartıman alanlarını, çevreleyen duvarları, döşemeleri, yangın kapılarını ve diğer açıklıkları kapsar. Yetersiz duvar veya kapının iki yanındaki mekânlar tek alan sayılır. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan bölme duvarı öner. Önerileri teknik inceleme paftasında tut.
+
+## Duman tahliyesi ve basınçlandırma
+
+[Duman kontrolü kılavuzu](smoke-control.tr.md) otopark, depo ve diğer mekânlarda duman tahliyesini, merdiven ve asansör kuyularındaki açıklıkları, basınçlandırma fanlarını kapsar. Debiyi gereken değerle karşılaştır, eksikleri kırmızıyla işaretle ve incelenmiş konumlardan sistem öner. Türkiye için 2007 veya 2026 yönetmeliğini seç.
+
+## Toplanma alanları
+
+[Toplanma alanı kılavuzu](assembly.tr.md) vaziyet planında, çıkışlardan ayrılan herkesin yeterli büyüklükte ve güvenli bir alana ulaşıp ulaşmadığını denetler. Binalara ve tehlikelere uzaklığı, dış güzergâhları, levhaları ve sayımı kontrol et. Eksikleri kırmızıyla işaretle, kişileri yeniden dağıt ve incelenmiş konumlardan alan öner. Türkiye mevzuatı uzaklık veya kişi başına alan vermez, kullanılan değerlerin dayanağını kaydet.
+
+## Engelli erişimi ve bekleme noktaları
+
+[Engelli erişimi kılavuzu](access.tr.md) merdiven kullanamayan kişiler içindir. Her katta engelsiz güzergâhları, kapı genişliklerini, rampaları, tahliye bekleme noktalarını, işaretleri, yardım çağrısını ve tahliye yöntemini kontrol et. Engelleri kırmızıyla işaretle ve incelenmiş konumlardan bekleme noktası öner. Yalnızca kişi sayısı kaydet, ad veya sağlık bilgisi yazma.
+
+## İlk yardım noktaları ve AED (OED)
+
+[İlk yardım kılavuzu](first-aid.tr.md) OED cihazları ve ilk yardım noktaları içindir. Yürüme süresini veya mesafesini, bina türüne göre OED sayısını, ilk yardımcıları, erişimi, işaretleri ve kullanıma hazır olmayı kontrol et. Sınırı aşan yolları kırmızıyla işaretle ve en az sayıda incelenmiş konum öner.
+
+## Elektrik, gaz ve acil enerji kesme noktaları
+
+[Kesme noktaları kılavuzu](cutoffs.tr.md) elektrik, gaz, jeneratör, kesintisiz güç kaynağı, batarya, güneş paneli ve araç şarjı içindir. Kesilemeyen kaynakları kırmızı yaz, yangın pompasını veya başka bir acil yükü de durduran noktaları bul ve en az sayıda incelenmiş nokta öner.
+
+## Gaz algılama ve otomatik gaz kesme
+
+[Gaz algılama kılavuzu](gas-detection.tr.md) kazan dairesi, mutfak ve LPG istasyonlarındaki gaz dedektörleri ile otomatik kesme vanaları içindir. Gaz türünü, yüksekliği, kaçak noktalarına mesafeyi ve kumanda bağlantılarını kontrol et. Algılanmayan kaçak noktalarını kırmızıyla işaretle ve en az sayıda incelenmiş cihaz öner.
+
+## Yangın battaniyeleri
+
+[Yangın battaniyesi kılavuzu](fire-blankets.tr.md) ocak, tezgâh ve benzeri küçük riskler içindir. Odayı, yürüme mesafesini, boyutu, yağ sınırını ve battaniyenin durumunu kontrol et. Uygun battaniyesi olmayan riskleri kırmızıyla işaretle ve en az sayıda incelenmiş konum öner. Türkiye yangın yönetmeliklerinde battaniye zorunluluğu bulunmadı.
+
+## Türkiye yangın yönetmeliği
+
+27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](ekipman.md#türkiye-yangın-yönetmeliği) bak.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

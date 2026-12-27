@@ -58,6 +58,99 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Kaçış mesafesi ve çıkmaz koridorlar
+
+[Mesafe kılavuzu](fep-designer/references/travel.tr.md) ölçülü planlarda güzergâh ölçümünü açıklar. Tek yön, iki yön ve çıkmaz koridor uzaklıklarını geçerli sınırlarla karşılaştır. Mevcut ve önerilen güzergâhları ayrı katmanlarda göster, aşımları kırmızıyla işaretle ve incelenmiş konumlardan alternatif çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Aşımlar |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkışlar ve kaçış güzergâhları | `travel-existing` | `travel-proposed` | `travel-gaps` |
+
+## Çıkış sayısı ve genişlikleri
+
+[Genişlik kılavuzu](fep-designer/references/width.tr.md) kullanıcı yükü hesabını açıklar. Çıkış sayısını, temiz genişlikleri, yük dağılımını ve kapı koşullarını denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek çıkış öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkış kapasitesi ve genişlikleri | `width-existing` | `width-proposed` | `width-gaps` |
+
+## Kaçış merdivenleri
+
+[Merdiven kılavuzu](fep-designer/references/stairs.tr.md) bütün katların kaçış merdivenlerini kapsar. Alttaki kolların gereğini en kalabalık kat belirler. Sayıyı, kapasiteyi, sürekliliği, basamak ve sahanlıkları, korunumu ve dışarı çıkışı denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek merdiven öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Merdiven kapasitesi ve ölçüleri | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
+
+## Yangın kompartımanları ve yangın kapıları
+
+[Kompartıman kılavuzu](fep-designer/references/compartments.tr.md) kattaki kompartıman alanlarını, çevreleyen duvarları, döşemeleri, yangın kapılarını ve diğer açıklıkları kapsar. Yetersiz duvar veya kapının iki yanındaki mekânlar tek alan sayılır. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan bölme duvarı öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Kompartımanlar ve yangın kapıları | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
+
+## Duman tahliyesi ve basınçlandırma
+
+[Duman kontrolü kılavuzu](fep-designer/references/smoke-control.tr.md) otopark, depo ve diğer mekânlarda duman tahliyesini, merdiven ve asansör kuyularındaki açıklıkları, basınçlandırma fanlarını kapsar. Debiyi gereken değerle karşılaştır, eksikleri kırmızıyla işaretle ve incelenmiş konumlardan sistem öner. Türkiye için 2007 veya 2026 yönetmeliğini seç.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Duman tahliyesi ve basınçlandırma | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
+
+## Toplanma alanları
+
+[Toplanma alanı kılavuzu](fep-designer/references/assembly.tr.md) vaziyet planında, çıkışlardan ayrılan herkesin yeterli büyüklükte ve güvenli bir alana ulaşıp ulaşmadığını denetler. Binalara ve tehlikelere uzaklığı, dış güzergâhları, levhaları ve sayımı kontrol et. Eksikleri kırmızıyla işaretle, kişileri yeniden dağıt ve incelenmiş konumlardan alan öner. Türkiye mevzuatı uzaklık veya kişi başına alan vermez, kullanılan değerlerin dayanağını kaydet.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Toplanma alanları | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
+
+## Engelli erişimi ve bekleme noktaları
+
+[Engelli erişimi kılavuzu](fep-designer/references/access.tr.md) merdiven kullanamayan kişiler içindir. Her katta engelsiz güzergâhları, kapı genişliklerini, rampaları, tahliye bekleme noktalarını, işaretleri, yardım çağrısını ve tahliye yöntemini kontrol et. Engelleri kırmızıyla işaretle ve incelenmiş konumlardan bekleme noktası öner. Yalnızca kişi sayısı kaydet, ad veya sağlık bilgisi yazma.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Güzergâh ve bekleme noktası | `access-existing` | `access-proposed` | `access-gaps` |
+
+## İlk yardım noktaları ve AED (OED)
+
+[İlk yardım kılavuzu](fep-designer/references/first-aid.tr.md) OED cihazları ve ilk yardım noktaları içindir. Yürüme süresini veya mesafesini, bina türüne göre OED sayısını, ilk yardımcıları, erişimi, işaretleri ve kullanıma hazır olmayı kontrol et. Sınırı aşan yolları kırmızıyla işaretle ve en az sayıda incelenmiş konum öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/AED.svg" width="32" alt="OED"> OED cihazları | `aed-existing` | `aed-proposed` | `aed-gaps` |
+| <img src="fep-designer/assets/AID.svg" width="32" alt="İlk yardım"> İlk yardım noktaları | `aid-existing` | `aid-proposed` | `aid-gaps` |
+
+## Elektrik, gaz ve acil enerji kesme noktaları
+
+[Kesme noktaları kılavuzu](fep-designer/references/cutoffs.tr.md) elektrik, gaz, jeneratör, kesintisiz güç kaynağı, batarya, güneş paneli ve araç şarjı içindir. Kesilemeyen kaynakları kırmızı yaz, yangın pompasını veya başka bir acil yükü de durduran noktaları bul ve en az sayıda incelenmiş nokta öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/CUT.svg" width="32" alt="Kesme noktası"> Kesme noktaları | `cutoff-existing` | `cutoff-proposed` | `cutoff-gaps` |
+
+## Gaz algılama ve otomatik gaz kesme
+
+[Gaz algılama kılavuzu](fep-designer/references/gas-detection.tr.md) kazan dairesi, mutfak ve LPG istasyonlarındaki gaz dedektörleri ile otomatik kesme vanaları içindir. Gaz türünü, yüksekliği, kaçak noktalarına mesafeyi ve kumanda bağlantılarını kontrol et. Algılanmayan kaçak noktalarını kırmızıyla işaretle ve en az sayıda incelenmiş cihaz öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/GD.svg" width="32" alt="Gaz dedektörü"> <img src="fep-designer/assets/GV.svg" width="32" alt="Otomatik gaz vanası"> Gaz dedektörleri ve vanalar | `gas-existing` | `gas-proposed` | `gas-gaps` |
+
+## Yangın battaniyeleri
+
+[Yangın battaniyesi kılavuzu](fep-designer/references/fire-blankets.tr.md) ocak, tezgâh ve benzeri küçük riskler içindir. Odayı, yürüme mesafesini, boyutu, yağ sınırını ve battaniyenin durumunu kontrol et. Uygun battaniyesi olmayan riskleri kırmızıyla işaretle ve en az sayıda incelenmiş konum öner. Türkiye yangın yönetmeliklerinde battaniye zorunluluğu bulunmadı.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/BL.svg" width="32" alt="Yangın battaniyesi"> Yangın battaniyeleri | `blanket-existing` | `blanket-proposed` | `blanket-gaps` |
+
+## Türkiye yangın yönetmeliği
+
+27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

@@ -1,8 +1,9 @@
 """Outdoor hydrant screening on a verified perimeter and hose deployment network."""
 import re
-from call_points import analyse, num, require
+from call_points import analyse, is_2026, num, require
 
 TR_SPACING = {"very_high":50, "high":100, "medium":125, "low":150}
+TR_SPACING_2026 = {"high":50, "medium":100, "low":150}
 
 
 def screen_hydrants(m):
@@ -34,8 +35,10 @@ def screen_hydrants(m):
     spacing=num(m["spacing_m"])
     risk=m["risk"]
     require(spacing>0 and isinstance(risk,str) and risk.strip(),"Check spacing and risk")
+    late=is_2026(m)
     if m["country"]=="TR":
-        require(risk in TR_SPACING and spacing<=TR_SPACING[risk],"Check Article 95 spacing")
+        table=TR_SPACING_2026 if late else TR_SPACING
+        require(risk in table and spacing<=table[risk],"Check hydrant spacing limit")
     ring=m["perimeter"]
     require(isinstance(ring,list) and len(set(ring))==len(ring)>=3 and set(ids)<=set(ring),
             "Use one verified site circuit without repeating the first node")
@@ -49,7 +52,7 @@ def screen_hydrants(m):
         require(distance>0,"Check distance to protected building")
         if m["country"]=="TR":
             require(info.get("above_ground") is True,"Verify above-ground hydrant")
-            if not 5<=distance<=15:
+            if not (3 if late else 5)<=distance<=15:
                 review.append(k)
                 if k in sites:
                     require(isinstance(info.get("offset_basis"),str) and info["offset_basis"].strip(),

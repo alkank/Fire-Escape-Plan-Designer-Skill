@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>BL • Fire blanket in review / İnceleme için yangın battaniyesi, own drawing</title>
+<rect x="2" y="2" width="76" height="76" fill="#b11226"/>
+<path d="M14 12H66V22H14Z" fill="white"/>
+<path d="M20 26H60V62Q50 56 40 62T20 62Z" fill="white"/>
+<path d="M28 60V72M52 58V70" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<path d="M31 32V52M40 32V52M49 32V52" stroke="#b11226" stroke-width="2.5"/>
+</svg>

@@ -3,6 +3,7 @@
 Check official local rules and the applicable edition first. Use older guides and commercial examples for comparison only. Do not reuse logos, instructions or contact details.
 
 - [Türkiye building fire protection regulation](https://mevzuat.gov.tr/MevzuatMetin/21.5.200712937.pdf)
+- [2026 fire regulation, in force from 1 January 2028](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf)
 - [Türkiye workplace emergency regulation](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18493&MevzuatTur=7&MevzuatTertip=5)
 - [ISO 23601:2020 preview through 7.6](https://cdn.standards.iteh.ai/samples/80678/912f683d0fcd4f7481f0c1366e0ddd5a/ISO-23601-2020.pdf)
 - [Turkish translation for terminology only](https://www.scribd.com/document/832103191/bs-iso-23601-2020-2-tr)

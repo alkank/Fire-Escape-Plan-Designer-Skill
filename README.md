@@ -63,6 +63,99 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Travel distance and dead-end corridors
+
+Use the [travel guide](fep-designer/references/travel.md) to measure routes on dimensioned plans. Check one-way travel, two-way travel and dead-end corridors against the applicable limits. Show existing and proposed routes on separate layers, mark exceedances red and propose alternate exits from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Exceedances |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exits and escape routes | `travel-existing` | `travel-proposed` | `travel-gaps` |
+
+## Exit count and widths
+
+Use the [width guide](fep-designer/references/width.md) to calculate occupant load and check exit count, clear widths, load split and door conditions. Mark shortfalls red and propose additional exits from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exit capacity and widths | `width-existing` | `width-proposed` | `width-gaps` |
+
+## Escape stairs
+
+Use the [stair guide](fep-designer/references/stairs.md) to check escape stairs over all floors. The most crowded floor governs the flights below it. Check count, capacity, continuity, steps, landings, enclosure and discharge. Mark shortfalls red and propose additional stairs from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Stair capacity and geometry | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
+
+## Fire compartments and fire doors
+
+Use the [compartment guide](fep-designer/references/compartments.md) to check compartment areas, enclosing walls, slabs, fire doors and other openings on a floor. Failed walls and doors join the spaces on both sides. Mark shortfalls red and propose dividing walls from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Compartments and fire doors | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
+
+## Smoke exhaust and pressurisation
+
+Use the [smoke control guide](fep-designer/references/smoke-control.md) to check smoke exhaust in car parks, storage and other spaces, vents in stairs and lift shafts, and pressurisation fans. Compare the airflow with the required value, mark shortfalls red and propose systems from screened positions. For Türkiye choose the 2007 or the 2026 regulation.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Smoke exhaust and pressurisation | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
+
+## Assembly areas
+
+Use the [assembly area guide](fep-designer/references/assembly.md) on a site plan to check whether everyone leaving the exits reaches a safe area with enough room. Check the distance from buildings and hazards, outdoor routes, signs and the headcount. Mark shortfalls red, redistribute people and propose areas from screened positions. Turkish rules set no distance or area per person, so record the basis of the values used.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Assembly areas | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
+
+## Accessible routes and refuges
+
+Use the [access guide](fep-designer/references/access.md) for people who cannot use stairs. Check step-free routes, door widths, ramps, refuge spaces, signs, help calls and the evacuation method on each floor. Mark obstacles red and propose refuges from screened positions. Record numbers only, never names or medical details.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/REF.svg" width="32" alt="REF"> Routes and refuges | `access-existing` | `access-proposed` | `access-gaps` |
+
+## First aid points and AEDs
+
+Use the [first aid guide](fep-designer/references/first-aid.md) for AEDs and first aid points. Check walking time or distance, the number of AEDs for the building type, first aiders, access, signs and readiness. Mark route parts beyond the limit red and propose the fewest screened positions.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/AED.svg" width="32" alt="AED"> AEDs | `aed-existing` | `aed-proposed` | `aed-gaps` |
+| <img src="fep-designer/assets/AID.svg" width="32" alt="First aid"> First aid points | `aid-existing` | `aid-proposed` | `aid-gaps` |
+
+## Power and gas cut-off points
+
+Use the [cut-off guide](fep-designer/references/cutoffs.md) for electricity, gas, generator, UPS, battery, solar and vehicle charging cut-offs. List supplies that stay live in red, find switches that also stop fire pumps or other emergency loads, and propose the fewest screened points.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/CUT.svg" width="32" alt="Cut-off"> Cut-off points | `cutoff-existing` | `cutoff-proposed` | `cutoff-gaps` |
+
+## Gas detection and automatic shut-off
+
+Use the [gas detection guide](fep-designer/references/gas-detection.md) for gas detectors and automatic shut-off valves in boiler rooms, kitchens and LPG stations. Check gas type, height, distance to leak points and control links. Mark leak points without cover red and propose the fewest screened devices.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/GD.svg" width="32" alt="Gas detector"> <img src="fep-designer/assets/GV.svg" width="32" alt="Automatic gas valve"> Gas detectors and valves | `gas-existing` | `gas-proposed` | `gas-gaps` |
+
+## Fire blankets
+
+Use the [fire blanket guide](fep-designer/references/fire-blankets.md) for blankets near hobs, benches and similar small risks. Check room, walk, size, oil limit and condition. Mark risks without a suitable blanket red and propose the fewest screened positions. No requirement for blankets was found in the Turkish fire regulations.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/BL.svg" width="32" alt="Fire blanket"> Fire blankets | `blanket-existing` | `blanket-proposed` | `blanket-gaps` |
+
+## Fire regulation in Türkiye
+
+A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

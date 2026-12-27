@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>FD • Fire door or opening in a compartment wall / Yangın kapısı veya kompartıman duvarındaki açıklık</title>
+<rect x="2" y="2" width="76" height="76" rx="12" fill="#7a1f1f"/>
+<path d="M12 66H68M22 66V14H58V66" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="49" cy="42" r="4" fill="white"/>
+</svg>

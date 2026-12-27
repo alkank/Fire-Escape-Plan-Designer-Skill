@@ -1,6 +1,6 @@
 """Review usable fire water reserves for a single verified hydraulic network."""
 import re
-from call_points import num, require
+from call_points import is_2026, num, require
 
 
 def required_volume(m):
@@ -10,12 +10,16 @@ def required_volume(m):
     category=d["system"]
     require(category in ("combined","cabinet_only","hydrant_only","special_hydrant","other"),
             "Identify the applicable system")
+    minimum={"low":30,"medium":60,"high":90}.get(d.get("hazard"))
     floor=num(0)
     if tr and category in ("hydrant_only","special_hydrant"):
         floor=num(171 if category=="hydrant_only" else 342)
+        if category=="hydrant_only" and is_2026(m):
+            require(minimum is not None,"Give the hazard class for the hydrant reserve")
+            floor=num(1.9)*minimum
     if d["method"]=="hydraulic":
         volume=num(d["required_m3"])
-        require(volume>0 and volume>=floor,"Check hydraulic volume and Article 92 minimum")
+        require(volume>0 and volume>=floor,"Check hydraulic volume and the legal minimum")
         return volume
     require(d["method"]=="preliminary" and "required_m3" not in d,
             "Use the hydraulic result when available")
@@ -23,8 +27,7 @@ def required_volume(m):
     require(flow>0 and minutes>0,"Verify simultaneous flow and duration")
     if tr:
         require(category in ("combined","cabinet_only"),"Supply verified hydraulic demand")
-        minimum={"low":30,"medium":60,"high":90}.get(d.get("hazard"))
-        require(minimum is not None and minutes>=minimum,"Check Article 92 duration")
+        require(minimum is not None and minutes>=minimum,"Check the legal duration")
     return flow*minutes/1000
 
 
