@@ -147,6 +147,22 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/BL.svg" width="32" alt="Yangın battaniyesi"> Yangın battaniyeleri | `blanket-existing` | `blanket-proposed` | `blanket-gaps` |
 
+## İtfaiye araç erişimi
+
+[İtfaiye araç erişimi kılavuzu](fep-designer/references/vehicle-access.tr.md) vaziyet planında itfaiye yolları, çıkmazlar, manevra alanları, zayıf duvarlar ve araç konumları içindir. Hortum yolunu binaların çevresinden ölç, ulaşılamayan cepheyi ve uygunsuz yolları kırmızıyla işaretle, en az sayıda incelenmiş konumu yollarıyla birlikte öner.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/FV.svg" width="32" alt="İtfaiye aracı"> İtfaiye yolları ve konumları | `vehicle-existing` | `vehicle-proposed` | `vehicle-gaps` |
+
+## Metraj
+
+Analizlerden sonra [metraj kılavuzuyla](fep-designer/references/takeoff.tr.md) sağlam, kusurlu, doğrulanmamış ve yeni kalemleri kat kat Excel dosyasına say. Ürün bilgisini specs alanına yaz, ölçülmüş boru ve kabloları ek kalem olarak gir, bütün açık konuları bildir. Ürün, uzunluk veya fiyat uydurma.
+
+## Uygunluk ve eksiklik raporu
+
+Analizlerden sonra [rapor kılavuzuyla](fep-designer/references/report.tr.md) bütün katları yazdırılabilir tek HTML raporunda topla: açık eksikler, öneriyle kapanan eksikler, tavsiyeler, elle kontroller, doğrulanmamış veri ve yapılmayan analizler. Her bulguda ölçülen değer, sınır ve madde yazar. Rapor ön kontroldür, uygunluk belgesi değildir. İnceleme kutusunu mühendise bırak.
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.

@@ -1015,10 +1015,107 @@ def draw_blankets(element,doc,layers,m,r,stage,tr,vb):
     write(gaps,x,y+(12 if after else 6)," • ".join(rows),wrong if result["uncovered"] or len(rows)>1 else fine,text_anchor="start")
 
 
+VEHICLE_CHECKS = {
+    "clear":("park veya engel var","parked cars or obstacle"),"gate":("kapı açılamıyor","gate cannot be opened"),"width":("genişlik","width"),
+    "height":("serbest yükseklik","clear height"),"load":("taşıma gücü","load capacity"),"grade":("eğim","gradient"),"curve":("düşey kurp","vertical curve"),
+    "wall":("duvar kesiyor","blocked by a wall"),"no_route":("araç yolu yok","no vehicle route"),"no_parking":("park yasağı yok","no parking ban"),"turning":("manevra alanı yok","no turning area"),
+    "dead_end_width":("çıkmaz yol dar","dead end too narrow"),"reach":("cepheye ulaşılamıyor","facade out of reach"),"ladder":("merdivenli araç konumu yok","no ladder position"),
+    "short":("8 m'den kısa","shorter than 8 m"),"marked":("kırmızı işaret yok","no red mark"),"bend":("dönemeç dar","bend too tight")}
+
+
+def draw_vehicles(element,doc,layers,m,r,stage,tr,vb):
+    """Draw roads, walls, reach along the facade and dead ends. Red marks a shortfall."""
+    result,after,old = r[stage],stage!="before",r["before"]
+    if "buildings" not in result or after and not (r["proposed"] or r["new_turnings"]):
+        return
+    fine,new,wrong,plain = "#006b47","#1f5fa8","#c00000","#4a4a4a"
+    layer,gaps = layers["vehicle-proposed" if after else "vehicle-existing"],layers["vehicle-gaps"]
+    side,spots,mm = 0 if tr else 1,m.get("label_mm",{}),1000/m["scale_denominator"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Vehicle label clipped")
+        anchor = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":anchor,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.1f}".rstrip("0").rstrip(".")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [VEHICLE_CHECKS[v][side] for v in found]
+    def line(where,points,color,wide,**attrs):
+        element(where,"polyline",points=" ".join(f"{x},{y}" for x,y in points),fill="none",stroke=color,stroke_width=wide,data_case=stage,**attrs)
+    for k,bad in result["roads"].items():
+        d = m["roads"][k]
+        if after and k not in r["new_roads"]:
+            continue
+        color = wrong if bad else new if after else fine
+        ends = [m["nodes"][v] for v in d["nodes"]]
+        line(layer,ends,color,round(d["width_m"]*mm,3),stroke_opacity=.22,data_road=k)
+        line(layer,ends,color,.5,stroke_dasharray="4 1.5")
+        x,y = spots.get(k,[(ends[0][i]+ends[1][i])/2+(0 if i==0 else d["width_m"]*mm/2+4.5) for i in (0,1)])
+        for i,t in enumerate([f"{k} {show(d['width_m'])} m"]+words(bad)):
+            write(layer,x,y+4.5*i,t,color,data_road=k)
+    if not after:
+        for k,b in m["buildings"].items():
+            element(layer,"polygon",points=" ".join(f"{x},{y}" for x,y in b["outline_mm"]),fill="#6b6b6b",fill_opacity=.12,stroke="#6b6b6b",
+                    stroke_width=.6,data_building=k,data_case=stage)
+        for k,bad in result["barriers"].items():
+            d = m["barriers"][k]
+            color = wrong if bad else fine if d["weak"] else plain
+            line(layer,d["line_mm"],color,1.2,data_barrier=k)
+            x,y = spots.get(k,[d["line_mm"][0][0],d["line_mm"][0][1]-3])
+            write(layer,x,y,k+" "+(("zayıf duvar" if tr else "weak wall") if d["weak"] else ("duvar" if tr else "wall"))+
+                  "".join(" • "+t for t in words(bad)),color,data_barrier=k)
+        for k in m["entries"]:
+            x,y = m["nodes"][k]
+            element(layer,"circle",cx=x,cy=y,r=2,fill="white",stroke=fine,stroke_width=1,data_case=stage,data_entry=k)
+            x,y = spots.get(k,[x,y-5])
+            write(layer,x,y,k+(" giriş" if tr else " entry"),fine)
+    for k in r["new_turnings"] if after else [k for k,d in m.get("turnings",{}).items() if not d.get("proposed")]:
+        x,y = spots.get("turning-"+k,[m["nodes"][k][0],m["nodes"][k][1]+(17 if after else 12)])
+        write(layer,x,y,k+(" manevra alanı " if tr else " turning area ")+{"circle":"O"}.get(m["turnings"][k]["shape"],m["turnings"][k]["shape"]),new if after else fine)
+    for k,b in result["buildings"].items():
+        xs,ys = zip(*m["buildings"][k]["outline_mm"])
+        color = wrong if b["issues"] else new if after else fine
+        for x,y in b["uncovered_mm"]:
+            element(gaps,"circle",cx=x,cy=y,r=1.1,fill=wrong if "reach" in b["issues"] else "#b34400",data_case=stage,data_facade=k)
+        far = b["farthest"]
+        rows = [k+(" sınır " if tr else " limit ")+show(b["limit_m"])+" m"]
+        if far:
+            line(gaps if b["uncovered_m"] else layer,far["route_mm"],wrong if b["uncovered_m"] else color,.6,stroke_dasharray="1.5 1",data_hose=k)
+            rows = [f"{k} {far['position']} → {show(far['distance_m'])} {'>' if far['distance_m']>b['limit_m'] else '≤'} {show(b['limit_m'])} m"]
+        x,y = spots.get(k+"-after" if after else k,[(min(xs)+max(xs))/2,(min(ys)+max(ys))/2+(9 if after else -4.5)])
+        for i,t in enumerate(rows+words(b["issues"])):
+            write(gaps if b["issues"] else layer,x,y+4.5*i,t,color,data_building=k)
+    for d in result["dead_ends"]:
+        if not d["issues"] or after and d in old["dead_ends"]:
+            continue
+        x,y = spots.get("end-"+d["end"],[m["nodes"][d["end"]][0],m["nodes"][d["end"]][1]+(21 if after else 16)])
+        write(gaps,x,y,("çıkmaz " if tr else "dead end ")+show(d["length_m"])+" m • "+" • ".join(words(d["issues"])),wrong,data_end=d["end"])
+    for k,bad in result["positions"].items():
+        if after and k not in r["proposed"]:
+            continue
+        x,y = m.get("marker_mm",{}).get(k,m["nodes"][k])
+        x,y = spots.get(k,[x,y-8.5-4.5*len(bad)])
+        if not after:
+            for i,t in enumerate([k]+words(bad)):
+                write(layer,x,y+4.5*i,t,wrong if bad else fine,data_position=k)
+    lost = sum(b["uncovered_m"] for b in result["buildings"].values())
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    rows = [f"{title}: "+("ulaşılamayan cephe" if tr else "facade out of reach")+f" {show(lost)} m"]
+    for n,one in ((sum(map(bool,result["roads"].values())),("kusurlu yol","roads with faults")),(sum(bool(d["issues"]) for d in result["dead_ends"]),("uygunsuz çıkmaz yol","unsuitable dead ends")),
+                  (sum(map(bool,result["barriers"].values())),("kusurlu zayıf duvar","weak walls with faults")),(sum(map(bool,result["positions"].values())),("kusurlu konum","positions with faults"))):
+        if n:
+            rows.append(f"{one[side]} {n}")
+    bad = len(rows)>1 or any(b["issues"] for b in result["buildings"].values())
+    x,y = m["review_label"]
+    write(gaps,x,y+(12 if after else 6)," • ".join(rows),wrong if bad else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","blanket":"BL.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","access":"REF.svg","aed":"AED.svg","aid":"AID.svg","cutoff":"CUT.svg","gas":"GD.svg","blanket":"BL.svg","vehicle":"FV.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -1036,7 +1133,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vehicle","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -1107,6 +1204,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="blanket":
         names = (["Mevcut yangın battaniyeleri","Önerilen yangın battaniyeleri","Yangın battaniyesi eksikleri"] if tr else
                  ["Existing fire blankets","Proposed fire blankets","Fire blanket shortfalls"])
+    if kind=="vehicle":
+        names = (["Mevcut itfaiye yolları ve konumları","Önerilen itfaiye yolları ve konumları","İtfaiye erişimi eksikleri"] if tr else
+                 ["Existing fire vehicle roads and positions","Proposed fire vehicle roads and positions","Fire vehicle access shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -1180,6 +1280,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="blanket":
                 color="#c00000"
                 draw_blankets(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="vehicle":
+                color="#c00000"
+                draw_vehicles(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

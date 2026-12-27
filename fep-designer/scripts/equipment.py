@@ -1,4 +1,4 @@
-"""Screen travel distances, exit widths, escape stairs, fire compartments, smoke control, assembly areas, step-free routes, refuges, AEDs, first aid points, power and gas cut-offs, gas detection, fire blankets, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
+"""Screen travel distances, exit widths, escape stairs, fire compartments, smoke control, assembly areas, step-free routes, refuges, AEDs, first aid points, power and gas cut-offs, gas detection, fire blankets, fire vehicle access, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
 import argparse
 from decimal import Decimal as D, ROUND_CEILING
 import json
@@ -12,6 +12,7 @@ from first_aid import screen_first_aid
 from cutoffs import screen_cutoffs
 from gas_detection import screen_gas_detection
 from blankets import screen_blankets
+from vehicle_access import screen_vehicle_access
 from assembly import screen_assembly
 from compartments import screen_compartments
 from smoke_control import screen_smoke_control
@@ -150,13 +151,13 @@ def evaluate(m, measure):
                        if k in m},before=before,after_if_installed=after)
 
 
-def run(models,base):
+def screen_sheet(models):
+    """Analyse one floor. Returns each model with its report."""
     require(isinstance(models,list) and models, "Use a list of floor models")
-    draft = review = base
-    reports = {}
+    reports,found = {},[]
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","access","aed","aid","cutoff","gas","blanket","vehicle","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
         require(is_2026(m)==is_2026(models[0]),"Use one fire regulation per sheet")
@@ -182,6 +183,8 @@ def run(models,base):
             report = screen_gas_detection(m)
         elif kind=="blanket":
             report = screen_blankets(m)
+        elif kind=="vehicle":
+            report = screen_vehicle_access(m)
         elif kind=="vacie":
             report = screen_vacie(m)
         elif kind=="speaker":
@@ -211,10 +214,7 @@ def run(models,base):
             report = analyse(m,None if kind=="mcp" else evaluate)
         if m["country"]=="TR":
             report["regulation"] = m.get("regulation","2007")
-        review = render(review,m,report,True,kind,not reports)
-        # Unavailable devices stay in the review inventory only.
-        usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
-        draft = render(draft,m,usable,False,kind)
+        found.append((m,report))
         reports[kind] = report
     if {"travel","width"}<=set(reports):
         require(set(reports["travel"]["credited"])==set(reports["width"]["credited"]),
@@ -230,13 +230,27 @@ def run(models,base):
             if s["type"]=="stair" and "ventilation" in known.get(k,{}):
                 require((known[k]["ventilation"]=="pressurised")==bool(s["pressurised_by"]),
                         "Give the same pressurisation in the stair and smoke control models: "+k)
+    return found
+
+
+def run(models,base):
+    draft = review = base
+    reports = {}
+    for m,report in screen_sheet(models):
+        kind = m["kind"]
+        review = render(review,m,report,True,kind,not reports)
+        # Unavailable devices stay in the review inventory only.
+        usable = dict(report,confirmed=report.get("credited",report["confirmed"]))
+        draft = render(draft,m,usable,False,kind)
+        reports[kind] = report
+
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","smokecontrol-gaps","assembly-gaps","access-gaps","aed-gaps","aid-gaps","cutoff-gaps","gas-gaps","blanket-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","smokecontrol-gaps","assembly-gaps","access-gaps","aed-gaps","aid-gaps","cutoff-gaps","gas-gaps","blanket-gaps","vehicle-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","smokecontrol-existing","assembly-existing","access-existing","aed-existing","aid-existing","cutoff-existing","gas-existing","blanket-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","smokecontrol-existing","assembly-existing","access-existing","aed-existing","aid-existing","cutoff-existing","gas-existing","blanket-existing","vehicle-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 
