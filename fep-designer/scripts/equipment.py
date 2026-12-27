@@ -1,4 +1,4 @@
-"""Screen travel distances, exit widths, escape stairs, fire compartments, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
+"""Screen travel distances, exit widths, escape stairs, fire compartments, smoke control, fire equipment, exit signs and emergency lighting. No certification or hydraulic design."""
 import argparse
 from decimal import Decimal as D, ROUND_CEILING
 import json
@@ -8,6 +8,7 @@ from xml.dom import minidom
 from egress import screen
 from travel import screen_travel
 from compartments import screen_compartments
+from smoke_control import screen_smoke_control
 from stairs import screen_stairs
 from width import screen_width
 from vacie import screen_vacie
@@ -143,7 +144,7 @@ def run(models,base):
     reports = {}
     for m in models:
         kind = m["kind"]
-        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
+        require(kind in ("ext","cab","mcp","exit","light","travel","width","stairs","compartment","smokecontrol","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat") and kind not in reports,"One model per equipment type")
         require(all(m.get(k)==models[0].get(k) for k in ("floor","drawing","country","lang")),
                 "Use the same drawing, floor, jurisdiction and language")
         if kind=="travel":
@@ -154,6 +155,8 @@ def run(models,base):
             report = screen_stairs(m)
         elif kind=="compartment":
             report = screen_compartments(m)
+        elif kind=="smokecontrol":
+            report = screen_smoke_control(m)
         elif kind=="vacie":
             report = screen_vacie(m)
         elif kind=="speaker":
@@ -194,13 +197,19 @@ def run(models,base):
         require(w["basis"]["scope"]!="floor" or w["floor"]!=s["floor"] or
                 all(abs(f["persons"]-w["persons"])<=.02 for f in s["before"]["floors"] if f["id"]==s["floor"]),
                 "Use the same floor load for widths and stairs")
+    if {"stairs","smokecontrol"}<=set(reports) and all("basis" in reports[k] for k in ("stairs","smokecontrol")):
+        known = reports["stairs"]["basis"]["stairs"]
+        for k,s in reports["smokecontrol"]["before"]["shafts"].items():
+            if s["type"]=="stair" and "ventilation" in known.get(k,{}):
+                require((known[k]["ventilation"]=="pressurised")==bool(s["pressurised_by"]),
+                        "Give the same pressurisation in the stair and smoke control models: "+k)
     def finish(data):
         dom = minidom.parseString(data)
         root = dom.documentElement
         for group in list(dom.getElementsByTagName("g")):
-            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
+            if group.getAttribute("id") in ("mcp-gaps","cab-gaps","ext-gaps","exit-gaps","light-gaps","smoke-gaps","heat-gaps","travel-gaps","width-gaps","stairs-gaps","compartment-gaps","smokecontrol-gaps","vacie-gaps","speaker-gaps","panel-gaps","tank-gaps","pump-gaps","outlet-gaps","fdc-gaps","hydrant-gaps","sprinkler-gaps","siren-gaps","strobe-gaps"):
                 root.insertBefore(group, next(n for n in root.childNodes if n.nodeType==1 and
-                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
+                        n.getAttribute("id") in ("mcp-existing","ext-existing","cab-existing","exit-existing","light-existing","smoke-existing","heat-existing","travel-existing","width-existing","stairs-existing","compartment-existing","smokecontrol-existing","vacie-existing","speaker-existing","panel-existing","tank-existing","pump-existing","outlet-existing","fdc-existing","hydrant-existing","sprinkler-existing","siren-existing","strobe-existing")))
         return dom.toxml(encoding="utf-8")
     return reports,finish(review),finish(draft)
 

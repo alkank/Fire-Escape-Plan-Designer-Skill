@@ -95,6 +95,18 @@ Use the [compartment guide](fep-designer/references/compartments.md) to check co
 |---|---|---|---|
 | <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Compartments and fire doors | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
 
+## Smoke exhaust and pressurisation
+
+Use the [smoke control guide](fep-designer/references/smoke-control.md) to check smoke exhaust in car parks, storage and other spaces, vents in stairs and lift shafts, and pressurisation fans. Compare the airflow with the required value, mark shortfalls red and propose systems from screened positions. For Türkiye choose the 2007 or the 2026 regulation.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Smoke exhaust and pressurisation | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
+
+## Fire regulation in Türkiye
+
+A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. Only the smoke control analysis covers both. All other Turkish values here follow the 2007 regulation. For a project under the new one, check them against its text.
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

@@ -45,6 +45,14 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 
 [Kompartıman kılavuzu](compartments.tr.md) kattaki kompartıman alanlarını, çevreleyen duvarları, döşemeleri, yangın kapılarını ve diğer açıklıkları kapsar. Yetersiz duvar veya kapının iki yanındaki mekânlar tek alan sayılır. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan bölme duvarı öner. Önerileri teknik inceleme paftasında tut.
 
+## Duman tahliyesi ve basınçlandırma
+
+[Duman kontrolü kılavuzu](smoke-control.tr.md) otopark, depo ve diğer mekânlarda duman tahliyesini, merdiven ve asansör kuyularındaki açıklıkları, basınçlandırma fanlarını kapsar. Debiyi gereken değerle karşılaştır, eksikleri kırmızıyla işaretle ve incelenmiş konumlardan sistem öner. Türkiye için 2007 veya 2026 yönetmeliğini seç.
+
+## Türkiye yangın yönetmeliği
+
+27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. İkisini birden yalnızca duman kontrolü analizi kapsar. Buradaki diğer Türkiye değerleri 2007 yönetmeliğine göredir. Yeni yönetmeliğe tabi projede bunları yeni metinle karşılaştır.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

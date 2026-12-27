@@ -90,6 +90,18 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/FD.svg" width="32" alt="FD"> Kompartımanlar ve yangın kapıları | `compartment-existing` | `compartment-proposed` | `compartment-gaps` |
 
+## Duman tahliyesi ve basınçlandırma
+
+[Duman kontrolü kılavuzu](fep-designer/references/smoke-control.tr.md) otopark, depo ve diğer mekânlarda duman tahliyesini, merdiven ve asansör kuyularındaki açıklıkları, basınçlandırma fanlarını kapsar. Debiyi gereken değerle karşılaştır, eksikleri kırmızıyla işaretle ve incelenmiş konumlardan sistem öner. Türkiye için 2007 veya 2026 yönetmeliğini seç.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Duman tahliyesi ve basınçlandırma | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
+
+## Türkiye yangın yönetmeliği
+
+27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. İkisini birden yalnızca duman kontrolü analizi kapsar. Buradaki diğer Türkiye değerleri 2007 yönetmeliğine göredir. Yeni yönetmeliğe tabi projede bunları yeni metinle karşılaştır.
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

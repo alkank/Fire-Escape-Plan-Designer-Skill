@@ -36,6 +36,7 @@
 <g id="width-gaps" inkscape:groupmode="layer" inkscape:label="Çıkış sayısı ve genişlik eksikleri"/>
 <g id="stairs-gaps" inkscape:groupmode="layer" inkscape:label="Merdiven kapasitesi ve özellik eksikleri"/>
 <g id="compartment-gaps" inkscape:groupmode="layer" inkscape:label="Kompartıman eksikleri"/>
+<g id="smokecontrol-gaps" inkscape:groupmode="layer" inkscape:label="Duman kontrolü eksikleri"/>
 <g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Anons yönlendirmesi ve kapasite kontrolleri"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Isı kapsama kontrolü"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Mevcut yangın sirenleri"/>
@@ -52,6 +53,7 @@
 <g id="width-existing" inkscape:groupmode="layer" inkscape:label="Mevcut çıkış genişlikleri"/>
 <g id="stairs-existing" inkscape:groupmode="layer" inkscape:label="Mevcut kaçış merdivenleri"/>
 <g id="compartment-existing" inkscape:groupmode="layer" inkscape:label="Mevcut kompartımanlar ve yangın kapıları"/>
+<g id="smokecontrol-existing" inkscape:groupmode="layer" inkscape:label="Mevcut duman tahliyesi ve basınçlandırma"/>
 <g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Mevcut acil anons santralleri"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Mevcut ısı dedektörleri"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın sirenleri"/>
@@ -68,6 +70,7 @@
 <g id="width-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen çıkışların genişlikleri"/>
 <g id="stairs-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen kaçış merdivenleri"/>
 <g id="compartment-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen yangın duvarları ve kapıları"/>
+<g id="smokecontrol-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen duman tahliyesi ve basınçlandırma"/>
 <g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen acil anons santralleri"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Önerilen ısı dedektörleri"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>

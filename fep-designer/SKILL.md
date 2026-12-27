@@ -1,6 +1,6 @@
 ---
 name: fep-designer
-description: Design or review ISO 23601 escape plans from dimensioned drawings. Use for travel distance, dead-end corridors, occupant load, exit widths, escape stairs, fire compartments, fire doors, evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, fire alarm panels, water tanks, pumps, standpipe hose outlets, FDC, hydrants, sprinklers, smoke and heat detectors, alarm sounders and strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, yangın alarm panelleri, su depoları, pompalar, itfaiye su alma ağızları, su verme bağlantıları, hidrantlar, sprinkler başlıkları, duman ve ısı dedektörleri, yangın sirenleri ve flaşörleri, acil çıkış levhaları, acil aydınlatma ve tatbikat analizi.
+description: Design or review ISO 23601 escape plans. Use for travel distance, dead-end corridors, occupant load, exit widths, escape stairs, fire compartments, fire doors, smoke exhaust, stair pressurisation, evacuation signs, extinguishers (F001), hose cabinets and reels (F002), manual call points (F005), voice alarm controllers (VACIE) and speakers, alarm panels, water tanks, pumps, standpipe outlets, FDC, hydrants, sprinklers, smoke and heat detectors, sounders, strobes, exit signage, emergency lighting, alternate exits, accessibility and drill scenarios. Yangın kaçış planı, tahliye krokisi, kaçış mesafesi, çıkmaz koridor, çıkış genişliği, yangın merdiveni, kompartıman, yangın kapısı, duman tahliyesi, basınçlandırma, yangın tüpleri, dolapları, ihbar butonları, acil anons santralleri ve hoparlörleri, alarm panelleri, su depoları, pompalar, itfaiye su alma ağızları, su verme bağlantıları, hidrantlar, sprinkler, duman ve ısı dedektörleri, sirenler, flaşörler, acil çıkış levhaları, acil aydınlatma ve tatbikat analizi.
 ---
 
 # Fire Escape Plan Designer
@@ -51,6 +51,14 @@ Use the [stair guide](references/stairs.md) to check escape stairs over all floo
 ## Fire compartments and fire doors
 
 Use the [compartment guide](references/compartments.md) to check compartment areas, enclosing walls, slabs, fire doors and other openings on a floor. Failed walls and doors join the spaces on both sides. Mark shortfalls red and propose dividing walls from screened positions. Keep proposals on technical review sheets.
+
+## Smoke exhaust and pressurisation
+
+Use the [smoke control guide](references/smoke-control.md) to check smoke exhaust in car parks, storage and other spaces, vents in stairs and lift shafts, and pressurisation fans. Compare the airflow with the required value, mark shortfalls red and propose systems from screened positions. For Türkiye choose the 2007 or the 2026 regulation.
+
+## Fire regulation in Türkiye
+
+A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. Only the smoke control analysis covers both. All other Turkish values here follow the 2007 regulation. For a project under the new one, check them against its text.
 
 ## Voice alarm controllers
 

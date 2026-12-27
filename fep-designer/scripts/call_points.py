@@ -358,10 +358,111 @@ def draw_compartments(element,doc,layers,m,r,stage,tr,vb):
           wrong if walls+doors+areas+other or result["issues"] else fine,text_anchor="start")
 
 
+SMOKE_CHECKS = {
+    "no_exhaust":("mekanik tahliye yok","no mechanical exhaust"),"no_smoke_control":("duman kontrolü yok","no smoke control"),
+    "no_pressure":("basınçlandırma yok","not pressurised"),"no_vent":("havalandırma yok","no vent"),
+    "independent":("bağımsız değil","not independent"),"outside":("dışarı atmıyor","not discharged outside"),
+    "generator":("jeneratör beslemesi yok","no generator supply"),"cable":("kablo 60 dk altında","cable below 60 min"),
+    "activation":("devreye girme","activation"),"monitored":("izlenmiyor","not monitored"),"ex_proof":("ex-proof değil","not explosion-proof"),
+    "outlet_gap":("egzoz girişe 5 m'den yakın","outlet within 5 m of intake"),"kitchen_damper":("yangın damperi olmamalı","remove fire damper"),
+    "combustible_gap":("yanıcıya 50 cm'den yakın","within 50 cm of combustibles"),"opening":("açılma düzeni","opening device"),
+    "standard":("standart belgesi yok","no standard report"),"lobby_pressure":("hol basıncı yüksek","lobby pressure too high"),
+    "relief":("basınç tahliyesi yok","no pressure relief"),"manual_switch":("el anahtarı yok","no manual switch"),
+    "intake_outside":("hava dışarıdan alınmıyor","intake not outside"),"intake_gap":("emiş egzoza 5 m'den yakın","intake within 5 m of exhaust"),
+    "intake_detector":("emişte dedektör yok","no intake detector"),"injection":("üfleme noktaları","injection points")}
+
+
+def draw_smoke_control(element,doc,layers,m,r,stage,tr,vb):
+    """Draw served spaces, shafts and fan checks. Red marks a shortfall, amber advice for an existing building."""
+    result,after = r[stage],stage!="before"
+    if "spaces" not in result or after and not r["proposed"]:
+        return
+    fine,new = "#006b47","#1f5fa8"
+    layer = layers["smokecontrol-proposed" if after else "smokecontrol-existing"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Smoke control label clipped")
+        side = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.0f}" if n==int(n) else f"{n:.3f}".rstrip("0")
+        return text.replace(".",",") if tr else text
+    def tone(item):
+        return ("#c00000" if item["binding"] else "#b34400") if item["issues"] else new if after else fine
+    def words(found):
+        return [SMOKE_CHECKS[v][0 if tr else 1] for v in found if v in SMOKE_CHECKS]
+    unit = "m³/sa" if tr else "m³/h"
+    def area_text(item):
+        sign = "<" if "vent_area" in item["issues"] else "≥"
+        return f"{show(item['vent_m2'])} {sign} {show(item['needed_vent_m2'])} m²"
+    old = r["before"]
+    for k,s in result["spaces"].items():
+        if after and s==old["spaces"][k]:
+            continue
+        x,y = m.get("label_mm",{}).get(k,s["label_mm"])
+        if not after:
+            element(layer,"polygon",points=" ".join(f"{a},{b}" for a,b in m["spaces"][k]["outline_mm"]),fill=tone(s),
+                    fill_opacity=.06,stroke=tone(s),stroke_width=.8,data_case=stage,data_space=k)
+        text = k
+        if s["airflow_m3h"] and s["needed_m3h"]:
+            text += f" {show(s['airflow_m3h'])} {'<' if 'airflow' in s['issues'] else '≥'} {show(s['needed_m3h'])} {unit}"
+        elif s["needed_m3h"]:
+            text += f" 0 < {show(s['needed_m3h'])} {unit}"
+        elif s["vent_m2"] and s["needed_vent_m2"]:
+            text += " "+area_text(s)
+        for i,v in enumerate([text]+words(s["issues"])):
+            write(layer,x,y+(9.5 if after else 0)+4.5*i,v,tone(s),data_space=k)
+    for k,s in result["shafts"].items():
+        if after and s==old["shafts"][k]:
+            continue
+        x,y = m["shafts"][k]["at_mm"]
+        if not after:
+            element(layer,"rect",x=x-2,y=y-2,width=4,height=4,fill=tone(s),data_case=stage,data_shaft=k)
+        text = k
+        if s["issues"] and "vent_area" not in s["issues"]:
+            text += " "+", ".join(words(s["issues"]))
+        elif s["pressurised_by"]:
+            text += " basınçlandırmalı" if tr else " pressurised"
+        elif s["vent_m2"] and s["needed_vent_m2"]:
+            text += " "+area_text(s)
+        write(layer,x,y+(11 if after else 6.5),text,tone(s),data_shaft=k)
+    limits = {"closed_pa":"Pa","open_pa":"Pa","door_force_n":"N","velocity_ms":"m/s"}
+    about = {"closed_pa":"","open_pa":" (kapı açık)" if tr else " (door open)","door_force_n":"","velocity_ms":""}
+    for k in r["proposed"] if after else r["confirmed"]:
+        x,y = m["nodes"][k]
+        if k not in result["systems"]:
+            write(layer,x,y-8.5,k+(" doğrulanmadı" if tr else " not verified"),"#b34400",data_system=k)
+            continue
+        s = result["systems"][k]
+        notes = [f"{show(got)} {'>' if key=='door_force_n' else '<'} {show(want)} {limits[key]}{about[key]}" for key,got,want in s["weak"]]
+        notes += words(s["issues"])
+        serves = m["systems"][k]["serves"]
+        if s["type"]=="pressure":
+            head = k+" → "+", ".join(serves)
+        else:
+            measure = unit if s["type"]=="exhaust" else "m²"
+            head = f"{k} {show(sum(serves.values()))} {measure}"
+        lines = [head] if not notes else [k+" "+notes[0]]+notes[1:]
+        for i,text in enumerate(lines):
+            write(layer,x,y+14.5+4.5*i if after else y-8.5-4.5*(len(lines)-1-i),text,tone(s),data_system=k)
+    count = [sum(bool(v["issues"]) for v in result[g].values()) for g in ("spaces","shafts","systems")]
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    text = (f"{title} eksikler: mekân {count[0]} • merdiven ve asansör kuyusu {count[1]} • sistem {count[2]}" if tr else
+            f"{title} shortfalls: spaces {count[0]} • stairs and lift shafts {count[1]} • systems {count[2]}")
+    if r["regulation"]:
+        text += f" • {r['regulation']} yönetmeliği" if tr else f" • {r['regulation']} regulation"
+    if r["advisory"]:
+        text += " • mevcut bina" if tr else " • existing building"
+    x,y = m["review_label"]
+    write(layers["smokecontrol-gaps"],x,y+(12 if after else 6),text,
+          "#c00000" if result["firm"] else "#b34400" if sum(count) else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -379,7 +480,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -426,6 +527,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="compartment":
         names = (["Mevcut kompartımanlar ve yangın kapıları","Önerilen yangın duvarları ve kapıları","Kompartıman eksikleri"] if tr else
                  ["Existing compartments and fire doors","Proposed fire walls and doors","Compartment shortfalls"])
+    if kind=="smokecontrol":
+        names = (["Mevcut duman tahliyesi ve basınçlandırma","Önerilen duman tahliyesi ve basınçlandırma","Duman kontrolü eksikleri"] if tr else
+                 ["Existing smoke exhaust and pressurisation","Proposed smoke exhaust and pressurisation","Smoke control shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -478,6 +582,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="compartment":
                 color="#b34400" if r.get("advisory") else "#c00000"
                 draw_compartments(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="smokecontrol":
+                color="#c00000"
+                draw_smoke_control(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,
