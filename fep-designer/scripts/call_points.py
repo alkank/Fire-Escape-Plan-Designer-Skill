@@ -192,10 +192,80 @@ def draw_widths(element,doc,layers,m,r,stage,tr,vb):
     write(layers["width-gaps"],x,y+(12 if after else 6),text,"#c00000" if result["issues"] or result["flags"] else "#006b47",text_anchor="start")
 
 
+STAIR_CHECKS = {
+    "continuity":("çıkışa kadar sürmüyor","not continuous"),"narrows":("çıkışa doğru daralıyor","narrows towards exit"),
+    "half_load":("yükün yarısından az","under half the load"),"type":("merdiven tipi uygun değil","stair type not allowed"),
+    "riser":("basamak yüksekliği","riser"),"tread":("basamak genişliği","tread"),"narrow_tread":("dar basamak ucu","narrow tread end"),
+    "headroom":("baş kurtarma","headroom"),"landing":("sahanlık","landing"),"steps":("sahanlık arası basamak","steps per flight"),
+    "landing_rise":("sahanlık kot farkı","landing rise"),"slope":("rampa eğimi","ramp slope"),
+    "enclosure":("korunum","enclosure"),"ventilation":("havalandırma","ventilation"),"pressurisation":("basınçlandırma","pressurisation"),
+    "external_height":("dış merdiven yüksekliği","external stair height"),"opening":("yakın duvar boşluğu","nearby opening"),
+    "basement_separation":("bodrum ayrımı","basement separation"),"basement_lobby":("bodrum güvenlik holü","basement lobby"),
+    "discharge_distance":("dışarıya uzaklık","distance to outside"),"discharge_view":("çıkış görünmüyor","exit not visible"),
+    "discharge_door":("dış kapı dar","final door too narrow")}
+
+
+def draw_stairs(element,doc,layers,m,r,stage,tr,vb):
+    """Label stair capacity on this floor and list floors with a shortfall. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "stairs" not in result or after and not r["proposed"]:
+        return
+    def write(layer,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1,"Stair label clipped")
+        side = "start" if x<vb[2]*.15 else "end" if x>vb[2]*.85 else "middle"
+        label = element(layer,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:g}" if n==int(n) else f"{n:.1f}"
+        return text.replace(".",",") if tr else text
+    people = "kişi" if tr else "people"
+    for k in r["proposed"] if after else r["credited"]:
+        item = result["stairs"][k]
+        x,y = m["nodes"][k]
+        notes = []
+        if item["short"]:
+            notes.append((f"kat {item['worst_floor']}: " if tr else f"floor {item['worst_floor']}: ")+
+                         f"{show(item['width_cm'])} < {item['needed_cm']} cm")
+        notes += [STAIR_CHECKS[v][0 if tr else 1] for v in item["issues"] if v in STAIR_CHECKS]
+        lines = [f"{k} {show(item['capacity'])} {people}"]+notes
+        color = "#c00000" if notes else "#1f5fa8" if after else "#006b47"
+        for i,text in enumerate(lines):
+            write(layers["stairs-proposed" if after else "stairs-existing"],x,
+                  y+14.5+4.5*i if after else y-8.5-4.5*(len(lines)-1-i),text,color,data_stair=k)
+    # This floor first, then the floors that fail.
+    floors = sorted((f for f in result["floors"] if f["id"]==m["floor"] or f["issues"]),key=lambda f:f["id"]!=m["floor"])
+    lines = []
+    for f in floors[:5]:
+        text = (f"Kat {f['id']}: esas yük {show(f['governing'])} {people} • kapasite {show(f['capacity'])} • merdiven {f['count']}/{f['required_count']}" if tr else
+                f"Floor {f['id']}: governing load {show(f['governing'])} {people} • capacity {show(f['capacity'])} • stairs {f['count']}/{f['required_count']}")
+        lines.append((text,bool(f["issues"])))
+    if len(floors)>5:
+        lines.append((f"+{len(floors)-5} kat daha" if tr else f"+{len(floors)-5} more floors",True))
+    if "direct_half" in result["issues"]:
+        lines.append(("Merdivenlerin yarısı doğrudan dışarı açılmıyor" if tr else "Fewer than half the stairs open directly outside",True))
+    hidden = [k for k in r["elsewhere"] if result["stairs"][k]["issues"]]
+    if hidden:
+        lines.append((("Pafta dışında eksik: " if tr else "Shortfalls not on this sheet: ")+", ".join(hidden),True))
+    x,y = m["review_label"]
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    count = len(result["stairs"])
+    top = 0
+    if after:
+        old = r["before"]
+        shown = sum(f["id"]==m["floor"] or bool(f["issues"]) for f in old["floors"])
+        top = 5*(min(shown,5)+(shown>5)+("direct_half" in old["issues"])+1+
+                 any(old["stairs"][k]["issues"] for k in r["elsewhere"]))
+    red = bool(result["issues"] or any(f["issues"] for f in result["floors"]) or any(s["issues"] for s in result["stairs"].values()))
+    lines.insert(0,(f"{title}: {count} merdiven" if tr else f"{title}: {count} stairs",red))
+    for i,(text,bad) in enumerate(lines):
+        write(layers["stairs-gaps"],x,y+6+top+5*i,text,"#c00000" if bad else "#006b47",text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -213,7 +283,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -254,6 +324,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="width":
         names = (["Mevcut çıkış genişlikleri","Önerilen çıkışların genişlikleri","Çıkış sayısı ve genişlik eksikleri"] if tr else
                  ["Existing exit widths","Proposed exit widths","Exit count and width shortfalls"])
+    if kind=="stairs":
+        names = (["Mevcut kaçış merdivenleri","Önerilen kaçış merdivenleri","Merdiven kapasitesi ve özellik eksikleri"] if tr else
+                 ["Existing escape stairs","Proposed escape stairs","Stair capacity and geometry shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -300,6 +373,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="width":
                 color="#c00000"
                 draw_widths(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="stairs":
+                color="#c00000"
+                draw_stairs(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,

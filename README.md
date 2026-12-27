@@ -79,6 +79,14 @@ Use the [width guide](fep-designer/references/width.md) to calculate occupant lo
 |---|---|---|---|
 | <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Exit capacity and widths | `width-existing` | `width-proposed` | `width-gaps` |
 
+## Escape stairs
+
+Use the [stair guide](fep-designer/references/stairs.md) to check escape stairs over all floors. The most crowded floor governs the flights below it. Check count, capacity, continuity, steps, landings, enclosure and discharge. Mark shortfalls red and propose additional stairs from screened positions. Keep proposals on technical review sheets.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Stair capacity and geometry | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
+
 ## Voice alarm controllers
 
 Use the [controller guide](fep-designer/references/vacie.md) to locate and propose voice alarm control and indicating equipment (VACIE) on dimensioned plans. Check emergency priority, zone routing, speaker lines and simultaneous loads. Keep proposals on technical review sheets.

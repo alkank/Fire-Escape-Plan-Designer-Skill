@@ -74,6 +74,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/TX.svg" width="32" alt="TX"> Çıkış kapasitesi ve genişlikleri | `width-existing` | `width-proposed` | `width-gaps` |
 
+## Kaçış merdivenleri
+
+[Merdiven kılavuzu](fep-designer/references/stairs.tr.md) bütün katların kaçış merdivenlerini kapsar. Alttaki kolların gereğini en kalabalık kat belirler. Sayıyı, kapasiteyi, sürekliliği, basamak ve sahanlıkları, korunumu ve dışarı çıkışı denetle. Eksikleri kırmızıyla işaretle ve incelenmiş konumlardan ek merdiven öner. Önerileri teknik inceleme paftasında tut.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/ST.svg" width="32" alt="ST"> Merdiven kapasitesi ve ölçüleri | `stairs-existing` | `stairs-proposed` | `stairs-gaps` |
+
 ## Acil anons santralleri
 
 [Santral kılavuzu](fep-designer/references/vacie.tr.md) ölçülü planlarda tespit ve yerleşim önerilerini açıklar. Anons bölgelerini, hoparlör hatlarını, eşzamanlı yükleri ve acil yayın önceliğini kontrol et. Önerileri teknik inceleme paftasında tut.

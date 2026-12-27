@@ -34,6 +34,7 @@
 <g id="speaker-gaps" inkscape:groupmode="layer" inkscape:label="Audibility and speech intelligibility"/>
 <g id="travel-gaps" inkscape:groupmode="layer" inkscape:label="Travel distance and dead-end exceedances"/>
 <g id="width-gaps" inkscape:groupmode="layer" inkscape:label="Exit count and width shortfalls"/>
+<g id="stairs-gaps" inkscape:groupmode="layer" inkscape:label="Stair capacity and geometry shortfalls"/>
 <g id="vacie-gaps" inkscape:groupmode="layer" inkscape:label="Voice alarm routing and capacity"/>
 <g id="heat-gaps" inkscape:groupmode="layer" inkscape:label="Heat coverage review"/>
 <g id="siren-existing" inkscape:groupmode="layer" inkscape:label="Existing fire sounders"/>
@@ -48,6 +49,7 @@
 <g id="speaker-existing" inkscape:groupmode="layer" inkscape:label="Existing voice alarm speakers"/>
 <g id="travel-existing" inkscape:groupmode="layer" inkscape:label="Existing exits and escape routes"/>
 <g id="width-existing" inkscape:groupmode="layer" inkscape:label="Existing exit widths"/>
+<g id="stairs-existing" inkscape:groupmode="layer" inkscape:label="Existing escape stairs"/>
 <g id="vacie-existing" inkscape:groupmode="layer" inkscape:label="Existing voice alarm controllers"/>
 <g id="heat-existing" inkscape:groupmode="layer" inkscape:label="Existing heat detectors"/>
 <g id="siren-proposed" inkscape:groupmode="layer" inkscape:label="Proposed fire sounders"/>
@@ -62,6 +64,7 @@
 <g id="speaker-proposed" inkscape:groupmode="layer" inkscape:label="Proposed voice alarm speakers"/>
 <g id="travel-proposed" inkscape:groupmode="layer" inkscape:label="Proposed exits and routes"/>
 <g id="width-proposed" inkscape:groupmode="layer" inkscape:label="Proposed exit widths"/>
+<g id="stairs-proposed" inkscape:groupmode="layer" inkscape:label="Proposed escape stairs"/>
 <g id="vacie-proposed" inkscape:groupmode="layer" inkscape:label="Proposed voice alarm controllers"/>
 <g id="heat-proposed" inkscape:groupmode="layer" inkscape:label="Proposed heat detectors"/>
 <g id="location"/><g id="labels"/><g id="overview" data-area-mm="299 45 113 78"/><g id="legend"/><g id="instructions"/><g id="metadata"/>
