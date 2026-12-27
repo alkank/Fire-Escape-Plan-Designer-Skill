@@ -29,6 +29,10 @@ Her teslimde son kontrol ve onay koşulunu açıkça bildir. İlgili revizyona a
 3. Her pano için bina/blok, kat, sürüm, kaynak sayfa, pano kimliği, montaj noktası ve izleyicinin bakış yönünü eşleştir. Her çıkış, rota, ekipman ve toplanma yeri için dayanak kaydet. Çelişen bilgiyi beklet. Yalnızca sonucu değiştiren eksikleri birlikte sor ve bağımsız çalışmayı sürdür.
 4. Ölçülü kaynak plana dayanan örneklerde her sayfaya “ÖRNEK • GERÇEK BİNADA KULLANILMAZ” yaz. Gerçek binada yalnızca belgelenmiş veya tesis sorumlusunca teyit edilmiş yolları çiz. Rota belirsizse yönlendirmesiz altlık oluştur. Eksik veya son kontrol ve onay bekleyen tüm sayfalarda “TASLAK • SAHADA DOĞRULANMADAN ASILMAZ” ibaresini koru.
 
+## Yangın alarm sirenleri ve flaşörleri
+
+[Sesli ve görsel uyarı kılavuzu](uyarilar.md) cihaz tespitini, yerleşim önerilerini ve nokta bazlı kapsama kontrolünü açıklar. Ölçülü planda siren ve flaşörleri ayrı tara. Birleşik cihazları tek fiziksel kimlikle kaydet ve iki işlevi ayrı değerlendir. Doğrulanmamış noktaları incelemeye bırak. Önerileri yalnızca teknik inceleme paftasında göster.
+
 ## Duman ve ısı dedektörleri
 
 Ölçü kontrolünden sonra [dedektör kılavuzuna](dedektorler.md) göre iki türü ayrı tara. Lejant, cihaz listesi ve sahada doğrula. Yerleşim ve kapsama incelemesini dedektör türü ve tavan bölümü bazında yap. Doğrulanmamış yarıçap, alan veya montaj değeri kullanma. Öneri ve açıkları teknik katmanlarda tut.

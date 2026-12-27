@@ -58,6 +58,15 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 
 [Tasarım kılavuzu](fep-designer/references/tasarim.md) ölçü, aydınlatma, malzeme, montaj ve düzenli kontrol adımlarını içerir. [Baskı aracı](fep-designer/scripts/print_check.py) elle girilen ölçüleri sınar. Sonuç bir ISO uygunluk belgesi değildir.
 
+## Yangın alarm sirenleri ve flaşörleri
+
+[Sesli ve görsel uyarı kılavuzu](fep-designer/references/uyarilar.md) cihaz tespitini, yerleşim önerilerini ve nokta bazlı kapsama kontrolünü açıklar. Ölçülü planda siren ve flaşörleri ayrı tara. Birleşik cihazları tek fiziksel kimlikle kaydet ve iki işlevi ayrı değerlendir. Doğrulanmamış noktaları incelemeye bırak. Önerileri yalnızca teknik inceleme paftasında göster.
+
+| Cihaz | Mevcut | Önerilen | Kontrol noktaları |
+|---|---|---|---|
+| <img src="fep-designer/assets/FS.svg" width="32" alt="FS"> Siren | `siren-existing` | `siren-proposed` | `siren-gaps` |
+| <img src="fep-designer/assets/VAD.svg" width="32" alt="VAD"> Flaşör | `strobe-existing` | `strobe-proposed` | `strobe-gaps` |
+
 ## Duman ve ısı dedektörleri
 
 [Dedektör kılavuzu](fep-designer/references/dedektorler.md) tarama, aday yerleşim ve tavan bölümü bazında kapsama incelemesini açıklar. SD ve HD teknik proje simgeleridir. Hesap için doğrulanmış cihaz ve tavan verileri gerekir.

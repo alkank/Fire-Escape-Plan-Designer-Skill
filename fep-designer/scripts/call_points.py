@@ -114,7 +114,7 @@ def analyse(m, policy=None):
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -132,7 +132,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -161,6 +161,12 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="smoke":
         names = (["Mevcut duman dedektörleri","Önerilen duman dedektörleri","Duman kapsama kontrolü"] if tr else
                  ["Existing smoke detectors","Proposed smoke detectors","Smoke coverage review"])
+    if kind=="siren":
+        names = (["Mevcut yangın sirenleri","Önerilen yangın sirenleri","Duyulabilirlik kontrolü"] if tr else
+                 ["Existing fire sounders","Proposed fire sounders","Audibility checks"])
+    if kind=="strobe":
+        names = (["Mevcut yangın flaşörleri","Önerilen yangın flaşörleri","Görsel uyarı kontrolü"] if tr else
+                 ["Existing alarm strobes","Proposed alarm strobes","Visual warning checks"])
     if kind=="heat":
         names = (["Mevcut ısı dedektörleri","Önerilen ısı dedektörleri","Isı kapsama kontrolü"] if tr else
                  ["Existing heat detectors","Proposed heat detectors","Heat coverage review"])
@@ -184,6 +190,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
                 element(rect,"title").appendChild(doc.createTextNode(cell["zone"]+" / "+cell["reason"]))
             for point in r[stage].get("flags", []):
                 x,y=m["nodes"][point]
+                require(7<=x<=vb[2]-7 and 7<=y<=vb[3]-7,"Review point clipped")
                 ring=element(gaps,"circle",cx=x,cy=y,r=7 if stage=="before" else 6,
                              stroke=color,stroke_width=.7,fill="none",data_case=stage,
                              stroke_dasharray="2 1" if stage=="before" else "none")

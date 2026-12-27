@@ -63,6 +63,15 @@ Download the HTML and open it locally. Both versions accept the same scenario JS
 
 The [design guide](fep-designer/references/design.md) covers dimensions, lighting, materials, installation and periodic review. The [print checker](fep-designer/scripts/print_check.py) screens manually entered measurements. Its result does not certify ISO compliance.
 
+## Fire alarm sounders and strobes
+
+The [notification guide](fep-designer/references/alarms.md) covers recognition, placement proposals and receiver checks. Scan both types separately on a dimensioned plan. Link combination units by physical ID and evaluate each function independently. Flag unknown points and keep proposals on technical review sheets only.
+
+| Device | Existing | Proposed | Review points |
+|---|---|---|---|
+| <img src="fep-designer/assets/FS.svg" width="32" alt="FS"> Sounder | `siren-existing` | `siren-proposed` | `siren-gaps` |
+| <img src="fep-designer/assets/VAD.svg" width="32" alt="VAD"> Strobe | `strobe-existing` | `strobe-proposed` | `strobe-gaps` |
+
 ## Smoke and heat detectors
 
 The [detector guide](fep-designer/references/detectors.md) explains detection, placement and coverage screening by ceiling section. SD and HD are project markers. Calculations require verified device and ceiling data.
