@@ -1,6 +1,6 @@
 # Site and route checks
 
-Trace documented openings through corridors and stairs to a final exit and safe exterior. Check assembly access, stair identifiers and elevations across floors. Paths sharing a bottleneck are not independent.
+Trace documented openings through corridors and stairs to a final exit and safe exterior. Check assembly access with the [assembly area guide](assembly.md), stair identifiers and elevations across floors. Paths sharing a bottleneck are not independent.
 
 Check door swing, clear width, locks, obstacles, dead ends, wall crossings, reversed arrows and gaps. Flag hidden conditions for site review. Do not invent detours. Follow the approved site procedure for assisted evacuation, refuges, evacuation lifts, headcounts and communication. Show ordinary lifts as architectural features.
 
@@ -8,7 +8,7 @@ For distance or capacity questions establish occupancy classification, existing 
 
 ## Türkiye workplaces only
 
-Check applicability and exceptions in the [official workplace regulation](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=18493&MevzuatTertip=5). For article 12(1)(f), record each group as present, missing, awaiting confirmation or inapplicable with justification.
+Check applicability and exceptions in the [official workplace regulation](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=18493&MevzuatTur=7&MevzuatTertip=5). For article 12(1)(f), record each group as present, missing, awaiting confirmation or inapplicable with justification.
 
 1. Emergency and firefighting equipment
 2. First aid supplies

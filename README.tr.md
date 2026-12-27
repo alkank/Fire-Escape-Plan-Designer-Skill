@@ -98,6 +98,14 @@ Diğer ajanlarda beceri içe aktarma özelliğini kullanın veya klasörü ekley
 |---|---|---|---|
 | <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Duman tahliyesi ve basınçlandırma | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
 
+## Toplanma alanları
+
+[Toplanma alanı kılavuzu](fep-designer/references/assembly.tr.md) vaziyet planında, çıkışlardan ayrılan herkesin yeterli büyüklükte ve güvenli bir alana ulaşıp ulaşmadığını denetler. Binalara ve tehlikelere uzaklığı, dış güzergâhları, levhaları ve sayımı kontrol et. Eksikleri kırmızıyla işaretle, kişileri yeniden dağıt ve incelenmiş konumlardan alan öner. Türkiye mevzuatı uzaklık veya kişi başına alan vermez, kullanılan değerlerin dayanağını kaydet.
+
+| Analiz | Mevcut | Önerilen | Eksikler |
+|---|---|---|---|
+| <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Toplanma alanları | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
+
 ## Türkiye yangın yönetmeliği
 
 27 Kasım 2026'da [yeni yangın yönetmeliği](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) yayımlandı, 1 Ocak 2028'de yürürlüğe girer. O tarihe kadar 2007 yönetmeliği geçerlidir. Bütün analizler ikisini de kapsar. Her modelde regulation alanına 2007 veya 2026 yaz. Alan boşsa 2007 değerleri uygulanır. Yapı sahibi yeni kuralları seçmedikçe mevcut binalarda 2007 kuralları sürer. Farklar için [karşılaştırmaya](fep-designer/references/ekipman.md#türkiye-yangın-yönetmeliği) bak.

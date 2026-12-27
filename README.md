@@ -103,6 +103,14 @@ Use the [smoke control guide](fep-designer/references/smoke-control.md) to check
 |---|---|---|---|
 | <img src="fep-designer/assets/SC.svg" width="32" alt="SC"> Smoke exhaust and pressurisation | `smokecontrol-existing` | `smokecontrol-proposed` | `smokecontrol-gaps` |
 
+## Assembly areas
+
+Use the [assembly area guide](fep-designer/references/assembly.md) on a site plan to check whether everyone leaving the exits reaches a safe area with enough room. Check the distance from buildings and hazards, outdoor routes, signs and the headcount. Mark shortfalls red, redistribute people and propose areas from screened positions. Turkish rules set no distance or area per person, so record the basis of the values used.
+
+| Analysis | Existing | Proposed | Shortfalls |
+|---|---|---|---|
+| <img src="fep-designer/assets/E007.svg" width="32" alt="E007"> Assembly areas | `assembly-existing` | `assembly-proposed` | `assembly-gaps` |
+
 ## Fire regulation in Türkiye
 
 A [new fire regulation](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-21.pdf) was published on 27 November 2026 and applies from 1 January 2028. Until then the 2007 regulation is in force. All analyses cover both. Set regulation to 2007 or 2026 in each model. Without it the 2007 values apply. Existing buildings keep the 2007 rules unless the owner chooses the new ones. See the [comparison](fep-designer/references/equipment.md#fire-regulation-in-türkiye).

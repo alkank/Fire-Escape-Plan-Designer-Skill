@@ -475,10 +475,114 @@ def draw_smoke_control(element,doc,layers,m,r,stage,tr,vb):
           "#c00000" if result["firm"] else "#b34400" if sum(count) else fine,text_anchor="start")
 
 
+ASSEMBLY_CHECKS = {
+    "unavailable":("her zaman açık değil","not always available"),"enclosed":("sokağa bağlı değil","no link to a street"),
+    "access":("basamaksız erişim yok","no step-free access"),"sign":("levha görünmüyor","sign not visible"),
+    "lighting":("aydınlatma yok","not lit"),"headcount":("sayım görevlisi yok","no headcount lead"),
+    "unassigned":("alan atanmamış","no area assigned"),"unreachable":("güvenli yol yok","no safe route"),
+    "area":("alan kullanılamaz","area not usable"),"no_area":("kullanılabilir alan yok","no usable area")}
+HAZARD_NAMES = {
+    "fire_lane":("itfaiye yolu","fire service route"),"traffic":("araç yolu","vehicle road"),"gas":("gaz","gas"),"fuel":("yakıt","fuel"),
+    "chemical":("kimyasal","chemicals"),"transformer":("trafo","transformer"),"power_line":("elektrik hattı","power line"),
+    "facade":("düşen parça","falling parts"),"other":("tehlike","hazard")}
+
+
+def draw_assembly(element,doc,layers,m,r,stage,tr,vb):
+    """Draw buildings, hazards, assembly areas and outdoor routes. Red marks a shortfall."""
+    result,after = r[stage],stage!="before"
+    if "areas" not in result:
+        return
+    old = r["before"]
+    if after and (not r["proposed"] and all(old["exits"][e]["area"]==v["area"] for e,v in result["exits"].items())):
+        return
+    fine,new,wrong = "#006b47","#1f5fa8","#c00000"
+    layer = layers["assembly-proposed" if after else "assembly-existing"]
+    def write(where,x,y,text,color,**attrs):
+        require(4<=y<=vb[3]-1 and 0<=x<=vb[2],"Assembly label clipped")
+        side = "start" if x<vb[2]*.12 else "end" if x>vb[2]*.88 else "middle"
+        label = element(where,"text",x=x,y=y,font_size=3.5,font_weight="bold",fill=color,data_case=stage,
+                        stroke="white",stroke_width=.8,paint_order="stroke",**{"text_anchor":side,**attrs})
+        label.appendChild(doc.createTextNode(text))
+    def show(n):
+        text = f"{n:.0f}" if n==int(n) else f"{n:.2f}".rstrip("0")
+        return text.replace(".",",") if tr else text
+    def words(found):
+        return [ASSEMBLY_CHECKS[v][0 if tr else 1] for v in found if v in ASSEMBLY_CHECKS]
+    def shape(points,**attrs):
+        element(layer,"polygon",points=" ".join(f"{x},{y}" for x,y in points),data_case=stage,**attrs)
+    people = "kişi" if tr else "people"
+    if not after:
+        for k,b in m["buildings"].items():
+            shape(b["outline_mm"],fill="#6b6b6b",fill_opacity=.12,stroke="#6b6b6b",stroke_width=.6,data_building=k)
+            xs,ys = zip(*b["outline_mm"])
+            write(layer,(min(xs)+max(xs))/2,(min(ys)+max(ys))/2,f"{k} {show(b['height_m'])} m","#4a4a4a")
+        for k,h in m["hazards"].items():
+            amber = "#b34400"
+            points = h.get("outline_mm") or h.get("line_mm") or [h["at_mm"]]
+            if "outline_mm" in h:
+                shape(points,fill=amber,fill_opacity=.1,stroke=amber,stroke_width=.6,stroke_dasharray="2 1",data_hazard=k)
+            elif "line_mm" in h:
+                element(layer,"polyline",points=" ".join(f"{x},{y}" for x,y in points),fill="none",stroke=amber,stroke_width=.8,
+                        stroke_dasharray="2 1",data_case=stage,data_hazard=k)
+            else:
+                element(layer,"circle",cx=points[0][0],cy=points[0][1],r=1.8,fill=amber,data_case=stage,data_hazard=k)
+            x,y = m.get("label_mm",{}).get(k,[points[0][0],points[0][1]-3])
+            write(layer,x,y,k+" "+HAZARD_NAMES[h["type"]][0 if tr else 1],amber)
+    for e,v in result["exits"].items():
+        if after and v["area"]==old["exits"][e]["area"]:
+            continue
+        color = wrong if v["issues"] else new if after else fine
+        if v["nodes"]:
+            element(layer,"polyline",points=" ".join(f"{m['nodes'][k][0]},{m['nodes'][k][1]}" for k in v["nodes"]),fill="none",
+                    stroke=color,stroke_width=1,stroke_dasharray="3 1.5" if after else "none",data_case=stage,data_exit=e)
+        x,y = m["nodes"][e]
+        if not after:
+            element(layer,"circle",cx=x,cy=y,r=1.5,fill=color,data_case=stage,data_exit=e)
+    for e,v in result["exits"].items():
+        if after and v["area"]==old["exits"][e]["area"]:
+            continue
+        color = wrong if v["issues"] else new if after else fine
+        text = f"{e} → {v['area'] or '?'}"
+        if v["distance_m"] is not None:
+            text += f" {show(v['distance_m'])}"+(f" > {show(m['criteria']['max_walk_m'])}" if "walk" in v["issues"] else "")+" m"
+        x,y = m["nodes"][e]
+        rows = [text+("" if after else f" • {v['persons']} {people}")]+words(v["issues"])
+        x,y = m.get("label_mm",{}).get(e,[x,y-8.5])
+        for i,t in enumerate(rows):
+            write(layer,x,y+19.5+4.5*i if after else y-4.5*(len(rows)-1-i),t,color,data_exit=e)
+    for k,a in result["areas"].items():
+        planned = k in r["proposed"]
+        if after and not planned and a==old["areas"][k]:
+            continue
+        idle = not a["persons"] and bool(a["issues"])
+        color = wrong if a["issues"] and not (after and idle) else new if after else fine
+        if planned or not after:
+            shape(m["areas"][k]["outline_mm"],fill=color,fill_opacity=.12,stroke=color,stroke_width=.9,
+                  stroke_dasharray="3 1.5" if planned else "none",data_area=k)
+        text = f"{k} {a['persons']} {'>' if 'capacity' in a['issues'] else '/'} {a['capacity']} {people}"
+        notes = [f"{v['to']} {show(v['distance_m'])} < {show(v['needed_m'])} m" for v in a["close"]]+words(a["issues"])
+        rows = [text]+(notes if planned or not after else [])
+        if after and idle:
+            rows = [k+(" artık kullanılmıyor" if tr else " no longer used")]
+        xs,ys = zip(*m["areas"][k]["outline_mm"])
+        x,y = m.get("label_mm",{}).get(k,[(min(xs)+max(xs))/2,max(ys)+5])
+        for i,v in enumerate(rows):
+            write(layer,x,y+4.5*i+(0 if planned or not after else 4.5*(1+len(old["areas"][k]["close"])+
+                  len(words(old["areas"][k]["issues"])))),v,color,data_area=k)
+    title = ("Öneriyle" if after else "Mevcut") if tr else ("With proposal" if after else "Existing")
+    areas = sum(k in result["flags"] for k in result["areas"])
+    exits = sum(bool(v["issues"]) for v in result["exits"].values())
+    text = (f"{title}: {result['persons']} kişi • güvenli alan kapasitesi {result['capacity']} • eksik alan {areas} • eksik çıkış {exits}" if tr else
+            f"{title}: {result['persons']} people • safe area capacity {result['capacity']} • areas with faults {areas} • exits with faults {exits}")
+    x,y = m["review_label"]
+    write(layers["assembly-gaps"],x,y+(12 if after else 6),", ".join([text]+words(result["issues"])),
+          wrong if areas+exits or result["issues"] else fine,text_anchor="start")
+
+
 def render(base,m,r,review,kind="mcp",warning=True):
     prefix = kind + "-"
     layer_ids = tuple(prefix+suffix for suffix in ("existing","proposed","gaps"))
-    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
+    icon_file = {"travel":"TX.svg","width":"TX.svg","stairs":"ST.svg","compartment":"FD.svg","smokecontrol":"SC.svg","assembly":"E007.svg","vacie":"VACIE.svg","speaker":"VAS.svg","panel":"FACP.svg","tank":"FWT.svg","pump":"FP.svg","outlet":"FHO.svg","fdc":"FDC.svg","hydrant":"HYD.svg","sprinkler":"SPK.svg","siren":"FS.svg","strobe":"VAD.svg","smoke":"SD.svg","heat":"HD.svg","exit":"E001.svg","light":"EL.svg","mcp":"F005.svg","ext":"F001.svg","cab":"F002.svg"}[kind]
     doc = minidom.parseString(base)
     root = doc.documentElement
     root.setAttribute("xmlns:inkscape",INK)
@@ -496,7 +600,7 @@ def render(base,m,r,review,kind="mcp",warning=True):
             and float(root.getAttribute(k)[:-2])==n for k,n in zip(("width","height"),vb[2:])),
             "Use origin 0 0 and one viewBox unit per mm")
     tr = m.get("lang")=="tr"
-    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
+    for k in [p+"-"+suffix for p in ("mcp","cab","ext","exit","light","travel","width","stairs","compartment","smokecontrol","assembly","vacie","speaker","panel","tank","pump","outlet","fdc","hydrant","sprinkler","siren","strobe","smoke","heat")
               for suffix in ("existing","proposed","gaps")]:
         if k not in layer_ids and (k not in indexed or indexed[k].hasAttribute("data-equipment") or indexed[k].getElementsByTagName("*")):
             if not review and k.endswith(("-proposed","-gaps")) and k in indexed:
@@ -546,6 +650,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
     if kind=="smokecontrol":
         names = (["Mevcut duman tahliyesi ve basınçlandırma","Önerilen duman tahliyesi ve basınçlandırma","Duman kontrolü eksikleri"] if tr else
                  ["Existing smoke exhaust and pressurisation","Proposed smoke exhaust and pressurisation","Smoke control shortfalls"])
+    if kind=="assembly":
+        names = (["Mevcut toplanma alanları ve yolları","Önerilen toplanma alanları ve yolları","Toplanma alanı eksikleri"] if tr else
+                 ["Existing assembly areas and routes","Proposed assembly areas and routes","Assembly area shortfalls"])
     if kind=="vacie":
         names = (["Mevcut acil anons santralleri","Önerilen acil anons santralleri","Anons yönlendirmesi ve kapasite kontrolleri"] if tr else
                  ["Existing voice alarm controllers","Proposed voice alarm controllers","Voice alarm routing and capacity"])
@@ -601,6 +708,9 @@ def render(base,m,r,review,kind="mcp",warning=True):
             if kind=="smokecontrol":
                 color="#c00000"
                 draw_smoke_control(element,doc,layers,m,r,stage,tr,vb)
+            if kind=="assembly":
+                color="#c00000"
+                draw_assembly(element,doc,layers,m,r,stage,tr,vb)
             for cell in r[stage].get("unresolved", []):
                 x,y,w,h=cell["box_mm"]
                 require(x>=0 and y>=0 and x+w<=vb[2]+1e-6 and y+h<=vb[3]+1e-6,
